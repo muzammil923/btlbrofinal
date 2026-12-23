@@ -1,0 +1,7392 @@
+{
+ "q:prestige kingfisher towers": {
+  "lat": 12.9725204,
+  "lng": 77.5968308,
+  "display_name": "Prestige Kingfisher Towers, Shanthala Nagar, Ashokanagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, India"
+ },
+ "q:embassy lake terraces": {
+  "lat": 13.0501112,
+  "lng": 77.5946417,
+  "display_name": "Embassy Lake Terraces, Byatarayanapura, Bengaluru North City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, India"
+ },
+ "q:prestige shantiniketan, whitefield, bengaluru, karnataka": {
+  "lat": 12.9892717,
+  "lng": 77.7266513,
+  "display_name": "Prestige Shantiniketan, Whitefield Road, Tigalarapalya, Hoodi, Bengaluru East City Corporation, Bengaluru, Bangalore East, Bengaluru Urban, Karnataka, 560048, India"
+ },
+ "q:brigade gateway, rajajinagar, bengaluru, karnataka": {
+  "lat": 13.0126008,
+  "lng": 77.5551075,
+  "display_name": "Sheraton Grand Bangalore Hotel at Brigade Gateway, Dr. Rajkumar Road, Milk Colony, Subrahmanya Nagar, Subramanyanagara, Bengaluru West City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560055, India"
+ },
+ "q:snn clermont": {
+  "lat": 13.0417328,
+  "lng": 77.6092946,
+  "display_name": "SNN Clermont, Kempapura, Bengaluru North City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, India"
+ },
+ "q:prestige white meadows": {
+  "lat": 12.9753821,
+  "lng": 77.7527139,
+  "display_name": "Prestige White Meadows, S.M Krishna Ward, Bengaluru East City Corporation, Bengaluru, Bangalore East, Bengaluru Urban, Karnataka, India"
+ },
+ "q:shapoorji pallonji parkwest, binnypete, bengaluru, karnataka": {
+  "lat": 12.9661214,
+  "lng": 77.5592657,
+  "display_name": "Shapoorji Pallonji Parkwest, Binnypete, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, India"
+ },
+ "q:adarsh palm retreat": {
+  "lat": 12.9198212,
+  "lng": 77.6916244,
+  "display_name": "Adarsh Palm Retreat, Devarabeesanahalli, Shivanasamudra Ward, Bengaluru East City Corporation, Bengaluru, Bangalore East, Bengaluru Urban, Karnataka, India"
+ },
+ "q:windmills of your mind": {
+  "lat": 12.982529,
+  "lng": 77.7217679,
+  "display_name": "Windmills Craftworks, 331, 5B Road, Total Environment Windmills Of Your Mind, Sitaramapalya, Kaveri Nagara, Bengaluru East City Corporation, Bengaluru, Bangalore East, Bengaluru Urban, Karnataka, 560066, India"
+ },
+ "q:prestige jindal city": {
+  "lat": 13.054147,
+  "lng": 77.4887249,
+  "display_name": "Prestige Jindal City, Anchepalya, Madhavara, Chikkabidarakallu, Bangalore North, Bengaluru Urban, Karnataka, India"
+ },
+ "q:brigade exotica": {
+  "lat": 13.0440351,
+  "lng": 77.7449697,
+  "display_name": "Brigade Exotica, Bhandarpura, Bandapura, Bangalore East, Bengaluru Urban, Karnataka, India"
+ },
+ "q:sobha indraprastha": {
+  "lat": 12.9799199,
+  "lng": 77.5635383,
+  "display_name": "Sobha Indraprastha, Gopalpura, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, India"
+ },
+ "q:century ethos": {
+  "lat": 13.0622016,
+  "lng": 77.5950136,
+  "display_name": "Century Ethos, Byatarayanapura, Bengaluru North City Corporation, Bengaluru, Yelahanka taluku, Bengaluru Urban, Karnataka, India"
+ },
+ "q:purva tiara": {
+  "lat": 12.8957499,
+  "lng": 77.5791535,
+  "display_name": "Purva Tiara, RBI Layout, Bengaluru South City Corporation, Bengaluru, Bangalore South, Bengaluru Urban, Karnataka, India"
+ },
+ "q:brigade eternia, yelahanka, bengaluru, karnataka": {
+  "lat": 13.0944211,
+  "lng": 77.5925585,
+  "display_name": "Brigade Eternia (u/c), Judicial Layout, Nyayanga Badavane, Bengaluru North City Corporation, Bengaluru, Yelahanka taluku, Bengaluru Urban, Karnataka, India"
+ },
+ "q:l&t raintree boulevard": {
+  "lat": 13.0692178,
+  "lng": 77.5898146,
+  "display_name": "L&T Raintree Boulevard, Byatarayanapura, Bengaluru North City Corporation, Bengaluru, Yelahanka taluku, Bengaluru Urban, Karnataka, India"
+ },
+ "q:karle zenith, hebbal": {
+  "lat": 13.0482487,
+  "lng": 77.6185279,
+  "display_name": "Hebbal Fire Station, Karle Zenith Residency Road, Karle Zenith, Kempapura, Bengaluru North City Corporation, Bengaluru, Bangalore East, Bengaluru Urban, Karnataka, 560024, India"
+ },
+ "q:total environment pursuit of radical rhapsody, whitefield, bengaluru, karnataka": {
+  "failed": true,
+  "at": 1788787152901
+ },
+ "q:total environment pursuit of radical rhapsody, whitefield, bengaluru": {
+  "failed": true,
+  "at": 1788787152966
+ },
+ "q:total environment pursuit of radical rhapsody, whitefield": {
+  "failed": true,
+  "at": 1788787154022
+ },
+ "q:total environment pursuit of radical rhapsody": {
+  "failed": true,
+  "at": 1788787155132
+ },
+ "q:total environment pursuit of radical rhapsody, bengaluru": {
+  "failed": true,
+  "at": 1788787156229
+ },
+ "q:total environment pursuit of radical rhapsody bengaluru": {
+  "failed": true,
+  "at": 1788787157348
+ },
+ "q:prestige white meadows, whitefield, bengaluru, karnataka": {
+  "failed": true,
+  "at": 1788787158464
+ },
+ "q:prestige white meadows, whitefield, bengaluru": {
+  "failed": true,
+  "at": 1788787159576
+ },
+ "q:prestige white meadows, whitefield": {
+  "failed": true,
+  "at": 1788787160676
+ },
+ "q:sattva luxuria, malleshwaram, bengaluru, karnataka": {
+  "failed": true,
+  "at": 1788787161780
+ },
+ "q:sattva luxuria, malleshwaram, bengaluru": {
+  "failed": true,
+  "at": 1788787162885
+ },
+ "q:sattva luxuria, malleshwaram": {
+  "failed": true,
+  "at": 1788787163991
+ },
+ "q:sattva luxuria": {
+  "failed": true,
+  "at": 1788787165091
+ },
+ "q:sattva luxuria, bengaluru": {
+  "failed": true,
+  "at": 1788787166188
+ },
+ "q:sattva luxuria bengaluru": {
+  "failed": true,
+  "at": 1788787167307
+ },
+ "q:adarsh palm retreat, bellandur, bengaluru, karnataka": {
+  "failed": true,
+  "at": 1788787168416
+ },
+ "q:adarsh palm retreat, bellandur, bengaluru": {
+  "failed": true,
+  "at": 1788787169545
+ },
+ "q:adarsh palm retreat, bellandur": {
+  "failed": true,
+  "at": 1788787170658
+ },
+ "q:svasa homes, basavanagudi, bengaluru, karnataka": {
+  "failed": true,
+  "at": 1788787171980
+ },
+ "q:svasa homes, basavanagudi, bengaluru": {
+  "failed": true,
+  "at": 1788787174343
+ },
+ "q:svasa homes, basavanagudi": {
+  "failed": true,
+  "at": 1788787174352
+ },
+ "q:svasa homes": {
+  "failed": true,
+  "at": 1788787175460
+ },
+ "q:svasa homes, bengaluru": {
+  "failed": true,
+  "at": 1788787176565
+ },
+ "q:svasa homes bengaluru": {
+  "failed": true,
+  "at": 1788787177762
+ },
+ "q:windmills of your mind, whitefield, bengaluru, karnataka": {
+  "failed": true,
+  "at": 1788787178797
+ },
+ "q:windmills of your mind, whitefield, bengaluru": {
+  "failed": true,
+  "at": 1788787179886
+ },
+ "q:windmills of your mind, whitefield": {
+  "failed": true,
+  "at": 1788787181718
+ },
+ "q:prestige jindal city, tumkur road, bengaluru, karnataka": {
+  "failed": true,
+  "at": 1788787182118
+ },
+ "q:prestige jindal city, tumkur road, bengaluru": {
+  "failed": true,
+  "at": 1788787183233
+ },
+ "q:prestige jindal city, tumkur road": {
+  "failed": true,
+  "at": 1788787184337
+ },
+ "q:brigade exotica, old madras road, bengaluru, karnataka": {
+  "failed": true,
+  "at": 1788787185451
+ },
+ "q:brigade exotica, old madras road, bengaluru": {
+  "failed": true,
+  "at": 1788787186555
+ },
+ "q:brigade exotica, old madras road": {
+  "failed": true,
+  "at": 1788787187673
+ },
+ "q:sobha indraprastha, rajajinagar, bengaluru, karnataka": {
+  "failed": true,
+  "at": 1788787188773
+ },
+ "q:sobha indraprastha, rajajinagar, bengaluru": {
+  "failed": true,
+  "at": 1788787189875
+ },
+ "q:sobha indraprastha, rajajinagar": {
+  "failed": true,
+  "at": 1788787190978
+ },
+ "q:century ethos, hebbal, bengaluru, karnataka": {
+  "failed": true,
+  "at": 1788787192081
+ },
+ "q:century ethos, hebbal, bengaluru": {
+  "failed": true,
+  "at": 1788787193198
+ },
+ "q:century ethos, hebbal": {
+  "failed": true,
+  "at": 1788787194320
+ },
+ "q:sattva magnificia, old madras road, bengaluru, karnataka": {
+  "failed": true,
+  "at": 1788787195431
+ },
+ "q:sattva magnificia, old madras road, bengaluru": {
+  "failed": true,
+  "at": 1788787196535
+ },
+ "q:sattva magnificia, old madras road": {
+  "failed": true,
+  "at": 1788787198099
+ },
+ "q:sattva magnificia": {
+  "failed": true,
+  "at": 1788787198754
+ },
+ "q:sattva magnificia, bengaluru": {
+  "failed": true,
+  "at": 1788787199866
+ },
+ "q:sattva magnificia bengaluru": {
+  "failed": true,
+  "at": 1788787200968
+ },
+ "q:purva tiara, jp nagar, bengaluru, karnataka": {
+  "failed": true,
+  "at": 1788787202075
+ },
+ "q:purva tiara, jp nagar, bengaluru": {
+  "failed": true,
+  "at": 1788787204580
+ },
+ "q:purva tiara, jp nagar": {
+  "failed": true,
+  "at": 1788787204430
+ },
+ "q:concorde antares, vidyaranyapura, bengaluru, karnataka": {
+  "failed": true,
+  "at": 1788787205707
+ },
+ "q:concorde antares, vidyaranyapura, bengaluru": {
+  "failed": true,
+  "at": 1788787206698
+ },
+ "q:concorde antares, vidyaranyapura": {
+  "failed": true,
+  "at": 1788787207835
+ },
+ "q:concorde antares": {
+  "failed": true,
+  "at": 1788787208911
+ },
+ "q:concorde antares, bengaluru": {
+  "failed": true,
+  "at": 1788787210492
+ },
+ "q:concorde antares bengaluru": {
+  "failed": true,
+  "at": 1788787211171
+ },
+ "q:l&t raintree boulevard, hebbal, bengaluru, karnataka": {
+  "failed": true,
+  "at": 1788787212697
+ },
+ "q:l&t raintree boulevard, hebbal, bengaluru": {
+  "failed": true,
+  "at": 1788787213766
+ },
+ "q:l&t raintree boulevard, hebbal": {
+  "failed": true,
+  "at": 1788787214898
+ },
+ "q:karle zenith, hebbal, bengaluru, karnataka": {
+  "failed": true,
+  "at": 1788787216032
+ },
+ "q:karle zenith, hebbal, bengaluru": {
+  "failed": true,
+  "at": 1788787216867
+ },
+ "q:tata new haven, dasanapura, bengaluru, karnataka": {
+  "failed": true,
+  "at": 1788787218376
+ },
+ "q:tata new haven, dasanapura, bengaluru": {
+  "failed": true,
+  "at": 1788787219446
+ },
+ "q:tata new haven, dasanapura": {
+  "lat": 13.078069,
+  "lng": 77.4460846,
+  "display_name": "Depot-40 Dasanapura BMTC Bus Garage, Huskur Road, Tata Value Housing New Haven, Vaderahalli, Heggadadevanapura, Bangalore North, Bengaluru Urban, Karnataka, 562162, India"
+ },
+ "q:mahaveer sitara, jp nagar, bengaluru, karnataka": {
+  "failed": true,
+  "at": 1788787222174
+ },
+ "q:mahaveer sitara, jp nagar, bengaluru": {
+  "failed": true,
+  "at": 1788787223000
+ },
+ "q:mahaveer sitara, jp nagar": {
+  "failed": true,
+  "at": 1788787224727
+ },
+ "q:mahaveer sitara": {
+  "lat": 12.8937793,
+  "lng": 77.5875954,
+  "display_name": "Mahaveer Sitara Apartments, Puttenahalli, Bengaluru South City Corporation, Bengaluru, Bangalore South, Bengaluru Urban, Karnataka, India"
+ },
+ "q:dsr elite, mahadevapura, bengaluru, karnataka": {
+  "failed": true,
+  "at": 1788787226963
+ },
+ "q:dsr elite, mahadevapura, bengaluru": {
+  "failed": true,
+  "at": 1788787228472
+ },
+ "q:dsr elite, mahadevapura": {
+  "failed": true,
+  "at": 1788787229241
+ },
+ "q:dsr elite": {
+  "lat": 12.9931165,
+  "lng": 77.6894097,
+  "display_name": "DSR Elite, Garudachar Palya, Bengaluru East City Corporation, Bengaluru, Bangalore East, Bengaluru Urban, Karnataka, India"
+ },
+ "q:pebble bay apartments, dollars colony, bengaluru, karnataka": {
+  "failed": true,
+  "at": 1788787231792
+ },
+ "q:pebble bay apartments, dollars colony, bengaluru": {
+  "failed": true,
+  "at": 1788787233233
+ },
+ "q:pebble bay apartments, dollars colony": {
+  "failed": true,
+  "at": 1788787234255
+ },
+ "q:pebble bay apartments": {
+  "lat": 13.0448644,
+  "lng": 77.572164,
+  "display_name": "Pebble Bay Apartments, Nagashettyhalli, Bengaluru North City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, India"
+ },
+ "q:golden grand, yeshwanthpur, bengaluru, karnataka": {
+  "failed": true,
+  "at": 1788787236174
+ },
+ "q:golden grand, yeshwanthpur, bengaluru": {
+  "failed": true,
+  "at": 1788787237175
+ },
+ "q:golden grand, yeshwanthpur": {
+  "failed": true,
+  "at": 1788787238263
+ },
+ "q:golden grand": {
+  "lat": 13.0276222,
+  "lng": 77.5466087,
+  "display_name": "Golden Grand, Goraguntepalya, Bengaluru West City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, India"
+ },
+ "q:renaissance reserva, jalahalli, bengaluru, karnataka": {
+  "failed": true,
+  "at": 1788787240572
+ },
+ "q:renaissance reserva, jalahalli, bengaluru": {
+  "failed": true,
+  "at": 1788787241933
+ },
+ "q:renaissance reserva, jalahalli": {
+  "failed": true,
+  "at": 1788787243058
+ },
+ "q:renaissance reserva": {
+  "lat": 13.041603,
+  "lng": 77.547964,
+  "display_name": "Renaissance Reserva, Gokula, HMT Ward, Bengaluru North City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, India"
+ },
+ "q:provident sunworth, mysore road, bengaluru, karnataka": {
+  "failed": true,
+  "at": 1788787245118
+ },
+ "q:provident sunworth, mysore road, bengaluru": {
+  "failed": true,
+  "at": 1788787246114
+ },
+ "q:provident sunworth, mysore road": {
+  "failed": true,
+  "at": 1788787247429
+ },
+ "q:provident sunworth": {
+  "lat": 12.8812765,
+  "lng": 77.4703169,
+  "display_name": "Provident Sunworth, Venkatapura, Doddabele, Bangalore South, Bengaluru Urban, Karnataka, India"
+ },
+ "q:dyu art cafe koramangala bangalore": {
+  "lat": 12.9371896,
+  "lng": 77.6176798,
+  "display_name": "Dyu Art Cafe, Shop No. 1, No. 23 MIG, 1st B Main Road, Koramangala 8th Block, Adugodi, A Adugodi, Bengaluru South City Corporation, Bengaluru, Bangalore South, Bengaluru Urban, Karnataka, 560030, India"
+ },
+ "q:the hole in the wall cafe koramangala bangalore": {
+  "lat": 12.9347615,
+  "lng": 77.6254885,
+  "display_name": "The Hole In The Wall Cafe, 3, 8th Main Road, Jakkasandra Block, Kormangala East, Bengaluru South City Corporation, Bengaluru, Bangalore South, Bengaluru Urban, Karnataka, 560034, India"
+ },
+ "q:paper pie 100 feet rd indiranagar bangalore": {
+  "lat": 12.9809732,
+  "lng": 77.6410038,
+  "display_name": "Paper & Pie, 842A, 100 Feet Road, Old Binnamangala, Indiranagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560038, India"
+ },
+ "q:trippy goat cafe mg road bangalore": {
+  "lat": 12.973166,
+  "lng": 77.6143428,
+  "display_name": "Trippy Goat, Mahatma Gandhi Road, Craig Park Layout, Ashok Nagar, Ashokanagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560025, India"
+ },
+ "q:the bangalore cafe shanti nagar bangalore": {
+  "failed": true,
+  "at": 1788787254356
+ },
+ "q:cafe azzure mg road bangalore": {
+  "lat": 12.97501,
+  "lng": 77.6074728,
+  "display_name": "Cafe Azzure, Mahatma Gandhi Road, Ashok Nagar, Ashokanagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560001, India"
+ },
+ "q:araku coffee indiranagar bangalore": {
+  "lat": 12.9699145,
+  "lng": 77.639208,
+  "display_name": "Araku Coffee, 12th Main Road, Motappanapalya, Indiranagar, Jogpalya, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560008, India"
+ },
+ "q:matteo coffea church street bangalore": {
+  "failed": true,
+  "at": 1788787258316
+ },
+ "q:glens bakehouse indiranagar bangalore": {
+  "failed": true,
+  "at": 1788787259234
+ },
+ "q:the kind roastery and brew room indiranagar bangalore": {
+  "failed": true,
+  "at": 1788787260328
+ },
+ "q:lazy suzy indiranagar bangalore": {
+  "lat": 12.9708508,
+  "lng": 77.6474894,
+  "display_name": "Lazy Suzy, 80 Feet Road, HAL 2nd Stage, Kodihalli, Indiranagar, Bengaluru Central City Corporation, Bengaluru, Bangalore East, Bengaluru Urban, Karnataka, 560075, India"
+ },
+ "q:champaca bookstore cafe bangalore": {
+  "lat": 12.9873463,
+  "lng": 77.5959886,
+  "display_name": "Champaca Bookstore, Library & Cafe, 7/1, Edward Road, Kaverappa Layout, Vasanth Nagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560052, India"
+ },
+ "q:cafe noir ub city bangalore": {
+  "failed": true,
+  "at": 1788787263877
+ },
+ "q:third wave coffee koramangala bangalore": {
+  "lat": 12.9347397,
+  "lng": 77.6296212,
+  "display_name": "Third Wave Coffee Roasters, 1st A Cross, Green Leaf Layout, Kormangala East, Bengaluru South City Corporation, Bengaluru, Bangalore South, Bengaluru Urban, Karnataka, 560095, India"
+ },
+ "q:the white room coffee kitchen church street bangalore": {
+  "lat": 12.9751544,
+  "lng": 77.6031683,
+  "display_name": "The White Room Coffee & Kitchen, Church Street, Ashok Nagar, Ashokanagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560001, India"
+ },
+ "q:whitefield (kadugodi) metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787266774
+ },
+ "q:whitefield (kadugodi) metro station, bangalore": {
+  "failed": true,
+  "at": 1788787268044
+ },
+ "q:whitefield (kadugodi) metro station": {
+  "failed": true,
+  "at": 1788787269445
+ },
+ "q:whitefield (kadugodi) metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787269914
+ },
+ "q:whitefield (kadugodi) metro station bengaluru": {
+  "failed": true,
+  "at": 1788787271320
+ },
+ "q:hopefarm channasandra metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787272447
+ },
+ "q:hopefarm channasandra metro station, bangalore": {
+  "failed": true,
+  "at": 1788787273496
+ },
+ "q:hopefarm channasandra metro station": {
+  "failed": true,
+  "at": 1788787275065
+ },
+ "q:hopefarm channasandra metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787275784
+ },
+ "q:hopefarm channasandra metro station bengaluru": {
+  "failed": true,
+  "at": 1788787277251
+ },
+ "q:sri sathya sai hospital metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787279561
+ },
+ "q:sri sathya sai hospital metro station, bangalore": {
+  "failed": true,
+  "at": 1788787280433
+ },
+ "q:sri sathya sai hospital metro station": {
+  "failed": true,
+  "at": 1788787281406
+ },
+ "q:sri sathya sai hospital metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787282559
+ },
+ "q:sri sathya sai hospital metro station bengaluru": {
+  "failed": true,
+  "at": 1788787283502
+ },
+ "q:kundalahalli metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787285044
+ },
+ "q:kundalahalli metro station, bangalore": {
+  "failed": true,
+  "at": 1788787286066
+ },
+ "q:kundalahalli metro station": {
+  "failed": true,
+  "at": 1788787287212
+ },
+ "q:kundalahalli metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787288143
+ },
+ "q:kundalahalli metro station bengaluru": {
+  "failed": true,
+  "at": 1788787289447
+ },
+ "q:singayyanapalya metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787290074
+ },
+ "q:singayyanapalya metro station, bangalore": {
+  "failed": true,
+  "at": 1788787290951
+ },
+ "q:singayyanapalya metro station": {
+  "failed": true,
+  "at": 1788787292361
+ },
+ "q:singayyanapalya metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787293446
+ },
+ "q:singayyanapalya metro station bengaluru": {
+  "failed": true,
+  "at": 1788787294667
+ },
+ "q:krishnarajapura (kr puram) metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787295690
+ },
+ "q:krishnarajapura (kr puram) metro station, bangalore": {
+  "failed": true,
+  "at": 1788787296809
+ },
+ "q:krishnarajapura (kr puram) metro station": {
+  "failed": true,
+  "at": 1788787298251
+ },
+ "q:krishnarajapura (kr puram) metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787299005
+ },
+ "q:krishnarajapura (kr puram) metro station bengaluru": {
+  "failed": true,
+  "at": 1788787300195
+ },
+ "q:benniganahalli metro station, bangalore, karnataka": {
+  "lat": 12.9964275,
+  "lng": 77.668316,
+  "display_name": "Benniganahalli Metro Station, Swamy Vivekananda Road, Pai Layout, K.S. Nissar Ahmed Ward, Bengaluru East City Corporation, Bengaluru, Bangalore East, Bengaluru Urban, Karnataka, 560016, India"
+ },
+ "q:baiyappanahalli metro station, bangalore, karnataka": {
+  "lat": 12.9919374,
+  "lng": 77.6515996,
+  "display_name": "Baiyappanahalli Metro Station Back Gate, Railway Line Road, Baiyyappanahalli, Krishnaiahnapalya, Bengaluru Central City Corporation, Bengaluru, Bangalore East, Bengaluru Urban, Karnataka, 560033, India"
+ },
+ "q:swami vivekananda road metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787303265
+ },
+ "q:swami vivekananda road metro station, bangalore": {
+  "failed": true,
+  "at": 1788787304680
+ },
+ "q:swami vivekananda road metro station": {
+  "failed": true,
+  "at": 1788787305984
+ },
+ "q:swami vivekananda road metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787306785
+ },
+ "q:swami vivekananda road metro station bengaluru": {
+  "failed": true,
+  "at": 1788787308361
+ },
+ "q:indiranagar metro station, bangalore, karnataka": {
+  "lat": 12.9782941,
+  "lng": 77.6386519,
+  "display_name": "Indiranagar Metro Station, Chinmaya Mission Hospital Road, Indiranagar 1st Stage, Hoysala Nagara Central, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560038, India"
+ },
+ "q:halasuru metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787310378
+ },
+ "q:halasuru metro station, bangalore": {
+  "failed": true,
+  "at": 1788787311219
+ },
+ "q:halasuru metro station": {
+  "failed": true,
+  "at": 1788787312749
+ },
+ "q:halasuru metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787313407
+ },
+ "q:halasuru metro station bengaluru": {
+  "failed": true,
+  "at": 1788787314318
+ },
+ "q:trinity metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787316279
+ },
+ "q:trinity metro station, bangalore": {
+  "failed": true,
+  "at": 1788787317213
+ },
+ "q:trinity metro station": {
+  "failed": true,
+  "at": 1788787318769
+ },
+ "q:trinity metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787319782
+ },
+ "q:trinity metro station bengaluru": {
+  "failed": true,
+  "at": 1788787320572
+ },
+ "q:mahatma gandhi road (mg road) metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787321625
+ },
+ "q:mahatma gandhi road (mg road) metro station, bangalore": {
+  "failed": true,
+  "at": 1788787323021
+ },
+ "q:mahatma gandhi road (mg road) metro station": {
+  "lat": 12.9753877,
+  "lng": 77.6064952,
+  "display_name": "MG Road Metro Station, Mahatma Gandhi Road, Ashok Nagar, Ashokanagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560001, India"
+ },
+ "q:cubbon park metro station, bangalore, karnataka": {
+  "lat": 12.9807412,
+  "lng": 77.5984117,
+  "display_name": "Cubbon Park Metro Station, Cunningham Road, Shivajinagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560001, India"
+ },
+ "q:dr. b.r. ambedkar station (vidhana soudha) metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787327537
+ },
+ "q:dr. b.r. ambedkar station (vidhana soudha) metro station, bangalore": {
+  "failed": true,
+  "at": 1788787328444
+ },
+ "q:dr. b.r. ambedkar station (vidhana soudha) metro station": {
+  "failed": true,
+  "at": 1788787329481
+ },
+ "q:dr. b.r. ambedkar station (vidhana soudha) metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787330404
+ },
+ "q:dr. b.r. ambedkar station (vidhana soudha) metro station bengaluru": {
+  "failed": true,
+  "at": 1788787331943
+ },
+ "q:sir m. visvesvaraya station (central college) metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787332918
+ },
+ "q:sir m. visvesvaraya station (central college) metro station, bangalore": {
+  "failed": true,
+  "at": 1788787333588
+ },
+ "q:sir m. visvesvaraya station (central college) metro station": {
+  "failed": true,
+  "at": 1788787335013
+ },
+ "q:sir m. visvesvaraya station (central college) metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787336549
+ },
+ "q:sir m. visvesvaraya station (central college) metro station bengaluru": {
+  "failed": true,
+  "at": 1788787337166
+ },
+ "q:nadaprabhu kempegowda station (majestic) metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787338804
+ },
+ "q:nadaprabhu kempegowda station (majestic) metro station, bangalore": {
+  "failed": true,
+  "at": 1788787339601
+ },
+ "q:nadaprabhu kempegowda station (majestic) metro station": {
+  "failed": true,
+  "at": 1788787340991
+ },
+ "q:nadaprabhu kempegowda station (majestic) metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787341587
+ },
+ "q:nadaprabhu kempegowda station (majestic) metro station bengaluru": {
+  "failed": true,
+  "at": 1788787343510
+ },
+ "q:city railway station metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787344502
+ },
+ "q:city railway station metro station, bangalore": {
+  "failed": true,
+  "at": 1788787346175
+ },
+ "q:city railway station metro station": {
+  "lat": 28.6674493,
+  "lng": 77.2282488,
+  "display_name": "Kashmere Gate, Kashmere Gate Metro Station, Lothiyan Road, Kashmere Gate, Sadar Bazar, Old Delhi, City & Sadar, Delhi, Old Delhi, Delhi, 110006, India"
+ },
+ "q:magadi road metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787347973
+ },
+ "q:magadi road metro station, bangalore": {
+  "failed": true,
+  "at": 1788787349042
+ },
+ "q:magadi road metro station": {
+  "failed": true,
+  "at": 1788787350172
+ },
+ "q:magadi road metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787351033
+ },
+ "q:magadi road metro station bengaluru": {
+  "failed": true,
+  "at": 1788787352529
+ },
+ "q:hosahalli metro station, bangalore, karnataka": {
+  "lat": 12.9740795,
+  "lng": 77.5443065,
+  "display_name": "Manuvana/Hosahalli Metro station, Chord Road, Adi Chunchanagiri Ward, Bengaluru West City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560040, India"
+ },
+ "q:vijayanagar metro station, bangalore, karnataka": {
+  "lat": 12.9700505,
+  "lng": 77.5367565,
+  "display_name": "Aadishwar, Chord Road, M C Layout, Dr. Vishnuvardhan Ward, Bengaluru West City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560040, India"
+ },
+ "q:attiguppe metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787355664
+ },
+ "q:attiguppe metro station, bangalore": {
+  "failed": true,
+  "at": 1788787356685
+ },
+ "q:attiguppe metro station": {
+  "failed": true,
+  "at": 1788787357678
+ },
+ "q:attiguppe metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787359014
+ },
+ "q:attiguppe metro station bengaluru": {
+  "failed": true,
+  "at": 1788787361178
+ },
+ "q:deepanjali nagar metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787361500
+ },
+ "q:deepanjali nagar metro station, bangalore": {
+  "failed": true,
+  "at": 1788787363162
+ },
+ "q:deepanjali nagar metro station": {
+  "failed": true,
+  "at": 1788787363778
+ },
+ "q:deepanjali nagar metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787365221
+ },
+ "q:deepanjali nagar metro station bengaluru": {
+  "failed": true,
+  "at": 1788787366449
+ },
+ "q:mysore road metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787367680
+ },
+ "q:mysore road metro station, bangalore": {
+  "failed": true,
+  "at": 1788787368109
+ },
+ "q:mysore road metro station": {
+  "lat": 12.9078841,
+  "lng": 77.4764561,
+  "display_name": "Kengeri Metro Station, Mysore Road, Hemmigepura, Bengaluru West City Corporation, Bengaluru, Bangalore South, Bengaluru Urban, Karnataka, 560060, India"
+ },
+ "q:pantharapalya - nayandahalli metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787371247
+ },
+ "q:pantharapalya - nayandahalli metro station, bangalore": {
+  "failed": true,
+  "at": 1788787372267
+ },
+ "q:pantharapalya - nayandahalli metro station": {
+  "failed": true,
+  "at": 1788787375572
+ },
+ "q:pantharapalya - nayandahalli metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787376446
+ },
+ "q:pantharapalya - nayandahalli metro station bengaluru": {
+  "failed": true,
+  "at": 1788787377497
+ },
+ "q:rajarajeshwari nagar metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787378614
+ },
+ "q:rajarajeshwari nagar metro station, bangalore": {
+  "failed": true,
+  "at": 1788787380691
+ },
+ "q:rajarajeshwari nagar metro station": {
+  "lat": 12.9360241,
+  "lng": 77.5188109,
+  "display_name": "Rajarajeshwari Nagar Metro Station Parking, Kenchenahalli Main Road, Bangarappa Nagara, Bengaluru West City Corporation, Bengaluru, Bangalore South, Bengaluru Urban, Karnataka, 560039, India"
+ },
+ "q:jnanabharathi metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787382941
+ },
+ "q:jnanabharathi metro station, bangalore": {
+  "failed": true,
+  "at": 1788787384113
+ },
+ "q:jnanabharathi metro station": {
+  "failed": true,
+  "at": 1788787385405
+ },
+ "q:jnanabharathi metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787386265
+ },
+ "q:jnanabharathi metro station bengaluru": {
+  "failed": true,
+  "at": 1788787387381
+ },
+ "q:pattanagere metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787388476
+ },
+ "q:pattanagere metro station, bangalore": {
+  "failed": true,
+  "at": 1788787390112
+ },
+ "q:pattanagere metro station": {
+  "failed": true,
+  "at": 1788787391209
+ },
+ "q:pattanagere metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787392379
+ },
+ "q:pattanagere metro station bengaluru": {
+  "failed": true,
+  "at": 1788787393868
+ },
+ "q:kengeri metro station, bangalore, karnataka": {
+  "lat": 12.9078841,
+  "lng": 77.4764561,
+  "display_name": "Kengeri Metro Station, Mysore Road, Hemmigepura, Bengaluru West City Corporation, Bengaluru, Bangalore South, Bengaluru Urban, Karnataka, 560060, India"
+ },
+ "q:challaghatta metro station, bangalore, karnataka": {
+  "lat": 12.8974273,
+  "lng": 77.4613082,
+  "display_name": "Challaghatta Metro Station, Bengaluru-Mysuru Expressway, Hemmigepura, Kambipura, Doddabele, Bangalore South, Bengaluru Urban, Karnataka, 560060, India"
+ },
+ "q:madavara (biec) metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787396473
+ },
+ "q:madavara (biec) metro station, bangalore": {
+  "failed": true,
+  "at": 1788787398289
+ },
+ "q:madavara (biec) metro station": {
+  "failed": true,
+  "at": 1788787398712
+ },
+ "q:madavara (biec) metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787400520
+ },
+ "q:madavara (biec) metro station bengaluru": {
+  "failed": true,
+  "at": 1788787401266
+ },
+ "q:chikkabanavara metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787402355
+ },
+ "q:chikkabanavara metro station, bangalore": {
+  "failed": true,
+  "at": 1788787403527
+ },
+ "q:chikkabanavara metro station": {
+  "failed": true,
+  "at": 1788787404641
+ },
+ "q:chikkabanavara metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787405659
+ },
+ "q:chikkabanavara metro station bengaluru": {
+  "failed": true,
+  "at": 1788787406490
+ },
+ "q:nagasandra metro station, bangalore, karnataka": {
+  "lat": 13.0480429,
+  "lng": 77.5005121,
+  "display_name": "Nagasandra Metro Station Parking, Goraguntepalya Flyover, Peenya Industrial Area, Chokkasandra, Bengaluru North City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560057, India"
+ },
+ "q:dasarahalli metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787409561
+ },
+ "q:dasarahalli metro station, bangalore": {
+  "failed": true,
+  "at": 1788787409897
+ },
+ "q:dasarahalli metro station": {
+  "failed": true,
+  "at": 1788787411647
+ },
+ "q:dasarahalli metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787412528
+ },
+ "q:dasarahalli metro station bengaluru": {
+  "failed": true,
+  "at": 1788787413893
+ },
+ "q:jalahalli metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787414747
+ },
+ "q:jalahalli metro station, bangalore": {
+  "failed": true,
+  "at": 1788787415902
+ },
+ "q:jalahalli metro station": {
+  "failed": true,
+  "at": 1788787416472
+ },
+ "q:jalahalli metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787418310
+ },
+ "q:jalahalli metro station bengaluru": {
+  "failed": true,
+  "at": 1788787418725
+ },
+ "q:peenya industry metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787420121
+ },
+ "q:peenya industry metro station, bangalore": {
+  "failed": true,
+  "at": 1788787420927
+ },
+ "q:peenya industry metro station": {
+  "failed": true,
+  "at": 1788787422718
+ },
+ "q:peenya industry metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787423496
+ },
+ "q:peenya industry metro station bengaluru": {
+  "failed": true,
+  "at": 1788787424599
+ },
+ "q:peenya metro station, bangalore, karnataka": {
+  "lat": 13.0358031,
+  "lng": 77.5255837,
+  "display_name": "Peenya Metro Station, Tumkur Road, Peenya Industrial Area, Goragunte Palya, Peenya, Bengaluru West City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560058, India"
+ },
+ "q:goraguntepalya metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787426721
+ },
+ "q:goraguntepalya metro station, bangalore": {
+  "failed": true,
+  "at": 1788787427614
+ },
+ "q:goraguntepalya metro station": {
+  "failed": true,
+  "at": 1788787429034
+ },
+ "q:goraguntepalya metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787430008
+ },
+ "q:goraguntepalya metro station bengaluru": {
+  "failed": true,
+  "at": 1788787430902
+ },
+ "q:yeshwanthpur metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787432396
+ },
+ "q:yeshwanthpur metro station, bangalore": {
+  "failed": true,
+  "at": 1788787433563
+ },
+ "q:yeshwanthpur metro station": {
+  "failed": true,
+  "at": 1788787434546
+ },
+ "q:yeshwanthpur metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787435990
+ },
+ "q:yeshwanthpur metro station bengaluru": {
+  "failed": true,
+  "at": 1788787437113
+ },
+ "q:sandal soap factory metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787437533
+ },
+ "q:sandal soap factory metro station, bangalore": {
+  "failed": true,
+  "at": 1788787439008
+ },
+ "q:sandal soap factory metro station": {
+  "failed": true,
+  "at": 1788787439827
+ },
+ "q:sandal soap factory metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787441142
+ },
+ "q:sandal soap factory metro station bengaluru": {
+  "failed": true,
+  "at": 1788787442635
+ },
+ "q:mahalakshmi metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787443768
+ },
+ "q:mahalakshmi metro station, bangalore": {
+  "failed": true,
+  "at": 1788787444790
+ },
+ "q:mahalakshmi metro station": {
+  "failed": true,
+  "at": 1788787445324
+ },
+ "q:mahalakshmi metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787446669
+ },
+ "q:mahalakshmi metro station bengaluru": {
+  "failed": true,
+  "at": 1788787447962
+ },
+ "q:rajajinagar metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787449345
+ },
+ "q:rajajinagar metro station, bangalore": {
+  "failed": true,
+  "at": 1788787450598
+ },
+ "q:rajajinagar metro station": {
+  "failed": true,
+  "at": 1788787450889
+ },
+ "q:rajajinagar metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787451985
+ },
+ "q:rajajinagar metro station bengaluru": {
+  "failed": true,
+  "at": 1788787453650
+ },
+ "q:kuempu road metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787455043
+ },
+ "q:kuempu road metro station, bangalore": {
+  "failed": true,
+  "at": 1788787455666
+ },
+ "q:kuempu road metro station": {
+  "failed": true,
+  "at": 1788787457134
+ },
+ "q:kuempu road metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787458056
+ },
+ "q:kuempu road metro station bengaluru": {
+  "failed": true,
+  "at": 1788787458817
+ },
+ "q:srirampura metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787460909
+ },
+ "q:srirampura metro station, bangalore": {
+  "failed": true,
+  "at": 1788787461144
+ },
+ "q:srirampura metro station": {
+  "failed": true,
+  "at": 1788787462607
+ },
+ "q:srirampura metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787463836
+ },
+ "q:srirampura metro station bengaluru": {
+  "failed": true,
+  "at": 1788787464532
+ },
+ "q:mantri square sampige road metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787465910
+ },
+ "q:mantri square sampige road metro station, bangalore": {
+  "failed": true,
+  "at": 1788787467046
+ },
+ "q:mantri square sampige road metro station": {
+  "failed": true,
+  "at": 1788787469057
+ },
+ "q:mantri square sampige road metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787469589
+ },
+ "q:mantri square sampige road metro station bengaluru": {
+  "failed": true,
+  "at": 1788787471106
+ },
+ "q:chikkapete metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787472374
+ },
+ "q:chikkapete metro station, bangalore": {
+  "failed": true,
+  "at": 1788787473085
+ },
+ "q:chikkapete metro station": {
+  "failed": true,
+  "at": 1788787474212
+ },
+ "q:chikkapete metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787475309
+ },
+ "q:chikkapete metro station bengaluru": {
+  "failed": true,
+  "at": 1788787476824
+ },
+ "q:krishna rajendra market (kr market) metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787478067
+ },
+ "q:krishna rajendra market (kr market) metro station, bangalore": {
+  "failed": true,
+  "at": 1788787478886
+ },
+ "q:krishna rajendra market (kr market) metro station": {
+  "failed": true,
+  "at": 1788787480131
+ },
+ "q:krishna rajendra market (kr market) metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787481132
+ },
+ "q:krishna rajendra market (kr market) metro station bengaluru": {
+  "failed": true,
+  "at": 1788787482416
+ },
+ "q:national college metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787483215
+ },
+ "q:national college metro station, bangalore": {
+  "failed": true,
+  "at": 1788787484824
+ },
+ "q:national college metro station": {
+  "lat": 28.6718164,
+  "lng": 77.2776882,
+  "display_name": "Welcome Metro Station (Red Line), Welcome Metro Station, GT Road, Kanti Nagar Extension, Shahdara South, Delhi, East Delhi, Delhi, 110032, India"
+ },
+ "q:lalbagh metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787486145
+ },
+ "q:lalbagh metro station, bangalore": {
+  "failed": true,
+  "at": 1788787487554
+ },
+ "q:lalbagh metro station": {
+  "failed": true,
+  "at": 1788787488560
+ },
+ "q:lalbagh metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787491566
+ },
+ "q:lalbagh metro station bengaluru": {
+  "failed": true,
+  "at": 1788787492956
+ },
+ "q:south end circle metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787494757
+ },
+ "q:south end circle metro station, bangalore": {
+  "failed": true,
+  "at": 1788787496192
+ },
+ "q:south end circle metro station": {
+  "failed": true,
+  "at": 1788787498206
+ },
+ "q:south end circle metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787499058
+ },
+ "q:south end circle metro station bengaluru": {
+  "failed": true,
+  "at": 1788787499645
+ },
+ "q:jayanagar metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787803529
+ },
+ "q:jayanagar metro station, bangalore": {
+  "failed": true,
+  "at": 1788787804311
+ },
+ "q:jayanagar metro station": {
+  "lat": 12.9287715,
+  "lng": 77.580345,
+  "display_name": "Jayanagara Metro Station, 30th Cross Road, Geetha Colony, Jayanagar 4th Block, Byrasandra, Bengaluru South City Corporation, Bengaluru, Bangalore South, Bengaluru Urban, Karnataka, 560011, India"
+ },
+ "q:rashtreeya vidyalaya road (rv road) metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787806581
+ },
+ "q:rashtreeya vidyalaya road (rv road) metro station, bangalore": {
+  "failed": true,
+  "at": 1788787807658
+ },
+ "q:rashtreeya vidyalaya road (rv road) metro station": {
+  "failed": true,
+  "at": 1788787808956
+ },
+ "q:rashtreeya vidyalaya road (rv road) metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787810157
+ },
+ "q:rashtreeya vidyalaya road (rv road) metro station bengaluru": {
+  "failed": true,
+  "at": 1788787811323
+ },
+ "q:banashankari metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787811710
+ },
+ "q:banashankari metro station, bangalore": {
+  "failed": true,
+  "at": 1788787813270
+ },
+ "q:banashankari metro station": {
+  "failed": true,
+  "at": 1788787814373
+ },
+ "q:banashankari metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787815039
+ },
+ "q:banashankari metro station bengaluru": {
+  "failed": true,
+  "at": 1788787816812
+ },
+ "q:jaya prakash nagar (jp nagar) metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787817355
+ },
+ "q:jaya prakash nagar (jp nagar) metro station, bangalore": {
+  "failed": true,
+  "at": 1788787818965
+ },
+ "q:jaya prakash nagar (jp nagar) metro station": {
+  "failed": true,
+  "at": 1788787820029
+ },
+ "q:jaya prakash nagar (jp nagar) metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787820642
+ },
+ "q:jaya prakash nagar (jp nagar) metro station bengaluru": {
+  "failed": true,
+  "at": 1788787823049
+ },
+ "q:yelachenahalli metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787823780
+ },
+ "q:yelachenahalli metro station, bangalore": {
+  "failed": true,
+  "at": 1788787825005
+ },
+ "q:yelachenahalli metro station": {
+  "failed": true,
+  "at": 1788787826846
+ },
+ "q:yelachenahalli metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787827545
+ },
+ "q:yelachenahalli metro station bengaluru": {
+  "failed": true,
+  "at": 1788787829155
+ },
+ "q:konanakunte cross metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787830118
+ },
+ "q:konanakunte cross metro station, bangalore": {
+  "failed": true,
+  "at": 1788787830657
+ },
+ "q:konanakunte cross metro station": {
+  "failed": true,
+  "at": 1788787832021
+ },
+ "q:konanakunte cross metro station, bengaluru": {
+  "failed": true,
+  "at": 1788787832736
+ },
+ "q:konanakunte cross metro station bengaluru": {
+  "failed": true,
+  "at": 1788787834529
+ },
+ "q:doddakallasandra metro station, bangalore, karnataka": {
+  "lat": 12.8846358,
+  "lng": 77.5522663,
+  "display_name": "Doddakallasandra Metro Station, Kanakapura Road, Anjanapura, Bengaluru South City Corporation, Bengaluru, Bangalore South, Bengaluru Urban, Karnataka, 560062, India"
+ },
+ "q:vajarahalli metro station, bangalore, karnataka": {
+  "lat": 12.8771394,
+  "lng": 77.5444517,
+  "display_name": "Vajarahalli, Kanakapura Road, Judicial Layout, Vajrahalli, Talagattapura, Bengaluru South City Corporation, Bengaluru, Bangalore South, Bengaluru Urban, Karnataka, 560109, India"
+ },
+ "q:thalaghattapura metro station, bangalore, karnataka": {
+  "failed": true,
+  "at": 1788787837209
+ },
+ "q:thalaghattapura metro station, bangalore": {
+  "failed": true,
+  "at": 1788787839077
+ },
+ "q:thalaghattapura metro station": {
+  "lat": 12.8712967,
+  "lng": 77.5385602,
+  "display_name": "Thalagattapura Metro Station, Kanakapura Road, Thalaghattapura, Vajrahalli, Talagattapura, Bengaluru South City Corporation, Bengaluru, Bangalore South, Bengaluru Urban, Karnataka, 560062, India"
+ },
+ "q:silk institute metro station, bangalore, karnataka": {
+  "lat": 12.8610895,
+  "lng": 77.5297183,
+  "display_name": "Silk Institute Metro Station, Kanakapura Road, Talagattapura, Bengaluru South City Corporation, Bengaluru, Bangalore South, Bengaluru Urban, Karnataka, 560062, India"
+ },
+ "q:prestige kingfisher towers, lavelle road, bengaluru, karnataka": {
+  "failed": true,
+  "at": 1788933662340
+ },
+ "q:prestige kingfisher towers, lavelle road, bengaluru": {
+  "failed": true,
+  "at": 1788933663341
+ },
+ "q:prestige kingfisher towers, lavelle road": {
+  "failed": true,
+  "at": 1788933664442
+ },
+ "q:embassy lake terraces, hebbal, bengaluru, karnataka": {
+  "failed": true,
+  "at": 1788933665543
+ },
+ "q:embassy lake terraces, hebbal, bengaluru": {
+  "failed": true,
+  "at": 1788933666644
+ },
+ "q:embassy lake terraces, hebbal": {
+  "failed": true,
+  "at": 1788933667744
+ },
+ "q:snn clermont, hebbal, bengaluru, karnataka": {
+  "failed": true,
+  "at": 1788933668846
+ },
+ "q:snn clermont, hebbal, bengaluru": {
+  "failed": true,
+  "at": 1788933669947
+ },
+ "q:snn clermont, hebbal": {
+  "failed": true,
+  "at": 1788933671045
+ },
+ "q:place_id:chijs-prx7lqudsraaftqgvl1uq": {
+  "failed": true,
+  "at": 1789807946141
+ },
+ "q:place_id:chijs-prx7lqudsraaftqgvl1uq, bengaluru": {
+  "failed": true,
+  "at": 1789807947326
+ },
+ "q:place_id:chijs-prx7lqudsraaftqgvl1uq bengaluru": {
+  "failed": true,
+  "at": 1789807948088
+ },
+ "q:place_id:chijwt6vuvbxudsrondibwk3gou": {
+  "failed": true,
+  "at": 1789807949617
+ },
+ "q:place_id:chijwt6vuvbxudsrondibwk3gou, bengaluru": {
+  "failed": true,
+  "at": 1789807951220
+ },
+ "q:place_id:chijwt6vuvbxudsrondibwk3gou bengaluru": {
+  "failed": true,
+  "at": 1789807952141
+ },
+ "q:place_id:chij666wzvfxudsrbmw_eabltg0": {
+  "failed": true,
+  "at": 1789807952859
+ },
+ "q:place_id:chij666wzvfxudsrbmw_eabltg0, bengaluru": {
+  "failed": true,
+  "at": 1789807954087
+ },
+ "q:place_id:chij666wzvfxudsrbmw_eabltg0 bengaluru": {
+  "failed": true,
+  "at": 1789807955427
+ },
+ "q:place_id:chijdzgm8kzxudsr67qaoean2g4": {
+  "failed": true,
+  "at": 1789807955920
+ },
+ "q:place_id:chijdzgm8kzxudsr67qaoean2g4, bengaluru": {
+  "failed": true,
+  "at": 1789807957576
+ },
+ "q:place_id:chijdzgm8kzxudsr67qaoean2g4 bengaluru": {
+  "failed": true,
+  "at": 1789807958529
+ },
+ "q:place_id:chijgdprvk_xudsr5n9jvhdpceg": {
+  "failed": true,
+  "at": 1789807959311
+ },
+ "q:place_id:chijgdprvk_xudsr5n9jvhdpceg, bengaluru": {
+  "failed": true,
+  "at": 1789807960634
+ },
+ "q:place_id:chijgdprvk_xudsr5n9jvhdpceg bengaluru": {
+  "failed": true,
+  "at": 1789807961337
+ },
+ "q:place_id:chijx8r1mszbudsrdpamcxrpiha": {
+  "failed": true,
+  "at": 1789807962791
+ },
+ "q:place_id:chijx8r1mszbudsrdpamcxrpiha, bengaluru": {
+  "failed": true,
+  "at": 1789807963511
+ },
+ "q:place_id:chijx8r1mszbudsrdpamcxrpiha bengaluru": {
+  "failed": true,
+  "at": 1789807964650
+ },
+ "q:place_id:chijwyxzpzdxudsrkdwmom3gudu": {
+  "failed": true,
+  "at": 1789807965716
+ },
+ "q:place_id:chijwyxzpzdxudsrkdwmom3gudu, bengaluru": {
+  "failed": true,
+  "at": 1789807966926
+ },
+ "q:place_id:chijwyxzpzdxudsrkdwmom3gudu bengaluru": {
+  "failed": true,
+  "at": 1789807968373
+ },
+ "q:place_id:chijc5-qd_jxudsrbsrzdzf18tq": {
+  "failed": true,
+  "at": 1789807970163
+ },
+ "q:place_id:chijc5-qd_jxudsrbsrzdzf18tq, bengaluru": {
+  "failed": true,
+  "at": 1789807971188
+ },
+ "q:place_id:chijc5-qd_jxudsrbsrzdzf18tq bengaluru": {
+  "failed": true,
+  "at": 1789807971803
+ },
+ "q:place_id:chijp8fkdorxudsrwghwxmoxm_4": {
+  "failed": true,
+  "at": 1789807972899
+ },
+ "q:place_id:chijp8fkdorxudsrwghwxmoxm_4, bengaluru": {
+  "failed": true,
+  "at": 1789807974101
+ },
+ "q:place_id:chijp8fkdorxudsrwghwxmoxm_4 bengaluru": {
+  "failed": true,
+  "at": 1789807975694
+ },
+ "q:place_id:chijybfvcvfxudsrwrmd9k_grnq": {
+  "failed": true,
+  "at": 1789807975880
+ },
+ "q:place_id:chijybfvcvfxudsrwrmd9k_grnq, bengaluru": {
+  "failed": true,
+  "at": 1789807977435
+ },
+ "q:place_id:chijybfvcvfxudsrwrmd9k_grnq bengaluru": {
+  "failed": true,
+  "at": 1789807978460
+ },
+ "q:place_id:chijd3dq8rpxudsr9ed_shwglks": {
+  "failed": true,
+  "at": 1789807979191
+ },
+ "q:place_id:chijd3dq8rpxudsr9ed_shwglks, bengaluru": {
+  "failed": true,
+  "at": 1789807980931
+ },
+ "q:place_id:chijd3dq8rpxudsr9ed_shwglks bengaluru": {
+  "failed": true,
+  "at": 1789807981377
+ },
+ "q:place_id:chij_4hcstvzudsrfosejxkxg3c": {
+  "failed": true,
+  "at": 1789807982502
+ },
+ "q:place_id:chij_4hcstvzudsrfosejxkxg3c, bengaluru": {
+  "failed": true,
+  "at": 1789807984090
+ },
+ "q:place_id:chij_4hcstvzudsrfosejxkxg3c bengaluru": {
+  "failed": true,
+  "at": 1789807984994
+ },
+ "q:place_id:chijbsjza_dxudsrdk4pvmf4l0c": {
+  "failed": true,
+  "at": 1789807986148
+ },
+ "q:place_id:chijbsjza_dxudsrdk4pvmf4l0c, bengaluru": {
+  "failed": true,
+  "at": 1789807986900
+ },
+ "q:place_id:chijbsjza_dxudsrdk4pvmf4l0c bengaluru": {
+  "failed": true,
+  "at": 1789807988187
+ },
+ "q:place_id:chijjwsek0bxudsri6du9sknyjq": {
+  "failed": true,
+  "at": 1789807989129
+ },
+ "q:place_id:chijjwsek0bxudsri6du9sknyjq, bengaluru": {
+  "failed": true,
+  "at": 1789807990202
+ },
+ "q:place_id:chijjwsek0bxudsri6du9sknyjq bengaluru": {
+  "failed": true,
+  "at": 1789807991304
+ },
+ "q:place_id:chijc1msjwxxudsrwvrilbe0hbk": {
+  "failed": true,
+  "at": 1789807993716
+ },
+ "q:place_id:chijc1msjwxxudsrwvrilbe0hbk, bengaluru": {
+  "failed": true,
+  "at": 1789807993933
+ },
+ "q:place_id:chijc1msjwxxudsrwvrilbe0hbk bengaluru": {
+  "failed": true,
+  "at": 1789807995015
+ },
+ "q:place_id:chij95poto3xudsrf9mmh3pwjsw": {
+  "failed": true,
+  "at": 1789807996380
+ },
+ "q:place_id:chij95poto3xudsrf9mmh3pwjsw, bengaluru": {
+  "failed": true,
+  "at": 1789807997215
+ },
+ "q:place_id:chij95poto3xudsrf9mmh3pwjsw bengaluru": {
+  "failed": true,
+  "at": 1789807998734
+ },
+ "q:place_id:chijwx-fsjrrudsrlyak174ok0c": {
+  "failed": true,
+  "at": 1789807999434
+ },
+ "q:place_id:chijwx-fsjrrudsrlyak174ok0c, bengaluru": {
+  "failed": true,
+  "at": 1789808000518
+ },
+ "q:place_id:chijwx-fsjrrudsrlyak174ok0c bengaluru": {
+  "failed": true,
+  "at": 1789808001618
+ },
+ "q:place_id:chijyfdvrwpxudsrzerkml8l-au": {
+  "failed": true,
+  "at": 1789808002760
+ },
+ "q:place_id:chijyfdvrwpxudsrzerkml8l-au, bengaluru": {
+  "failed": true,
+  "at": 1789808004266
+ },
+ "q:place_id:chijyfdvrwpxudsrzerkml8l-au bengaluru": {
+  "failed": true,
+  "at": 1789808005286
+ },
+ "q:place_id:chijjy8ck_nzudsr_tgxndiqsli": {
+  "failed": true,
+  "at": 1789808006618
+ },
+ "q:place_id:chijjy8ck_nzudsr_tgxndiqsli, bengaluru": {
+  "failed": true,
+  "at": 1789808007143
+ },
+ "q:place_id:chijjy8ck_nzudsr_tgxndiqsli bengaluru": {
+  "failed": true,
+  "at": 1789808008974
+ },
+ "q:place_id:chijj0zstyhzudsr0etv0u_iwl8": {
+  "failed": true,
+  "at": 1789808009997
+ },
+ "q:place_id:chijj0zstyhzudsr0etv0u_iwl8, bengaluru": {
+  "failed": true,
+  "at": 1789808010532
+ },
+ "q:place_id:chijj0zstyhzudsr0etv0u_iwl8 bengaluru": {
+  "failed": true,
+  "at": 1789808012045
+ },
+ "q:place_id:chijavcslzmzrjsrdgncszkkj0s": {
+  "failed": true,
+  "at": 1789808013275
+ },
+ "q:place_id:chijavcslzmzrjsrdgncszkkj0s, bengaluru": {
+  "failed": true,
+  "at": 1789808014502
+ },
+ "q:place_id:chijavcslzmzrjsrdgncszkkj0s bengaluru": {
+  "failed": true,
+  "at": 1789808015219
+ },
+ "q:place_id:chijaqaa8ogbrjsrofu1d-abebs": {
+  "failed": true,
+  "at": 1789808016756
+ },
+ "q:place_id:chijaqaa8ogbrjsrofu1d-abebs, bengaluru": {
+  "failed": true,
+  "at": 1789808017150
+ },
+ "q:place_id:chijaqaa8ogbrjsrofu1d-abebs bengaluru": {
+  "failed": true,
+  "at": 1789808018399
+ },
+ "q:place_id:chijlapleiyzrjsrh1bgd6zobcw": {
+  "failed": true,
+  "at": 1789808019933
+ },
+ "q:place_id:chijlapleiyzrjsrh1bgd6zobcw, bengaluru": {
+  "failed": true,
+  "at": 1789808020493
+ },
+ "q:place_id:chijlapleiyzrjsrh1bgd6zobcw bengaluru": {
+  "failed": true,
+  "at": 1789808021772
+ },
+ "q:place_id:chijbvu9tfuzrjsrnffxcx0lcqc": {
+  "failed": true,
+  "at": 1789808023209
+ },
+ "q:place_id:chijbvu9tfuzrjsrnffxcx0lcqc, bengaluru": {
+  "failed": true,
+  "at": 1789808023821
+ },
+ "q:place_id:chijbvu9tfuzrjsrnffxcx0lcqc bengaluru": {
+  "failed": true,
+  "at": 1789808025157
+ },
+ "q:place_id:chijmcindqsqrjsryd6d-q7i2za": {
+  "failed": true,
+  "at": 1789808026178
+ },
+ "q:place_id:chijmcindqsqrjsryd6d-q7i2za, bengaluru": {
+  "failed": true,
+  "at": 1789808027612
+ },
+ "q:place_id:chijmcindqsqrjsryd6d-q7i2za bengaluru": {
+  "failed": true,
+  "at": 1789808028250
+ },
+ "q:place_id:chijnb4s-oezrjsrhz-c6bwg4b0": {
+  "failed": true,
+  "at": 1789808029863
+ },
+ "q:place_id:chijnb4s-oezrjsrhz-c6bwg4b0, bengaluru": {
+  "failed": true,
+  "at": 1789808030263
+ },
+ "q:place_id:chijnb4s-oezrjsrhz-c6bwg4b0 bengaluru": {
+  "failed": true,
+  "at": 1789808031707
+ },
+ "q:place_id:chijl65o4g4xrjsrzzi_ywgxjke": {
+  "failed": true,
+  "at": 1789808032631
+ },
+ "q:place_id:chijl65o4g4xrjsrzzi_ywgxjke, bengaluru": {
+  "failed": true,
+  "at": 1789808033755
+ },
+ "q:place_id:chijl65o4g4xrjsrzzi_ywgxjke bengaluru": {
+  "failed": true,
+  "at": 1789808035087
+ },
+ "q:place_id:chijjxoivp8yrjsrku9y1zhcola": {
+  "failed": true,
+  "at": 1789808036518
+ },
+ "q:place_id:chijjxoivp8yrjsrku9y1zhcola, bengaluru": {
+  "failed": true,
+  "at": 1789808037748
+ },
+ "q:place_id:chijjxoivp8yrjsrku9y1zhcola bengaluru": {
+  "failed": true,
+  "at": 1789808038771
+ },
+ "q:place_id:chijrz_5tqwyrjsrnzjs72bcy0o": {
+  "failed": true,
+  "at": 1789808039363
+ },
+ "q:place_id:chijrz_5tqwyrjsrnzjs72bcy0o, bengaluru": {
+  "failed": true,
+  "at": 1789808040922
+ },
+ "q:place_id:chijrz_5tqwyrjsrnzjs72bcy0o bengaluru": {
+  "failed": true,
+  "at": 1789808041575
+ },
+ "q:place_id:chijtfho-nibrjsriasdndn0ens": {
+  "failed": true,
+  "at": 1789808042414
+ },
+ "q:place_id:chijtfho-nibrjsriasdndn0ens, bengaluru": {
+  "failed": true,
+  "at": 1789808043978
+ },
+ "q:place_id:chijtfho-nibrjsriasdndn0ens bengaluru": {
+  "failed": true,
+  "at": 1789808044711
+ },
+ "q:place_id:chijbttlufiurjsr5we8alua0mm": {
+  "failed": true,
+  "at": 1789808045939
+ },
+ "q:place_id:chijbttlufiurjsr5we8alua0mm, bengaluru": {
+  "failed": true,
+  "at": 1789808047168
+ },
+ "q:place_id:chijbttlufiurjsr5we8alua0mm bengaluru": {
+  "failed": true,
+  "at": 1789808047900
+ },
+ "q:place_id:chijy4cemfsprjsr4gm6r7uotpm": {
+  "failed": true,
+  "at": 1789808049421
+ },
+ "q:place_id:chijy4cemfsprjsr4gm6r7uotpm, bengaluru": {
+  "failed": true,
+  "at": 1789808050092
+ },
+ "q:place_id:chijy4cemfsprjsr4gm6r7uotpm bengaluru": {
+  "failed": true,
+  "at": 1789808051573
+ },
+ "q:place_id:chijp_2nhqazrjsrr3k0trjngf8": {
+  "failed": true,
+  "at": 1789808052914
+ },
+ "q:place_id:chijp_2nhqazrjsrr3k0trjngf8, bengaluru": {
+  "failed": true,
+  "at": 1789808054029
+ },
+ "q:place_id:chijp_2nhqazrjsrr3k0trjngf8 bengaluru": {
+  "failed": true,
+  "at": 1789808054568
+ },
+ "q:webhook link test": {
+  "failed": true,
+  "at": 1789808056077
+ },
+ "q:webhook link test, bengaluru": {
+  "failed": true,
+  "at": 1789808057102
+ },
+ "q:webhook link test bengaluru": {
+  "failed": true,
+  "at": 1789808058447
+ },
+ "q:place_id:chijtest": {
+  "failed": true,
+  "at": 1789808058890
+ },
+ "q:place_id:chijtest, bengaluru": {
+  "failed": true,
+  "at": 1789808060480
+ },
+ "q:place_id:chijtest bengaluru": {
+  "failed": true,
+  "at": 1789808061607
+ },
+ "q:place_id:chijky0-hilxudsrxl2b6sa8rlc": {
+  "failed": true,
+  "at": 1789808062426
+ },
+ "q:place_id:chijky0-hilxudsrxl2b6sa8rlc, bengaluru": {
+  "failed": true,
+  "at": 1789808453148
+ },
+ "q:place_id:chijky0-hilxudsrxl2b6sa8rlc bengaluru": {
+  "failed": true,
+  "at": 1789808454618
+ },
+ "q:place_id:chijh9i-4c7xudsr-haogozdznm": {
+  "failed": true,
+  "at": 1789808455865
+ },
+ "q:place_id:chijh9i-4c7xudsr-haogozdznm, bengaluru": {
+  "failed": true,
+  "at": 1789808456806
+ },
+ "q:place_id:chijh9i-4c7xudsr-haogozdznm bengaluru": {
+  "failed": true,
+  "at": 1789808457627
+ },
+ "q:place_id:chijy_upftjqudsrd9nb-1fm3s4": {
+  "failed": true,
+  "at": 1789808458729
+ },
+ "q:place_id:chijy_upftjqudsrd9nb-1fm3s4, bengaluru": {
+  "failed": true,
+  "at": 1789808460336
+ },
+ "q:place_id:chijy_upftjqudsrd9nb-1fm3s4 bengaluru": {
+  "failed": true,
+  "at": 1789808462048
+ },
+ "q:place_id:chijszneuklxudsrzkozkg1wo8q": {
+  "failed": true,
+  "at": 1789808463656
+ },
+ "q:place_id:chijszneuklxudsrzkozkg1wo8q, bengaluru": {
+  "failed": true,
+  "at": 1789808464419
+ },
+ "q:place_id:chijszneuklxudsrzkozkg1wo8q bengaluru": {
+  "failed": true,
+  "at": 1789808465812
+ },
+ "q:place_id:chijqc-vs1bxudsrx6amv4caew0": {
+  "failed": true,
+  "at": 1789808466613
+ },
+ "q:place_id:chijqc-vs1bxudsrx6amv4caew0, bengaluru": {
+  "failed": true,
+  "at": 1789808468089
+ },
+ "q:place_id:chijqc-vs1bxudsrx6amv4caew0 bengaluru": {
+  "failed": true,
+  "at": 1789808469164
+ },
+ "q:place_id:chijnys-zppxudsrtkkblasz5he": {
+  "failed": true,
+  "at": 1789808470258
+ },
+ "q:place_id:chijnys-zppxudsrtkkblasz5he, bengaluru": {
+  "failed": true,
+  "at": 1789808471047
+ },
+ "q:place_id:chijnys-zppxudsrtkkblasz5he bengaluru": {
+  "failed": true,
+  "at": 1789808472487
+ },
+ "q:place_id:chijtd2gvc3xudsrb_rsqlmv3wo": {
+  "failed": true,
+  "at": 1789808474047
+ },
+ "q:place_id:chijtd2gvc3xudsrb_rsqlmv3wo, bengaluru": {
+  "failed": true,
+  "at": 1789808474659
+ },
+ "q:place_id:chijtd2gvc3xudsrb_rsqlmv3wo bengaluru": {
+  "failed": true,
+  "at": 1789808475992
+ },
+ "q:place_id:chijn3w_ytvxudsrbgjfshzobaq": {
+  "failed": true,
+  "at": 1789808477018
+ },
+ "q:place_id:chijn3w_ytvxudsrbgjfshzobaq, bengaluru": {
+  "failed": true,
+  "at": 1789808477725
+ },
+ "q:place_id:chijn3w_ytvxudsrbgjfshzobaq bengaluru": {
+  "failed": true,
+  "at": 1789808479411
+ },
+ "q:place_id:chijw3aowvzxudsrynvy27h4yvg": {
+  "failed": true,
+  "at": 1789808480193
+ },
+ "q:place_id:chijw3aowvzxudsrynvy27h4yvg, bengaluru": {
+  "failed": true,
+  "at": 1789808481625
+ },
+ "q:place_id:chijw3aowvzxudsrynvy27h4yvg bengaluru": {
+  "failed": true,
+  "at": 1789808482857
+ },
+ "q:place_id:chijgz2oxjlxudsrhsgjtgfhzk8": {
+  "failed": true,
+  "at": 1789808483350
+ },
+ "q:place_id:chijgz2oxjlxudsrhsgjtgfhzk8, bengaluru": {
+  "failed": true,
+  "at": 1789808484594
+ },
+ "q:place_id:chijgz2oxjlxudsrhsgjtgfhzk8 bengaluru": {
+  "failed": true,
+  "at": 1789808485720
+ },
+ "q:place_id:chijzt-e-jlxudsrmxk13d97b80": {
+  "failed": true,
+  "at": 1789808486447
+ },
+ "q:place_id:chijzt-e-jlxudsrmxk13d97b80, bengaluru": {
+  "failed": true,
+  "at": 1789808488284
+ },
+ "q:place_id:chijzt-e-jlxudsrmxk13d97b80 bengaluru": {
+  "failed": true,
+  "at": 1789808489580
+ },
+ "q:place_id:chijxvgapzuputsrre_w3bxbfzo": {
+  "failed": true,
+  "at": 1789808490703
+ },
+ "q:place_id:chijxvgapzuputsrre_w3bxbfzo, bengaluru": {
+  "failed": true,
+  "at": 1789808491803
+ },
+ "q:place_id:chijxvgapzuputsrre_w3bxbfzo bengaluru": {
+  "failed": true,
+  "at": 1789808492902
+ },
+ "q:place_id:chij1urof3dnudsreaqq93h11ri": {
+  "failed": true,
+  "at": 1789808494011
+ },
+ "q:place_id:chij1urof3dnudsreaqq93h11ri, bengaluru": {
+  "failed": true,
+  "at": 1789808495104
+ },
+ "q:place_id:chij1urof3dnudsreaqq93h11ri bengaluru": {
+  "failed": true,
+  "at": 1789808496207
+ },
+ "q:place_id:chijq6qqornwudsr9fn8ql9vxvk": {
+  "failed": true,
+  "at": 1789808497311
+ },
+ "q:place_id:chijq6qqornwudsr9fn8ql9vxvk, bengaluru": {
+  "failed": true,
+  "at": 1789808498498
+ },
+ "q:place_id:chijq6qqornwudsr9fn8ql9vxvk bengaluru": {
+  "failed": true,
+  "at": 1789808499553
+ },
+ "q:place_id:chijvvvvvttxudsrj2llyp4glhw": {
+  "failed": true,
+  "at": 1789808500615
+ },
+ "q:place_id:chijvvvvvttxudsrj2llyp4glhw, bengaluru": {
+  "failed": true,
+  "at": 1789808501715
+ },
+ "q:place_id:chijvvvvvttxudsrj2llyp4glhw bengaluru": {
+  "failed": true,
+  "at": 1789808502817
+ },
+ "q:place_id:chijnwfk0ubxudsrzlpdkkpwvwi": {
+  "failed": true,
+  "at": 1789808503920
+ },
+ "q:place_id:chijnwfk0ubxudsrzlpdkkpwvwi, bengaluru": {
+  "failed": true,
+  "at": 1789808505024
+ },
+ "q:place_id:chijnwfk0ubxudsrzlpdkkpwvwi bengaluru": {
+  "failed": true,
+  "at": 1789808506126
+ },
+ "q:place_id:chijeylbqgjxudsrjsyex9agl4g": {
+  "failed": true,
+  "at": 1789808507224
+ },
+ "q:place_id:chijeylbqgjxudsrjsyex9agl4g, bengaluru": {
+  "failed": true,
+  "at": 1789808508327
+ },
+ "q:place_id:chijeylbqgjxudsrjsyex9agl4g bengaluru": {
+  "failed": true,
+  "at": 1789808509499
+ },
+ "q:place_id:chijuewqzilxudsrsd9sllyu00a": {
+  "failed": true,
+  "at": 1789808510908
+ },
+ "q:place_id:chijuewqzilxudsrsd9sllyu00a, bengaluru": {
+  "failed": true,
+  "at": 1789808513778
+ },
+ "q:place_id:chijuewqzilxudsrsd9sllyu00a bengaluru": {
+  "failed": true,
+  "at": 1789808514301
+ },
+ "q:place_id:chij-yuzgv3xudsr0cmmizyz_uq": {
+  "failed": true,
+  "at": 1789808515060
+ },
+ "q:place_id:chij-yuzgv3xudsr0cmmizyz_uq, bengaluru": {
+  "failed": true,
+  "at": 1789808516186
+ },
+ "q:place_id:chij-yuzgv3xudsr0cmmizyz_uq bengaluru": {
+  "failed": true,
+  "at": 1789808517368
+ },
+ "q:place_id:chijovg-kslxudsrurfx8xjfbve": {
+  "failed": true,
+  "at": 1789808519102
+ },
+ "q:place_id:chijovg-kslxudsrurfx8xjfbve, bengaluru": {
+  "failed": true,
+  "at": 1789808519546
+ },
+ "q:place_id:chijovg-kslxudsrurfx8xjfbve bengaluru": {
+  "failed": true,
+  "at": 1789808521224
+ },
+ "q:place_id:chijjuolbunxudsr6l8wbfn2x7e": {
+  "failed": true,
+  "at": 1789808521970
+ },
+ "q:place_id:chijjuolbunxudsr6l8wbfn2x7e, bengaluru": {
+  "failed": true,
+  "at": 1789808523200
+ },
+ "q:place_id:chijjuolbunxudsr6l8wbfn2x7e bengaluru": {
+  "failed": true,
+  "at": 1789808524324
+ },
+ "q:place_id:chijxez5ff4frjsrgk79bvjtrxq": {
+  "failed": true,
+  "at": 1789808525304
+ },
+ "q:place_id:chijxez5ff4frjsrgk79bvjtrxq, bengaluru": {
+  "failed": true,
+  "at": 1789808526882
+ },
+ "q:place_id:chijxez5ff4frjsrgk79bvjtrxq bengaluru": {
+  "failed": true,
+  "at": 1789808527601
+ },
+ "q:place_id:chij4cucqdchrjsrfphca08ntp8": {
+  "failed": true,
+  "at": 1789808528606
+ },
+ "q:place_id:chij4cucqdchrjsrfphca08ntp8, bengaluru": {
+  "failed": true,
+  "at": 1789808529495
+ },
+ "q:place_id:chij4cucqdchrjsrfphca08ntp8 bengaluru": {
+  "failed": true,
+  "at": 1789808531183
+ },
+ "q:place_id:chijy5y_xvierjsrq3fbezzjena": {
+  "failed": true,
+  "at": 1789808532309
+ },
+ "q:place_id:chijy5y_xvierjsrq3fbezzjena, bengaluru": {
+  "failed": true,
+  "at": 1789808533129
+ },
+ "q:place_id:chijy5y_xvierjsrq3fbezzjena bengaluru": {
+  "failed": true,
+  "at": 1789808534020
+ },
+ "q:place_id:chijqxolje4xrjsrkxhzkkbpiny": {
+  "failed": true,
+  "at": 1789808535385
+ },
+ "q:place_id:chijqxolje4xrjsrkxhzkkbpiny, bengaluru": {
+  "failed": true,
+  "at": 1789808536816
+ },
+ "q:place_id:chijqxolje4xrjsrkxhzkkbpiny bengaluru": {
+  "failed": true,
+  "at": 1789808537328
+ },
+ "q:place_id:chijp5qenbqfrjsrgi6tf41hoeq": {
+  "failed": true,
+  "at": 1789808538640
+ },
+ "q:place_id:chijp5qenbqfrjsrgi6tf41hoeq, bengaluru": {
+  "failed": true,
+  "at": 1789808539386
+ },
+ "q:place_id:chijp5qenbqfrjsrgi6tf41hoeq bengaluru": {
+  "failed": true,
+  "at": 1789808540707
+ },
+ "q:place_id:chijqwvccs0erjsrcq4rwsast9q": {
+  "failed": true,
+  "at": 1789808542004
+ },
+ "q:place_id:chijqwvccs0erjsrcq4rwsast9q, bengaluru": {
+  "failed": true,
+  "at": 1789808542600
+ },
+ "q:place_id:chijqwvccs0erjsrcq4rwsast9q bengaluru": {
+  "failed": true,
+  "at": 1789808544700
+ },
+ "q:place_id:chij19zpcycyrjsrmhzut_42f5u": {
+  "failed": true,
+  "at": 1789808545213
+ },
+ "q:place_id:chij19zpcycyrjsrmhzut_42f5u, bengaluru": {
+  "failed": true,
+  "at": 1789808546854
+ },
+ "q:place_id:chij19zpcycyrjsrmhzut_42f5u bengaluru": {
+  "failed": true,
+  "at": 1789808547101
+ },
+ "q:place_id:chij8biivhexrjsrgn5hrgvabx4": {
+  "failed": true,
+  "at": 1789808548900
+ },
+ "q:place_id:chij8biivhexrjsrgn5hrgvabx4, bengaluru": {
+  "failed": true,
+  "at": 1789808551074
+ },
+ "q:place_id:chij8biivhexrjsrgn5hrgvabx4 bengaluru": {
+  "failed": true,
+  "at": 1789808551871
+ },
+ "q:place_id:chijsr7b7fgzrjsrpc9oc-poktw": {
+  "failed": true,
+  "at": 1789808553017
+ },
+ "q:place_id:chijsr7b7fgzrjsrpc9oc-poktw, bengaluru": {
+  "failed": true,
+  "at": 1789808554122
+ },
+ "q:place_id:chijsr7b7fgzrjsrpc9oc-poktw bengaluru": {
+  "failed": true,
+  "at": 1789808554666
+ },
+ "q:place_id:chijmxus9tuxrjsrnhsguxdcvdi": {
+  "failed": true,
+  "at": 1789808556066
+ },
+ "q:place_id:chijmxus9tuxrjsrnhsguxdcvdi, bengaluru": {
+  "failed": true,
+  "at": 1789808557092
+ },
+ "q:place_id:chijmxus9tuxrjsrnhsguxdcvdi bengaluru": {
+  "failed": true,
+  "at": 1789808558617
+ },
+ "q:place_id:chijavekcuczrjsrmm9ubnwkeny": {
+  "failed": true,
+  "at": 1789808559346
+ },
+ "q:place_id:chijavekcuczrjsrmm9ubnwkeny, bengaluru": {
+  "failed": true,
+  "at": 1789808560381
+ },
+ "q:place_id:chijavekcuczrjsrmm9ubnwkeny bengaluru": {
+  "failed": true,
+  "at": 1789808562006
+ },
+ "q:place_id:chijh1j-ke8zrjsr157h5dolzhe": {
+  "failed": true,
+  "at": 1789808563031
+ },
+ "q:place_id:chijh1j-ke8zrjsr157h5dolzhe, bengaluru": {
+  "failed": true,
+  "at": 1789808563388
+ },
+ "q:place_id:chijh1j-ke8zrjsr157h5dolzhe bengaluru": {
+  "failed": true,
+  "at": 1789808565182
+ },
+ "q:place_id:chijvum17iwzrjsrvfbokj6qdoq": {
+  "failed": true,
+  "at": 1789808566308
+ },
+ "q:place_id:chijvum17iwzrjsrvfbokj6qdoq, bengaluru": {
+  "failed": true,
+  "at": 1789808567024
+ },
+ "q:place_id:chijvum17iwzrjsrvfbokj6qdoq bengaluru": {
+  "failed": true,
+  "at": 1789808568459
+ },
+ "q:place_id:chijozxhkaizrjsrwc9csqlrclk": {
+  "failed": true,
+  "at": 1789808569687
+ },
+ "q:place_id:chijozxhkaizrjsrwc9csqlrclk, bengaluru": {
+  "failed": true,
+  "at": 1789808569998
+ },
+ "q:place_id:chijozxhkaizrjsrwc9csqlrclk bengaluru": {
+  "failed": true,
+  "at": 1789808571940
+ },
+ "q:place_id:chija5_4saqzrjsrs99utwrcfw0": {
+  "failed": true,
+  "at": 1789808574055
+ },
+ "q:place_id:chija5_4saqzrjsrs99utwrcfw0, bengaluru": {
+  "failed": true,
+  "at": 1789808574686
+ },
+ "q:place_id:chija5_4saqzrjsrs99utwrcfw0 bengaluru": {
+  "failed": true,
+  "at": 1789808575359
+ },
+ "q:place_id:chijuyzbw0g9rjsruwylhmxdg0g": {
+  "failed": true,
+  "at": 1789808882783
+ },
+ "q:place_id:chijuyzbw0g9rjsruwylhmxdg0g, bengaluru": {
+  "failed": true,
+  "at": 1789808885402
+ },
+ "q:place_id:chijuyzbw0g9rjsruwylhmxdg0g bengaluru": {
+  "failed": true,
+  "at": 1789808886101
+ },
+ "q:place_id:chijdv3siioxrjsrgnuupollqvy": {
+  "failed": true,
+  "at": 1789808887125
+ },
+ "q:place_id:chijdv3siioxrjsrgnuupollqvy, bengaluru": {
+  "failed": true,
+  "at": 1789808888048
+ },
+ "q:place_id:chijdv3siioxrjsrgnuupollqvy bengaluru": {
+  "failed": true,
+  "at": 1789808888908
+ },
+ "q:place_id:chij0wehbokxrjsrk8gb7gim0zc": {
+  "failed": true,
+  "at": 1789808890114
+ },
+ "q:place_id:chij0wehbokxrjsrk8gb7gim0zc, bengaluru": {
+  "failed": true,
+  "at": 1789808891173
+ },
+ "q:place_id:chij0wehbokxrjsrk8gb7gim0zc bengaluru": {
+  "failed": true,
+  "at": 1789808892313
+ },
+ "q:place_id:chijg-brzlmqdtkr5zjaxq8pgum": {
+  "failed": true,
+  "at": 1789970942301
+ },
+ "q:place_id:chijg-brzlmqdtkr5zjaxq8pgum, bengaluru": {
+  "failed": true,
+  "at": 1789970943976
+ },
+ "q:place_id:chijg-brzlmqdtkr5zjaxq8pgum bengaluru": {
+  "failed": true,
+  "at": 1789970944817
+ },
+ "q:place_id:chij3qxxje4fdtkrifjkxnonjlg": {
+  "failed": true,
+  "at": 1789970945553
+ },
+ "q:place_id:chij3qxxje4fdtkrifjkxnonjlg, bengaluru": {
+  "failed": true,
+  "at": 1789970946852
+ },
+ "q:place_id:chij3qxxje4fdtkrifjkxnonjlg bengaluru": {
+  "failed": true,
+  "at": 1789970947861
+ },
+ "q:place_id:chijvah40wq9dtkrhblpxbg6asc": {
+  "failed": true,
+  "at": 1789970948908
+ },
+ "q:place_id:chijvah40wq9dtkrhblpxbg6asc, bengaluru": {
+  "failed": true,
+  "at": 1789970950489
+ },
+ "q:place_id:chijvah40wq9dtkrhblpxbg6asc bengaluru": {
+  "failed": true,
+  "at": 1789970951006
+ },
+ "q:place_id:chijt3ldpxwjdtkrrea-0lzpk_y": {
+  "failed": true,
+  "at": 1789970952053
+ },
+ "q:place_id:chijt3ldpxwjdtkrrea-0lzpk_y, bengaluru": {
+  "failed": true,
+  "at": 1789970953164
+ },
+ "q:place_id:chijt3ldpxwjdtkrrea-0lzpk_y bengaluru": {
+  "failed": true,
+  "at": 1789970954343
+ },
+ "q:place_id:chij40afz6cfdtkrlfr8m5j2luk": {
+  "failed": true,
+  "at": 1789970955725
+ },
+ "q:place_id:chij40afz6cfdtkrlfr8m5j2luk, bengaluru": {
+  "failed": true,
+  "at": 1789970956458
+ },
+ "q:place_id:chij40afz6cfdtkrlfr8m5j2luk bengaluru": {
+  "failed": true,
+  "at": 1789970957886
+ },
+ "q:place_id:chijoauc6fiidtkrg8zvh7nv9ug": {
+  "failed": true,
+  "at": 1789970958709
+ },
+ "q:place_id:chijoauc6fiidtkrg8zvh7nv9ug, bengaluru": {
+  "failed": true,
+  "at": 1789970959779
+ },
+ "q:place_id:chijoauc6fiidtkrg8zvh7nv9ug bengaluru": {
+  "failed": true,
+  "at": 1789970961175
+ },
+ "q:place_id:chij____a1oidtkrhgeboswpvk8": {
+  "failed": true,
+  "at": 1789970962282
+ },
+ "q:place_id:chij____a1oidtkrhgeboswpvk8, bengaluru": {
+  "failed": true,
+  "at": 1789970963779
+ },
+ "q:place_id:chij____a1oidtkrhgeboswpvk8 bengaluru": {
+  "failed": true,
+  "at": 1789970964166
+ },
+ "q:place_id:chijvxzq7yuzdtkr4om2szsycuk": {
+  "failed": true,
+  "at": 1789970966124
+ },
+ "q:place_id:chijvxzq7yuzdtkr4om2szsycuk, bengaluru": {
+  "failed": true,
+  "at": 1789970967048
+ },
+ "q:place_id:chijvxzq7yuzdtkr4om2szsycuk bengaluru": {
+  "failed": true,
+  "at": 1789970967786
+ },
+ "q:place_id:chijo5gfvjkidtkrmcoatmetjts": {
+  "failed": true,
+  "at": 1789970968889
+ },
+ "q:place_id:chijo5gfvjkidtkrmcoatmetjts, bengaluru": {
+  "failed": true,
+  "at": 1789970969719
+ },
+ "q:place_id:chijo5gfvjkidtkrmcoatmetjts bengaluru": {
+  "failed": true,
+  "at": 1789970970783
+ },
+ "q:place_id:chijv0th-hc9dtkreq_nkzw9_fo": {
+  "failed": true,
+  "at": 1789970972519
+ },
+ "q:place_id:chijv0th-hc9dtkreq_nkzw9_fo, bengaluru": {
+  "failed": true,
+  "at": 1789970973062
+ },
+ "q:place_id:chijv0th-hc9dtkreq_nkzw9_fo bengaluru": {
+  "failed": true,
+  "at": 1789970974704
+ },
+ "q:place_id:chij1axo8w8idtkra6nou0t91pe": {
+  "failed": true,
+  "at": 1789970975178
+ },
+ "q:place_id:chij1axo8w8idtkra6nou0t91pe, bengaluru": {
+  "failed": true,
+  "at": 1789970977004
+ },
+ "q:place_id:chij1axo8w8idtkra6nou0t91pe bengaluru": {
+  "failed": true,
+  "at": 1789970977519
+ },
+ "q:place_id:chijrwtgrayadtkrayjxkqwydxm": {
+  "failed": true,
+  "at": 1789970978792
+ },
+ "q:place_id:chijrwtgrayadtkrayjxkqwydxm, bengaluru": {
+  "failed": true,
+  "at": 1789970979853
+ },
+ "q:place_id:chijrwtgrayadtkrayjxkqwydxm bengaluru": {
+  "failed": true,
+  "at": 1789970980890
+ },
+ "q:place_id:chijgdme6reidtkrmiusagodm_g": {
+  "failed": true,
+  "at": 1789970982460
+ },
+ "q:place_id:chijgdme6reidtkrmiusagodm_g, bengaluru": {
+  "failed": true,
+  "at": 1789970983177
+ },
+ "q:place_id:chijgdme6reidtkrmiusagodm_g bengaluru": {
+  "failed": true,
+  "at": 1789970984036
+ },
+ "q:place_id:chij56m46gmzdtkr_gs6pdssijq": {
+  "failed": true,
+  "at": 1789970985360
+ },
+ "q:place_id:chij56m46gmzdtkr_gs6pdssijq, bengaluru": {
+  "failed": true,
+  "at": 1789970986847
+ },
+ "q:place_id:chij56m46gmzdtkr_gs6pdssijq bengaluru": {
+  "failed": true,
+  "at": 1789970987370
+ },
+ "q:place_id:chijmys-klyjdtkr1zhxft_spvs": {
+  "failed": true,
+  "at": 1789971303495
+ },
+ "q:place_id:chijmys-klyjdtkr1zhxft_spvs, bengaluru": {
+  "failed": true,
+  "at": 1789971304063
+ },
+ "q:place_id:chijmys-klyjdtkr1zhxft_spvs bengaluru": {
+  "failed": true,
+  "at": 1789971304929
+ },
+ "q:place_id:chijm_ple4y9dtkrxglxzdje9rm": {
+  "failed": true,
+  "at": 1789971306206
+ },
+ "q:place_id:chijm_ple4y9dtkrxglxzdje9rm, bengaluru": {
+  "failed": true,
+  "at": 1789971307345
+ },
+ "q:place_id:chijm_ple4y9dtkrxglxzdje9rm bengaluru": {
+  "failed": true,
+  "at": 1789971308851
+ },
+ "q:place_id:chijc2ehungxdtkrkwb2zyqifie": {
+  "failed": true,
+  "at": 1789971309595
+ },
+ "q:place_id:chijc2ehungxdtkrkwb2zyqifie, bengaluru": {
+  "failed": true,
+  "at": 1789971310351
+ },
+ "q:place_id:chijc2ehungxdtkrkwb2zyqifie bengaluru": {
+  "failed": true,
+  "at": 1789971312074
+ },
+ "q:place_id:chijv_5iv98jdtkrrzrbu7nl95y": {
+  "failed": true,
+  "at": 1789971313263
+ },
+ "q:place_id:chijv_5iv98jdtkrrzrbu7nl95y, bengaluru": {
+  "failed": true,
+  "at": 1789971314082
+ },
+ "q:place_id:chijv_5iv98jdtkrrzrbu7nl95y bengaluru": {
+  "failed": true,
+  "at": 1789971315025
+ },
+ "q:place_id:chijjxgwpm8idtkrif00h4vlbm8": {
+  "failed": true,
+  "at": 1789971316480
+ },
+ "q:place_id:chijjxgwpm8idtkrif00h4vlbm8, bengaluru": {
+  "failed": true,
+  "at": 1789971317128
+ },
+ "q:place_id:chijjxgwpm8idtkrif00h4vlbm8 bengaluru": {
+  "failed": true,
+  "at": 1789971318040
+ },
+ "q:place_id:chiji4umtncidtkrth7rcl5x8q4": {
+  "failed": true,
+  "at": 1789971319246
+ },
+ "q:place_id:chiji4umtncidtkrth7rcl5x8q4, bengaluru": {
+  "failed": true,
+  "at": 1789971321042
+ },
+ "q:place_id:chiji4umtncidtkrth7rcl5x8q4 bengaluru": {
+  "failed": true,
+  "at": 1789971321979
+ },
+ "q:place_id:chijyxefb08ydtkrdnxozqqcpvu": {
+  "failed": true,
+  "at": 1789971323082
+ },
+ "q:place_id:chijyxefb08ydtkrdnxozqqcpvu, bengaluru": {
+  "failed": true,
+  "at": 1789971323938
+ },
+ "q:place_id:chijyxefb08ydtkrdnxozqqcpvu bengaluru": {
+  "failed": true,
+  "at": 1789971324652
+ },
+ "q:place_id:chijvvvvfuizdtkrzhbdekj5h_8": {
+  "failed": true,
+  "at": 1789971325743
+ },
+ "q:place_id:chijvvvvfuizdtkrzhbdekj5h_8, bengaluru": {
+  "failed": true,
+  "at": 1789971327252
+ },
+ "q:place_id:chijvvvvfuizdtkrzhbdekj5h_8 bengaluru": {
+  "failed": true,
+  "at": 1789971327964
+ },
+ "q:place_id:chijoxeae5oidtkrnllbezw_kl8": {
+  "failed": true,
+  "at": 1789971329351
+ },
+ "q:place_id:chijoxeae5oidtkrnllbezw_kl8, bengaluru": {
+  "failed": true,
+  "at": 1789971330338
+ },
+ "q:place_id:chijoxeae5oidtkrnllbezw_kl8 bengaluru": {
+  "failed": true,
+  "at": 1789971331279
+ },
+ "q:place_id:chij0xq8mwgcdtkr7uufry00kje": {
+  "failed": true,
+  "at": 1789971332438
+ },
+ "q:place_id:chij0xq8mwgcdtkr7uufry00kje, bengaluru": {
+  "failed": true,
+  "at": 1789971333761
+ },
+ "q:place_id:chij0xq8mwgcdtkr7uufry00kje bengaluru": {
+  "failed": true,
+  "at": 1789971334947
+ },
+ "q:place_id:chijhs47tcqjdtkrhkmmcl67acu": {
+  "failed": true,
+  "at": 1789971335644
+ },
+ "q:place_id:chijhs47tcqjdtkrhkmmcl67acu, bengaluru": {
+  "failed": true,
+  "at": 1789971336857
+ },
+ "q:place_id:chijhs47tcqjdtkrhkmmcl67acu bengaluru": {
+  "failed": true,
+  "at": 1789971338129
+ },
+ "q:place_id:chijttrl08szdtkrcnit-qtnwqu": {
+  "failed": true,
+  "at": 1789971339253
+ },
+ "q:place_id:chijttrl08szdtkrcnit-qtnwqu, bengaluru": {
+  "failed": true,
+  "at": 1789971340346
+ },
+ "q:place_id:chijttrl08szdtkrcnit-qtnwqu bengaluru": {
+  "failed": true,
+  "at": 1789971341238
+ },
+ "q:place_id:chijddwjodojdtkrmw8jrrgnad4": {
+  "failed": true,
+  "at": 1789971342290
+ },
+ "q:place_id:chijddwjodojdtkrmw8jrrgnad4, bengaluru": {
+  "failed": true,
+  "at": 1789971343355
+ },
+ "q:place_id:chijddwjodojdtkrmw8jrrgnad4 bengaluru": {
+  "failed": true,
+  "at": 1789971344542
+ },
+ "q:place_id:chijxu5140mzdtkr36dnaosu_bm": {
+  "failed": true,
+  "at": 1789971345958
+ },
+ "q:place_id:chijxu5140mzdtkr36dnaosu_bm, bengaluru": {
+  "failed": true,
+  "at": 1789971347007
+ },
+ "q:place_id:chijxu5140mzdtkr36dnaosu_bm bengaluru": {
+  "failed": true,
+  "at": 1789971348081
+ },
+ "q:place_id:chijw7evvogzdtkrs7ueewnasay": {
+  "failed": true,
+  "at": 1789971663999
+ },
+ "q:place_id:chijw7evvogzdtkrs7ueewnasay, bengaluru": {
+  "failed": true,
+  "at": 1789971665042
+ },
+ "q:place_id:chijw7evvogzdtkrs7ueewnasay bengaluru": {
+  "failed": true,
+  "at": 1789971665471
+ },
+ "q:place_id:chijcbv0lfaydtkrkscgrdrv_9e": {
+  "failed": true,
+  "at": 1789971666968
+ },
+ "q:place_id:chijcbv0lfaydtkrkscgrdrv_9e, bengaluru": {
+  "failed": true,
+  "at": 1789971667751
+ },
+ "q:place_id:chijcbv0lfaydtkrkscgrdrv_9e bengaluru": {
+  "failed": true,
+  "at": 1789971669043
+ },
+ "q:place_id:chijvbxarcqzdtkr_sn1uk00dga": {
+  "failed": true,
+  "at": 1789971670036
+ },
+ "q:place_id:chijvbxarcqzdtkr_sn1uk00dga, bengaluru": {
+  "failed": true,
+  "at": 1789971671655
+ },
+ "q:place_id:chijvbxarcqzdtkr_sn1uk00dga bengaluru": {
+  "failed": true,
+  "at": 1789971672383
+ },
+ "q:place_id:chijp_qvt-0zdtkrsq_mmpdjmxq": {
+  "failed": true,
+  "at": 1789971673485
+ },
+ "q:place_id:chijp_qvt-0zdtkrsq_mmpdjmxq, bengaluru": {
+  "failed": true,
+  "at": 1789971674274
+ },
+ "q:place_id:chijp_qvt-0zdtkrsq_mmpdjmxq bengaluru": {
+  "failed": true,
+  "at": 1789971675703
+ },
+ "q:place_id:chija9ojfkgydtkrayyuboj_r60": {
+  "failed": true,
+  "at": 1789971677121
+ },
+ "q:place_id:chija9ojfkgydtkrayyuboj_r60, bengaluru": {
+  "failed": true,
+  "at": 1789971678215
+ },
+ "q:place_id:chija9ojfkgydtkrayyuboj_r60 bengaluru": {
+  "failed": true,
+  "at": 1789971678711
+ },
+ "q:place_id:chijzwl9rz0zdtkrvqpa2qk2eac": {
+  "failed": true,
+  "at": 1789971680074
+ },
+ "q:place_id:chijzwl9rz0zdtkrvqpa2qk2eac, bengaluru": {
+  "failed": true,
+  "at": 1789971681298
+ },
+ "q:place_id:chijzwl9rz0zdtkrvqpa2qk2eac bengaluru": {
+  "failed": true,
+  "at": 1789971682736
+ },
+ "q:place_id:chij76kgaieidtkrw62nmj-4n7k": {
+  "failed": true,
+  "at": 1789971683083
+ },
+ "q:place_id:chij76kgaieidtkrw62nmj-4n7k, bengaluru": {
+  "failed": true,
+  "at": 1789971684479
+ },
+ "q:place_id:chij76kgaieidtkrw62nmj-4n7k bengaluru": {
+  "failed": true,
+  "at": 1789971686021
+ },
+ "q:place_id:chijmxbdir4zdtkrbx35qlofs-i": {
+  "failed": true,
+  "at": 1789971686731
+ },
+ "q:place_id:chijmxbdir4zdtkrbx35qlofs-i, bengaluru": {
+  "failed": true,
+  "at": 1789971688236
+ },
+ "q:place_id:chijmxbdir4zdtkrbx35qlofs-i bengaluru": {
+  "failed": true,
+  "at": 1789971688631
+ },
+ "q:place_id:chij4-tbtk0zdtkr1kpqtce3oie": {
+  "failed": true,
+  "at": 1789971690109
+ },
+ "q:place_id:chij4-tbtk0zdtkr1kpqtce3oie, bengaluru": {
+  "failed": true,
+  "at": 1789971690793
+ },
+ "q:place_id:chij4-tbtk0zdtkr1kpqtce3oie bengaluru": {
+  "failed": true,
+  "at": 1789971692362
+ },
+ "q:place_id:chiji-8k-q8jdtkrc347piagjb8": {
+  "failed": true,
+  "at": 1789971693353
+ },
+ "q:place_id:chiji-8k-q8jdtkrc347piagjb8, bengaluru": {
+  "failed": true,
+  "at": 1789971694075
+ },
+ "q:place_id:chiji-8k-q8jdtkrc347piagjb8 bengaluru": {
+  "failed": true,
+  "at": 1789971695280
+ },
+ "q:place_id:chijdxymq_ufdtkrgjp71uvwxcq": {
+  "failed": true,
+  "at": 1789971696591
+ },
+ "q:place_id:chijdxymq_ufdtkrgjp71uvwxcq, bengaluru": {
+  "failed": true,
+  "at": 1789971697585
+ },
+ "q:place_id:chijdxymq_ufdtkrgjp71uvwxcq bengaluru": {
+  "failed": true,
+  "at": 1789971698917
+ },
+ "q:place_id:chijo-sep0c8dtkruxgslgfqwri": {
+  "failed": true,
+  "at": 1789971699941
+ },
+ "q:place_id:chijo-sep0c8dtkruxgslgfqwri, bengaluru": {
+  "failed": true,
+  "at": 1789971701065
+ },
+ "q:place_id:chijo-sep0c8dtkruxgslgfqwri bengaluru": {
+  "failed": true,
+  "at": 1789971701803
+ },
+ "q:place_id:chijxyzsapuzdtkrxt7buzw3fuk": {
+  "failed": true,
+  "at": 1789971703319
+ },
+ "q:place_id:chijxyzsapuzdtkrxt7buzw3fuk, bengaluru": {
+  "failed": true,
+  "at": 1789971704447
+ },
+ "q:place_id:chijxyzsapuzdtkrxt7buzw3fuk bengaluru": {
+  "failed": true,
+  "at": 1789971705106
+ },
+ "q:place_id:chijg8fi6_uxdtkrhgrjjxf6o_w": {
+  "failed": true,
+  "at": 1789971707008
+ },
+ "q:place_id:chijg8fi6_uxdtkrhgrjjxf6o_w, bengaluru": {
+  "failed": true,
+  "at": 1789971707828
+ },
+ "q:place_id:chijg8fi6_uxdtkrhgrjjxf6o_w bengaluru": {
+  "failed": true,
+  "at": 1789971708749
+ },
+ "q:place_id:chijq0mcuriedtkrxszdlv_ywnw": {
+  "failed": true,
+  "at": 1789972262509
+ },
+ "q:place_id:chijq0mcuriedtkrxszdlv_ywnw, bengaluru": {
+  "failed": true,
+  "at": 1789972263838
+ },
+ "q:place_id:chijq0mcuriedtkrxszdlv_ywnw bengaluru": {
+  "failed": true,
+  "at": 1789972264255
+ },
+ "q:place_id:chijvecvqlgzdtkrxtwgna_j3ou": {
+  "failed": true,
+  "at": 1789972265681
+ },
+ "q:place_id:chijvecvqlgzdtkrxtwgna_j3ou, bengaluru": {
+  "failed": true,
+  "at": 1789972266433
+ },
+ "q:place_id:chijvecvqlgzdtkrxtwgna_j3ou bengaluru": {
+  "failed": true,
+  "at": 1789972267831
+ },
+ "q:place_id:chijjwz9vzyidtkrmgaolwhzfjw": {
+  "failed": true,
+  "at": 1789972269057
+ },
+ "q:place_id:chijjwz9vzyidtkrmgaolwhzfjw, bengaluru": {
+  "failed": true,
+  "at": 1789972270082
+ },
+ "q:place_id:chijjwz9vzyidtkrmgaolwhzfjw bengaluru": {
+  "failed": true,
+  "at": 1789972270867
+ },
+ "q:place_id:chij81qnk53vddkryo6xgr-6dko": {
+  "failed": true,
+  "at": 1790156463566
+ },
+ "q:place_id:chij81qnk53vddkryo6xgr-6dko, bengaluru": {
+  "failed": true,
+  "at": 1790156464226
+ },
+ "q:place_id:chij81qnk53vddkryo6xgr-6dko bengaluru": {
+  "failed": true,
+  "at": 1790156465305
+ },
+ "q:place_id:chij-5bhvfruddkrcvlbyy1e2au": {
+  "failed": true,
+  "at": 1790156466607
+ },
+ "q:place_id:chij-5bhvfruddkrcvlbyy1e2au, bengaluru": {
+  "failed": true,
+  "at": 1790156467524
+ },
+ "q:place_id:chij-5bhvfruddkrcvlbyy1e2au bengaluru": {
+  "failed": true,
+  "at": 1790156468697
+ },
+ "q:place_id:chijyzg6_hdvddkrlhryzr4y-j8": {
+  "failed": true,
+  "at": 1790156470084
+ },
+ "q:place_id:chijyzg6_hdvddkrlhryzr4y-j8, bengaluru": {
+  "failed": true,
+  "at": 1790156471317
+ },
+ "q:place_id:chijyzg6_hdvddkrlhryzr4y-j8 bengaluru": {
+  "failed": true,
+  "at": 1790156472212
+ },
+ "q:place_id:chijbvvvfqlmddkr0yi7dixubq8": {
+  "failed": true,
+  "at": 1790156473523
+ },
+ "q:place_id:chijbvvvfqlmddkr0yi7dixubq8, bengaluru": {
+  "failed": true,
+  "at": 1790156474505
+ },
+ "q:place_id:chijbvvvfqlmddkr0yi7dixubq8 bengaluru": {
+  "failed": true,
+  "at": 1790156476036
+ },
+ "q:place_id:chijl9pasfnvddkrs7elc5ugjmi": {
+  "failed": true,
+  "at": 1790156476405
+ },
+ "q:place_id:chijl9pasfnvddkrs7elc5ugjmi, bengaluru": {
+  "failed": true,
+  "at": 1790156477735
+ },
+ "q:place_id:chijl9pasfnvddkrs7elc5ugjmi bengaluru": {
+  "failed": true,
+  "at": 1790156478820
+ },
+ "q:place_id:chijl2ibzkvpddkr4esh58jb0zu": {
+  "failed": true,
+  "at": 1790156479708
+ },
+ "q:place_id:chijl2ibzkvpddkr4esh58jb0zu, bengaluru": {
+  "failed": true,
+  "at": 1790156481598
+ },
+ "q:place_id:chijl2ibzkvpddkr4esh58jb0zu bengaluru": {
+  "failed": true,
+  "at": 1790156482682
+ },
+ "q:place_id:chijyw_suftvddkrybapcpa1jks": {
+  "failed": true,
+  "at": 1790156483242
+ },
+ "q:place_id:chijyw_suftvddkrybapcpa1jks, bengaluru": {
+  "failed": true,
+  "at": 1790156484236
+ },
+ "q:place_id:chijyw_suftvddkrybapcpa1jks bengaluru": {
+  "failed": true,
+  "at": 1790156485476
+ },
+ "q:place_id:chijqxu9xk7vddkrsikmyvvs7xe": {
+  "failed": true,
+  "at": 1790156486546
+ },
+ "q:place_id:chijqxu9xk7vddkrsikmyvvs7xe, bengaluru": {
+  "failed": true,
+  "at": 1790156487991
+ },
+ "q:place_id:chijqxu9xk7vddkrsikmyvvs7xe bengaluru": {
+  "failed": true,
+  "at": 1790156488782
+ },
+ "q:place_id:chijdchfpo_oddkrruwzlcd13-u": {
+  "failed": true,
+  "at": 1790156489844
+ },
+ "q:place_id:chijdchfpo_oddkrruwzlcd13-u, bengaluru": {
+  "failed": true,
+  "at": 1790156490913
+ },
+ "q:place_id:chijdchfpo_oddkrruwzlcd13-u bengaluru": {
+  "failed": true,
+  "at": 1790156491864
+ },
+ "q:place_id:chijfyycpvhoddkreqn9ytmsoca": {
+  "failed": true,
+  "at": 1790156493699
+ },
+ "q:place_id:chijfyycpvhoddkreqn9ytmsoca, bengaluru": {
+  "failed": true,
+  "at": 1790156493956
+ },
+ "q:place_id:chijfyycpvhoddkreqn9ytmsoca bengaluru": {
+  "failed": true,
+  "at": 1790156495438
+ },
+ "q:place_id:chij56amfbjuddkr-xcnhsfydsy": {
+  "failed": true,
+  "at": 1790156496143
+ },
+ "q:place_id:chij56amfbjuddkr-xcnhsfydsy, bengaluru": {
+  "failed": true,
+  "at": 1790156497258
+ },
+ "q:place_id:chij56amfbjuddkr-xcnhsfydsy bengaluru": {
+  "failed": true,
+  "at": 1790156498581
+ },
+ "q:place_id:chijerco4vzuddkrwxgv5tu4i7a": {
+  "failed": true,
+  "at": 1790156499816
+ },
+ "q:place_id:chijerco4vzuddkrwxgv5tu4i7a, bengaluru": {
+  "failed": true,
+  "at": 1790156500680
+ },
+ "q:place_id:chijerco4vzuddkrwxgv5tu4i7a bengaluru": {
+  "failed": true,
+  "at": 1790156501862
+ },
+ "q:place_id:chijrapaktpvddkrzwxzaeecn-k": {
+  "failed": true,
+  "at": 1790156503159
+ },
+ "q:place_id:chijrapaktpvddkrzwxzaeecn-k, bengaluru": {
+  "failed": true,
+  "at": 1790156504705
+ },
+ "q:place_id:chijrapaktpvddkrzwxzaeecn-k bengaluru": {
+  "failed": true,
+  "at": 1790156505400
+ },
+ "q:place_id:chij-5wwcizvddkr-bp0bltijmi": {
+  "failed": true,
+  "at": 1790156506449
+ },
+ "q:place_id:chij-5wwcizvddkr-bp0bltijmi, bengaluru": {
+  "failed": true,
+  "at": 1790156507497
+ },
+ "q:place_id:chij-5wwcizvddkr-bp0bltijmi bengaluru": {
+  "failed": true,
+  "at": 1790156508288
+ },
+ "q:place_id:chijs8_q7ododdkrehtlvcls00e": {
+  "failed": true,
+  "at": 1790156822636
+ },
+ "q:place_id:chijs8_q7ododdkrehtlvcls00e, bengaluru": {
+  "failed": true,
+  "at": 1790156823527
+ },
+ "q:place_id:chijs8_q7ododdkrehtlvcls00e bengaluru": {
+  "failed": true,
+  "at": 1790156824670
+ },
+ "q:place_id:chijheq9cj_vddkrqabqvleqzre": {
+  "failed": true,
+  "at": 1790156825807
+ },
+ "q:place_id:chijheq9cj_vddkrqabqvleqzre, bengaluru": {
+  "failed": true,
+  "at": 1790156826906
+ },
+ "q:place_id:chijheq9cj_vddkrqabqvleqzre bengaluru": {
+  "failed": true,
+  "at": 1790156827900
+ },
+ "q:place_id:chijiqcuyyhvddkrxidvbrgbqzo": {
+  "failed": true,
+  "at": 1790156829559
+ },
+ "q:place_id:chijiqcuyyhvddkrxidvbrgbqzo, bengaluru": {
+  "failed": true,
+  "at": 1790156830559
+ },
+ "q:place_id:chijiqcuyyhvddkrxidvbrgbqzo bengaluru": {
+  "failed": true,
+  "at": 1790156831065
+ },
+ "q:place_id:chiji0iqlwbuddkrcgjxx_bzrak": {
+  "failed": true,
+  "at": 1790156832340
+ },
+ "q:place_id:chiji0iqlwbuddkrcgjxx_bzrak, bengaluru": {
+  "failed": true,
+  "at": 1790156833436
+ },
+ "q:place_id:chiji0iqlwbuddkrcgjxx_bzrak bengaluru": {
+  "failed": true,
+  "at": 1790156834224
+ },
+ "q:place_id:chijhw9hmrroddkrhqcd1ed69k8": {
+  "failed": true,
+  "at": 1790156836209
+ },
+ "q:place_id:chijhw9hmrroddkrhqcd1ed69k8, bengaluru": {
+  "failed": true,
+  "at": 1790156836422
+ },
+ "q:place_id:chijhw9hmrroddkrhqcd1ed69k8 bengaluru": {
+  "failed": true,
+  "at": 1790156838413
+ },
+ "q:place_id:chijizkwf9fvddkru6gu4yhts8y": {
+  "failed": true,
+  "at": 1790156838936
+ },
+ "q:place_id:chijizkwf9fvddkru6gu4yhts8y, bengaluru": {
+  "failed": true,
+  "at": 1790156840046
+ },
+ "q:place_id:chijizkwf9fvddkru6gu4yhts8y bengaluru": {
+  "failed": true,
+  "at": 1790156841107
+ },
+ "q:place_id:chijuejpgjzoddkrkmzequ5zw6s": {
+  "failed": true,
+  "at": 1790156842232
+ },
+ "q:place_id:chijuejpgjzoddkrkmzequ5zw6s, bengaluru": {
+  "failed": true,
+  "at": 1790156843773
+ },
+ "q:place_id:chijuejpgjzoddkrkmzequ5zw6s bengaluru": {
+  "failed": true,
+  "at": 1790156844453
+ },
+ "q:place_id:chiji8vsqwdlddkr0w1xor1acuu": {
+  "failed": true,
+  "at": 1790156845702
+ },
+ "q:place_id:chiji8vsqwdlddkr0w1xor1acuu, bengaluru": {
+  "failed": true,
+  "at": 1790156847249
+ },
+ "q:place_id:chiji8vsqwdlddkr0w1xor1acuu bengaluru": {
+  "failed": true,
+  "at": 1790156847474
+ },
+ "q:place_id:chij0avy9qjlddkrhc_1-d78oee": {
+  "failed": true,
+  "at": 1790156848856
+ },
+ "q:place_id:chij0avy9qjlddkrhc_1-d78oee, bengaluru": {
+  "failed": true,
+  "at": 1790156849669
+ },
+ "q:place_id:chij0avy9qjlddkrhc_1-d78oee bengaluru": {
+  "failed": true,
+  "at": 1790156851090
+ },
+ "q:place_id:chijta3coaznddkresfkem0kgxa": {
+  "failed": true,
+  "at": 1790156852193
+ },
+ "q:place_id:chijta3coaznddkresfkem0kgxa, bengaluru": {
+  "failed": true,
+  "at": 1790156853306
+ },
+ "q:place_id:chijta3coaznddkresfkem0kgxa bengaluru": {
+  "failed": true,
+  "at": 1790156854378
+ },
+ "q:place_id:chijswu-vl3oddkrbm-l91cvj78": {
+  "failed": true,
+  "at": 1790156856130
+ },
+ "q:place_id:chijswu-vl3oddkrbm-l91cvj78, bengaluru": {
+  "failed": true,
+  "at": 1790156857196
+ },
+ "q:place_id:chijswu-vl3oddkrbm-l91cvj78 bengaluru": {
+  "failed": true,
+  "at": 1790156857750
+ },
+ "q:place_id:chijfy2qedzlddkrstdva6tnowo": {
+  "failed": true,
+  "at": 1790156858556
+ },
+ "q:place_id:chijfy2qedzlddkrstdva6tnowo, bengaluru": {
+  "failed": true,
+  "at": 1790156860000
+ },
+ "q:place_id:chijfy2qedzlddkrstdva6tnowo bengaluru": {
+  "failed": true,
+  "at": 1790156861060
+ },
+ "q:place_id:chijqdh2r9hvddkrxkkdyhs2kfk": {
+  "failed": true,
+  "at": 1790156861932
+ },
+ "q:place_id:chijqdh2r9hvddkrxkkdyhs2kfk, bengaluru": {
+  "failed": true,
+  "at": 1790156863254
+ },
+ "q:place_id:chijqdh2r9hvddkrxkkdyhs2kfk bengaluru": {
+  "failed": true,
+  "at": 1790156864354
+ },
+ "q:place_id:chijustygl7pddkrw8zawxq3rhc": {
+  "failed": true,
+  "at": 1790156865424
+ },
+ "q:place_id:chijustygl7pddkrw8zawxq3rhc, bengaluru": {
+  "failed": true,
+  "at": 1790156866303
+ },
+ "q:place_id:chijustygl7pddkrw8zawxq3rhc bengaluru": {
+  "failed": true,
+  "at": 1790156867663
+ },
+ "q:place_id:chij2154tt7lddkretowb4o6mga": {
+  "failed": true,
+  "at": 1790157183454
+ },
+ "q:place_id:chij2154tt7lddkretowb4o6mga, bengaluru": {
+  "failed": true,
+  "at": 1790157184042
+ },
+ "q:place_id:chij2154tt7lddkretowb4o6mga bengaluru": {
+  "failed": true,
+  "at": 1790157184847
+ },
+ "q:place_id:chijuyxjgirnddkrf2ngfp9v_3q": {
+  "failed": true,
+  "at": 1790157186319
+ },
+ "q:place_id:chijuyxjgirnddkrf2ngfp9v_3q, bengaluru": {
+  "failed": true,
+  "at": 1790157188059
+ },
+ "q:place_id:chijuyxjgirnddkrf2ngfp9v_3q bengaluru": {
+  "failed": true,
+  "at": 1790157188672
+ },
+ "q:place_id:chij34bdkjjvddkr4p47kbn-mtg": {
+  "failed": true,
+  "at": 1790157189374
+ },
+ "q:place_id:chij34bdkjjvddkr4p47kbn-mtg, bengaluru": {
+  "failed": true,
+  "at": 1790157190927
+ },
+ "q:place_id:chij34bdkjjvddkr4p47kbn-mtg bengaluru": {
+  "failed": true,
+  "at": 1790157191893
+ },
+ "q:place_id:chijsw4lhx7lddkr2uhho7q7sh8": {
+  "failed": true,
+  "at": 1790157192698
+ },
+ "q:place_id:chijsw4lhx7lddkr2uhho7q7sh8, bengaluru": {
+  "failed": true,
+  "at": 1790157194306
+ },
+ "q:place_id:chijsw4lhx7lddkr2uhho7q7sh8 bengaluru": {
+  "failed": true,
+  "at": 1790157194882
+ },
+ "q:place_id:chijj9fdq3nnddkrnxhf-r0aq6m": {
+  "failed": true,
+  "at": 1790157196561
+ },
+ "q:place_id:chijj9fdq3nnddkrnxhf-r0aq6m, bengaluru": {
+  "failed": true,
+  "at": 1790157197424
+ },
+ "q:place_id:chijj9fdq3nnddkrnxhf-r0aq6m bengaluru": {
+  "failed": true,
+  "at": 1790157198505
+ },
+ "q:place_id:chijack6wvrmddkrkexauxztml4": {
+  "failed": true,
+  "at": 1790157200053
+ },
+ "q:place_id:chijack6wvrmddkrkexauxztml4, bengaluru": {
+  "failed": true,
+  "at": 1790157200757
+ },
+ "q:place_id:chijack6wvrmddkrkexauxztml4 bengaluru": {
+  "failed": true,
+  "at": 1790157201482
+ },
+ "q:place_id:chijb0bkeohvddkr3mjyfm6dbp4": {
+  "failed": true,
+  "at": 1790157202907
+ },
+ "q:place_id:chijb0bkeohvddkr3mjyfm6dbp4, bengaluru": {
+  "failed": true,
+  "at": 1790157204426
+ },
+ "q:place_id:chijb0bkeohvddkr3mjyfm6dbp4 bengaluru": {
+  "failed": true,
+  "at": 1790157205674
+ },
+ "q:place_id:chijhsbpgfblddkrkn6-iodtdpw": {
+  "failed": true,
+  "at": 1790157206185
+ },
+ "q:place_id:chijhsbpgfblddkrkn6-iodtdpw, bengaluru": {
+  "failed": true,
+  "at": 1790157207380
+ },
+ "q:place_id:chijhsbpgfblddkrkn6-iodtdpw bengaluru": {
+  "failed": true,
+  "at": 1790157209050
+ },
+ "q:place_id:chijb47qsqjlddkr4smxm30phuo": {
+  "failed": true,
+  "at": 1790157209358
+ },
+ "q:place_id:chijb47qsqjlddkr4smxm30phuo, bengaluru": {
+  "failed": true,
+  "at": 1790157210586
+ },
+ "q:place_id:chijb47qsqjlddkr4smxm30phuo bengaluru": {
+  "failed": true,
+  "at": 1790157211462
+ },
+ "q:place_id:chijrtxvfwdlddkra7uuzjkkxea": {
+  "failed": true,
+  "at": 1790157212687
+ },
+ "q:place_id:chijrtxvfwdlddkra7uuzjkkxea, bengaluru": {
+  "failed": true,
+  "at": 1790157214070
+ },
+ "q:place_id:chijrtxvfwdlddkra7uuzjkkxea bengaluru": {
+  "failed": true,
+  "at": 1790157215016
+ },
+ "q:place_id:chijpw8htvzlddkrxu1vt7y0qz4": {
+  "failed": true,
+  "at": 1790157216631
+ },
+ "q:place_id:chijpw8htvzlddkrxu1vt7y0qz4, bengaluru": {
+  "failed": true,
+  "at": 1790157218063
+ },
+ "q:place_id:chijpw8htvzlddkrxu1vt7y0qz4 bengaluru": {
+  "failed": true,
+  "at": 1790157219020
+ },
+ "q:place_id:chijyfdpzv7nddkrvuwjz5p8lxg": {
+  "failed": true,
+  "at": 1790157219670
+ },
+ "q:place_id:chijyfdpzv7nddkrvuwjz5p8lxg, bengaluru": {
+  "failed": true,
+  "at": 1790157220826
+ },
+ "q:place_id:chijyfdpzv7nddkrvuwjz5p8lxg bengaluru": {
+  "failed": true,
+  "at": 1790157223182
+ },
+ "q:place_id:chij76qqaizmddkr5zyz8b7wggo": {
+  "failed": true,
+  "at": 1790157223694
+ },
+ "q:place_id:chij76qqaizmddkr5zyz8b7wggo, bengaluru": {
+  "failed": true,
+  "at": 1790157224923
+ },
+ "q:place_id:chij76qqaizmddkr5zyz8b7wggo bengaluru": {
+  "failed": true,
+  "at": 1790157225951
+ },
+ "q:place_id:chiji9cei6rlddkrjxlz9zplzhq": {
+  "failed": true,
+  "at": 1790157227075
+ },
+ "q:place_id:chiji9cei6rlddkrjxlz9zplzhq, bengaluru": {
+  "failed": true,
+  "at": 1790157228710
+ },
+ "q:place_id:chiji9cei6rlddkrjxlz9zplzhq bengaluru": {
+  "failed": true,
+  "at": 1790157228917
+ },
+ "q:place_id:chij6ueilg_vddkrllkrntjtwhg": {
+  "failed": true,
+  "at": 1790157542979
+ },
+ "q:place_id:chij6ueilg_vddkrllkrntjtwhg, bengaluru": {
+  "failed": true,
+  "at": 1790157544207
+ },
+ "q:place_id:chij6ueilg_vddkrllkrntjtwhg bengaluru": {
+  "failed": true,
+  "at": 1790157545539
+ },
+ "q:place_id:chijcyixzadvddkrum-3wqoid14": {
+  "failed": true,
+  "at": 1790157546665
+ },
+ "q:place_id:chijcyixzadvddkrum-3wqoid14, bengaluru": {
+  "failed": true,
+  "at": 1790157547688
+ },
+ "q:place_id:chijcyixzadvddkrum-3wqoid14 bengaluru": {
+  "failed": true,
+  "at": 1790157547974
+ },
+ "q:place_id:chijvvwhb97lddkryqvaqhg48oo": {
+  "failed": true,
+  "at": 1790157549839
+ },
+ "q:place_id:chijvvwhb97lddkryqvaqhg48oo, bengaluru": {
+  "failed": true,
+  "at": 1790157550966
+ },
+ "q:place_id:chijvvwhb97lddkryqvaqhg48oo bengaluru": {
+  "failed": true,
+  "at": 1790157552030
+ },
+ "q:place_id:chijfwaaszu9rjsrexfsonol6um": {
+  "failed": true,
+  "at": 1790338086050
+ },
+ "q:place_id:chijfwaaszu9rjsrexfsonol6um, bengaluru": {
+  "failed": true,
+  "at": 1790338087011
+ },
+ "q:place_id:chijfwaaszu9rjsrexfsonol6um bengaluru": {
+  "failed": true,
+  "at": 1790338088559
+ },
+ "q:place_id:chijjxfcr0w9rjsrwpmtdwjpf0m": {
+  "failed": true,
+  "at": 1790338089121
+ },
+ "q:place_id:chijjxfcr0w9rjsrwpmtdwjpf0m, bengaluru": {
+  "failed": true,
+  "at": 1790338090304
+ },
+ "q:place_id:chijjxfcr0w9rjsrwpmtdwjpf0m bengaluru": {
+  "failed": true,
+  "at": 1790338091831
+ },
+ "q:place_id:chijk1j5b7yjrjsryv7wvw3my40": {
+  "failed": true,
+  "at": 1790338092534
+ },
+ "q:place_id:chijk1j5b7yjrjsryv7wvw3my40, bengaluru": {
+  "failed": true,
+  "at": 1790338093532
+ },
+ "q:place_id:chijk1j5b7yjrjsryv7wvw3my40 bengaluru": {
+  "failed": true,
+  "at": 1790338095058
+ },
+ "q:place_id:chijzzgromuirjsr0e96-3nmvaw": {
+  "failed": true,
+  "at": 1790338095690
+ },
+ "q:place_id:chijzzgromuirjsr0e96-3nmvaw, bengaluru": {
+  "failed": true,
+  "at": 1790338096954
+ },
+ "q:place_id:chijzzgromuirjsr0e96-3nmvaw bengaluru": {
+  "failed": true,
+  "at": 1790338097646
+ },
+ "q:place_id:chijj7ux9xoyrjsr3fmrggw0cxo": {
+  "failed": true,
+  "at": 1790338099141
+ },
+ "q:place_id:chijj7ux9xoyrjsr3fmrggw0cxo, bengaluru": {
+  "failed": true,
+  "at": 1790338099983
+ },
+ "q:place_id:chijj7ux9xoyrjsr3fmrggw0cxo bengaluru": {
+  "failed": true,
+  "at": 1790338102285
+ },
+ "q:place_id:chijg-yf63wyrjsrh63-9mahz3i": {
+  "failed": true,
+  "at": 1790338103310
+ },
+ "q:place_id:chijg-yf63wyrjsrh63-9mahz3i, bengaluru": {
+  "failed": true,
+  "at": 1790338104270
+ },
+ "q:place_id:chijg-yf63wyrjsrh63-9mahz3i bengaluru": {
+  "failed": true,
+  "at": 1790338105816
+ },
+ "q:place_id:chijr87njciyrjsrgeuo2j4xlqo": {
+  "failed": true,
+  "at": 1790338106787
+ },
+ "q:place_id:chijr87njciyrjsrgeuo2j4xlqo, bengaluru": {
+  "failed": true,
+  "at": 1790338107266
+ },
+ "q:place_id:chijr87njciyrjsrgeuo2j4xlqo bengaluru": {
+  "failed": true,
+  "at": 1790338108839
+ },
+ "q:place_id:chijeyl1rhoyrjsrfdxkns8njly": {
+  "failed": true,
+  "at": 1790338109485
+ },
+ "q:place_id:chijeyl1rhoyrjsrfdxkns8njly, bengaluru": {
+  "failed": true,
+  "at": 1790338112526
+ },
+ "q:place_id:chijeyl1rhoyrjsrfdxkns8njly bengaluru": {
+  "failed": true,
+  "at": 1790338113141
+ },
+ "q:place_id:chijguxsuowirjsrchsom1y6uwc": {
+  "failed": true,
+  "at": 1790338445758
+ },
+ "q:place_id:chijguxsuowirjsrchsom1y6uwc, bengaluru": {
+  "failed": true,
+  "at": 1790338446087
+ },
+ "q:place_id:chijguxsuowirjsrchsom1y6uwc bengaluru": {
+  "failed": true,
+  "at": 1790338447376
+ },
+ "q:place_id:chijly2mzmiirjsr_xxg23upq-m": {
+  "failed": true,
+  "at": 1790338448582
+ },
+ "q:place_id:chijly2mzmiirjsr_xxg23upq-m, bengaluru": {
+  "failed": true,
+  "at": 1790338449879
+ },
+ "q:place_id:chijly2mzmiirjsr_xxg23upq-m bengaluru": {
+  "failed": true,
+  "at": 1790338450473
+ },
+ "q:place_id:chijvx_0moozrjsrxpv8egcv80a": {
+  "failed": true,
+  "at": 1790338451578
+ },
+ "q:place_id:chijvx_0moozrjsrxpv8egcv80a, bengaluru": {
+  "failed": true,
+  "at": 1790338453728
+ },
+ "q:place_id:chijvx_0moozrjsrxpv8egcv80a bengaluru": {
+  "failed": true,
+  "at": 1790338454552
+ },
+ "q:place_id:chijvwrhhqcxrjsrkaqh233y5lm": {
+  "failed": true,
+  "at": 1790338455565
+ },
+ "q:place_id:chijvwrhhqcxrjsrkaqh233y5lm, bengaluru": {
+  "failed": true,
+  "at": 1790338456942
+ },
+ "q:place_id:chijvwrhhqcxrjsrkaqh233y5lm bengaluru": {
+  "failed": true,
+  "at": 1790338457923
+ },
+ "q:place_id:chijfz-fgxwyrjsrzm3mg0pczt0": {
+  "failed": true,
+  "at": 1790338458644
+ },
+ "q:place_id:chijfz-fgxwyrjsrzm3mg0pczt0, bengaluru": {
+  "failed": true,
+  "at": 1790338460203
+ },
+ "q:place_id:chijfz-fgxwyrjsrzm3mg0pczt0 bengaluru": {
+  "failed": true,
+  "at": 1790338460981
+ },
+ "q:place_id:chij_a-jziqyrjsrxonqysfgwck": {
+  "failed": true,
+  "at": 1790338462078
+ },
+ "q:place_id:chij_a-jziqyrjsrxonqysfgwck, bengaluru": {
+  "failed": true,
+  "at": 1790338463630
+ },
+ "q:place_id:chij_a-jziqyrjsrxonqysfgwck bengaluru": {
+  "failed": true,
+  "at": 1790338463998
+ },
+ "q:place_id:chij4-hndoy9rjsrw38ekrpqnyc": {
+  "failed": true,
+  "at": 1790338465604
+ },
+ "q:place_id:chij4-hndoy9rjsrw38ekrpqnyc, bengaluru": {
+  "failed": true,
+  "at": 1790338466671
+ },
+ "q:place_id:chij4-hndoy9rjsrw38ekrpqnyc bengaluru": {
+  "failed": true,
+  "at": 1790338467962
+ },
+ "q:place_id:chijaaus2io9rjsr1nslnuuomw4": {
+  "failed": true,
+  "at": 1790338468880
+ },
+ "q:place_id:chijaaus2io9rjsr1nslnuuomw4, bengaluru": {
+  "failed": true,
+  "at": 1790338470932
+ },
+ "q:place_id:chijaaus2io9rjsr1nslnuuomw4 bengaluru": {
+  "failed": true,
+  "at": 1790338471550
+ },
+ "q:place_id:chijk7_bvdsxrjsrsj9brsn2axs": {
+  "failed": true,
+  "at": 1790338472630
+ },
+ "q:place_id:chijk7_bvdsxrjsrsj9brsn2axs, bengaluru": {
+  "failed": true,
+  "at": 1790338474044
+ },
+ "q:place_id:chijk7_bvdsxrjsrsj9brsn2axs bengaluru": {
+  "failed": true,
+  "at": 1790338474618
+ },
+ "q:place_id:chijv8jobbc9rjsraaqya7uofvo": {
+  "failed": true,
+  "at": 1790338475994
+ },
+ "q:place_id:chijv8jobbc9rjsraaqya7uofvo, bengaluru": {
+  "failed": true,
+  "at": 1790338476742
+ },
+ "q:place_id:chijv8jobbc9rjsraaqya7uofvo bengaluru": {
+  "failed": true,
+  "at": 1790338478215
+ },
+ "q:place_id:chij126no809rjsrbi_pvcsk5pq": {
+  "failed": true,
+  "at": 1790338479840
+ },
+ "q:place_id:chij126no809rjsrbi_pvcsk5pq, bengaluru": {
+  "failed": true,
+  "at": 1790338480953
+ },
+ "q:place_id:chij126no809rjsrbi_pvcsk5pq bengaluru": {
+  "failed": true,
+  "at": 1790338482196
+ },
+ "q:place_id:chij5yntl2a9rjsrebrswwqeoos": {
+  "failed": true,
+  "at": 1790338483015
+ },
+ "q:place_id:chij5yntl2a9rjsrebrswwqeoos, bengaluru": {
+  "failed": true,
+  "at": 1790338484445
+ },
+ "q:place_id:chij5yntl2a9rjsrebrswwqeoos bengaluru": {
+  "failed": true,
+  "at": 1790338485780
+ },
+ "q:place_id:chij5wptpgaxrjsrq5haekvt1cc": {
+  "failed": true,
+  "at": 1790338486390
+ },
+ "q:place_id:chij5wptpgaxrjsrq5haekvt1cc, bengaluru": {
+  "failed": true,
+  "at": 1790338487624
+ },
+ "q:place_id:chij5wptpgaxrjsrq5haekvt1cc bengaluru": {
+  "failed": true,
+  "at": 1790338488956
+ },
+ "q:place_id:chijhrz3wp49rjsretsnwki8laa": {
+  "failed": true,
+  "at": 1790338803965
+ },
+ "q:place_id:chijhrz3wp49rjsretsnwki8laa, bengaluru": {
+  "failed": true,
+  "at": 1790338805205
+ },
+ "q:place_id:chijhrz3wp49rjsretsnwki8laa bengaluru": {
+  "failed": true,
+  "at": 1790338806713
+ },
+ "q:place_id:chijzq8x8k0xrjsr1tr9gd5_xre": {
+  "failed": true,
+  "at": 1790338807326
+ },
+ "q:place_id:chijzq8x8k0xrjsr1tr9gd5_xre, bengaluru": {
+  "failed": true,
+  "at": 1790338808496
+ },
+ "q:place_id:chijzq8x8k0xrjsr1tr9gd5_xre bengaluru": {
+  "failed": true,
+  "at": 1790338809302
+ },
+ "q:place_id:chij4d4xtw49rjsrvoykx7qjo98": {
+  "failed": true,
+  "at": 1790694602793
+ },
+ "q:place_id:chij4d4xtw49rjsrvoykx7qjo98, bengaluru": {
+  "failed": true,
+  "at": 1790694603767
+ },
+ "q:place_id:chij4d4xtw49rjsrvoykx7qjo98 bengaluru": {
+  "failed": true,
+  "at": 1790694604837
+ },
+ "q:place_id:chij_vn9q8w9rjsri4wo79quhnk": {
+  "failed": true,
+  "at": 1790694605989
+ },
+ "q:place_id:chij_vn9q8w9rjsri4wo79quhnk, bengaluru": {
+  "failed": true,
+  "at": 1790694607554
+ },
+ "q:place_id:chij_vn9q8w9rjsri4wo79quhnk bengaluru": {
+  "failed": true,
+  "at": 1790694608186
+ },
+ "q:place_id:chijwuvka0u9rjsr2yzude294ra": {
+  "failed": true,
+  "at": 1790694609453
+ },
+ "q:place_id:chijwuvka0u9rjsr2yzude294ra, bengaluru": {
+  "failed": true,
+  "at": 1790694610587
+ },
+ "q:place_id:chijwuvka0u9rjsr2yzude294ra bengaluru": {
+  "failed": true,
+  "at": 1790694611410
+ },
+ "q:place_id:chijxzifwh89rjsrnfcpcscqabw": {
+  "failed": true,
+  "at": 1790694612586
+ },
+ "q:place_id:chijxzifwh89rjsrnfcpcscqabw, bengaluru": {
+  "failed": true,
+  "at": 1790694614228
+ },
+ "q:place_id:chijxzifwh89rjsrnfcpcscqabw bengaluru": {
+  "failed": true,
+  "at": 1790694615114
+ },
+ "q:place_id:chij9qnu59a8rjsrn0ubj7ih8ea": {
+  "failed": true,
+  "at": 1790694616364
+ },
+ "q:place_id:chij9qnu59a8rjsrn0ubj7ih8ea, bengaluru": {
+  "failed": true,
+  "at": 1790694617467
+ },
+ "q:place_id:chij9qnu59a8rjsrn0ubj7ih8ea bengaluru": {
+  "failed": true,
+  "at": 1790694618559
+ },
+ "q:place_id:chij7rztgxg9rjsrj89vy-wrz1g": {
+  "failed": true,
+  "at": 1790694619196
+ },
+ "q:place_id:chij7rztgxg9rjsrj89vy-wrz1g, bengaluru": {
+  "failed": true,
+  "at": 1790694620542
+ },
+ "q:place_id:chij7rztgxg9rjsrj89vy-wrz1g bengaluru": {
+  "failed": true,
+  "at": 1790694621348
+ },
+ "q:place_id:chijw3iyrg49rjsrqbmxbcskuaa": {
+  "failed": true,
+  "at": 1790694622451
+ },
+ "q:place_id:chijw3iyrg49rjsrqbmxbcskuaa, bengaluru": {
+  "failed": true,
+  "at": 1790694624132
+ },
+ "q:place_id:chijw3iyrg49rjsrqbmxbcskuaa bengaluru": {
+  "failed": true,
+  "at": 1790694625191
+ },
+ "q:place_id:chijrfpjkng9rjsra7bsx48yhqk": {
+  "failed": true,
+  "at": 1790694626033
+ },
+ "q:place_id:chijrfpjkng9rjsra7bsx48yhqk, bengaluru": {
+  "failed": true,
+  "at": 1790694626847
+ },
+ "q:place_id:chijrfpjkng9rjsra7bsx48yhqk bengaluru": {
+  "failed": true,
+  "at": 1790694628293
+ },
+ "q:place_id:chijowezms48rjsrr2qwoyqodco": {
+  "failed": true,
+  "at": 1790694629687
+ },
+ "q:place_id:chijowezms48rjsrr2qwoyqodco, bengaluru": {
+  "failed": true,
+  "at": 1790694630424
+ },
+ "q:place_id:chijowezms48rjsrr2qwoyqodco bengaluru": {
+  "failed": true,
+  "at": 1790694631254
+ },
+ "q:place_id:chijb8kkvsm9rjsrt3z1jtnn2j4": {
+  "failed": true,
+  "at": 1790694632659
+ },
+ "q:place_id:chijb8kkvsm9rjsrt3z1jtnn2j4, bengaluru": {
+  "failed": true,
+  "at": 1790694633711
+ },
+ "q:place_id:chijb8kkvsm9rjsrt3z1jtnn2j4 bengaluru": {
+  "failed": true,
+  "at": 1790694634986
+ },
+ "q:place_id:chijx7yrlpu9rjsr6zdx-nnmmfa": {
+  "failed": true,
+  "at": 1790694962798
+ },
+ "q:place_id:chijx7yrlpu9rjsr6zdx-nnmmfa, bengaluru": {
+  "failed": true,
+  "at": 1790694963707
+ },
+ "q:place_id:chijx7yrlpu9rjsr6zdx-nnmmfa bengaluru": {
+  "failed": true,
+  "at": 1790694964810
+ },
+ "q:place_id:chijwt5pcn09rjsrlknnbw7k_yg": {
+  "failed": true,
+  "at": 1790694965926
+ },
+ "q:place_id:chijwt5pcn09rjsrlknnbw7k_yg, bengaluru": {
+  "failed": true,
+  "at": 1790694967040
+ },
+ "q:place_id:chijwt5pcn09rjsrlknnbw7k_yg bengaluru": {
+  "failed": true,
+  "at": 1790694968079
+ },
+ "q:place_id:chijq5nfhmuxrjsr_l6xfl8j4y8": {
+  "failed": true,
+  "at": 1790694968916
+ },
+ "q:place_id:chijq5nfhmuxrjsr_l6xfl8j4y8, bengaluru": {
+  "failed": true,
+  "at": 1790694969990
+ },
+ "q:place_id:chijq5nfhmuxrjsr_l6xfl8j4y8 bengaluru": {
+  "failed": true,
+  "at": 1790694971280
+ },
+ "q:place_id:chijf7kftimjrjsrrkuhwr70jss": {
+  "failed": true,
+  "at": 1790694972438
+ },
+ "q:place_id:chijf7kftimjrjsrrkuhwr70jss, bengaluru": {
+  "failed": true,
+  "at": 1790694973609
+ },
+ "q:place_id:chijf7kftimjrjsrrkuhwr70jss bengaluru": {
+  "failed": true,
+  "at": 1790694974399
+ },
+ "q:place_id:chijvrk0nx88rjsrqoen8zgoc5o": {
+  "failed": true,
+  "at": 1790694976000
+ },
+ "q:place_id:chijvrk0nx88rjsrqoen8zgoc5o, bengaluru": {
+  "failed": true,
+  "at": 1790694976904
+ },
+ "q:place_id:chijvrk0nx88rjsrqoen8zgoc5o bengaluru": {
+  "failed": true,
+  "at": 1790694977799
+ },
+ "q:place_id:chijeszxanqvrjsrjunomcxdtym": {
+  "failed": true,
+  "at": 1790857083168
+ },
+ "q:place_id:chijeszxanqvrjsrjunomcxdtym, bengaluru": {
+  "failed": true,
+  "at": 1790857084205
+ },
+ "q:place_id:chijeszxanqvrjsrjunomcxdtym bengaluru": {
+  "failed": true,
+  "at": 1790857085319
+ },
+ "q:place_id:chij-2_zzww-rjsr9lwkq6ubm8i": {
+  "failed": true,
+  "at": 1790857086402
+ },
+ "q:place_id:chij-2_zzww-rjsr9lwkq6ubm8i, bengaluru": {
+  "failed": true,
+  "at": 1790857087587
+ },
+ "q:place_id:chij-2_zzww-rjsr9lwkq6ubm8i bengaluru": {
+  "failed": true,
+  "at": 1790857088346
+ },
+ "q:place_id:chijr5kxinyvrjsrtscosa7phgu": {
+  "failed": true,
+  "at": 1790857090098
+ },
+ "q:place_id:chijr5kxinyvrjsrtscosa7phgu, bengaluru": {
+  "failed": true,
+  "at": 1790857090837
+ },
+ "q:place_id:chijr5kxinyvrjsrtscosa7phgu bengaluru": {
+  "failed": true,
+  "at": 1790857092242
+ },
+ "q:place_id:chijbakvfdc-rjsr9--rsi9mfpg": {
+  "failed": true,
+  "at": 1790857093092
+ },
+ "q:place_id:chijbakvfdc-rjsr9--rsi9mfpg, bengaluru": {
+  "failed": true,
+  "at": 1790857093878
+ },
+ "q:place_id:chijbakvfdc-rjsr9--rsi9mfpg bengaluru": {
+  "failed": true,
+  "at": 1790857095519
+ },
+ "q:place_id:chij_xtj6xyvrjsrat96wknciaa": {
+  "failed": true,
+  "at": 1790857096416
+ },
+ "q:place_id:chij_xtj6xyvrjsrat96wknciaa, bengaluru": {
+  "failed": true,
+  "at": 1790857097505
+ },
+ "q:place_id:chij_xtj6xyvrjsrat96wknciaa bengaluru": {
+  "failed": true,
+  "at": 1790857098653
+ },
+ "q:place_id:chijn0fsazyvrjsro3pmcmotwcm": {
+  "failed": true,
+  "at": 1790857099703
+ },
+ "q:place_id:chijn0fsazyvrjsro3pmcmotwcm, bengaluru": {
+  "failed": true,
+  "at": 1790857100828
+ },
+ "q:place_id:chijn0fsazyvrjsro3pmcmotwcm bengaluru": {
+  "failed": true,
+  "at": 1790857101967
+ },
+ "q:place_id:chijjbtvwhmvrjsrxcfylafj7ek": {
+  "failed": true,
+  "at": 1790857103294
+ },
+ "q:place_id:chijjbtvwhmvrjsrxcfylafj7ek, bengaluru": {
+  "failed": true,
+  "at": 1790857104506
+ },
+ "q:place_id:chijjbtvwhmvrjsrxcfylafj7ek bengaluru": {
+  "failed": true,
+  "at": 1790857105262
+ },
+ "q:place_id:chijztfyaqovrjsrpmex0covzha": {
+  "failed": true,
+  "at": 1790857106156
+ },
+ "q:place_id:chijztfyaqovrjsrpmex0covzha, bengaluru": {
+  "failed": true,
+  "at": 1790857107721
+ },
+ "q:place_id:chijztfyaqovrjsrpmex0covzha bengaluru": {
+  "failed": true,
+  "at": 1790857108590
+ },
+ "q:place_id:chijb1grevetrjsrkyhsxqqxx2u": {
+  "failed": true,
+  "at": 1790857110038
+ },
+ "q:place_id:chijb1grevetrjsrkyhsxqqxx2u, bengaluru": {
+  "failed": true,
+  "at": 1790857110497
+ },
+ "q:place_id:chijb1grevetrjsrkyhsxqqxx2u bengaluru": {
+  "failed": true,
+  "at": 1790857111907
+ },
+ "q:place_id:chijbffb3xerrjsrvlsprqkvjhy": {
+  "failed": true,
+  "at": 1790857113036
+ },
+ "q:place_id:chijbffb3xerrjsrvlsprqkvjhy, bengaluru": {
+  "failed": true,
+  "at": 1790857114470
+ },
+ "q:place_id:chijbffb3xerrjsrvlsprqkvjhy bengaluru": {
+  "failed": true,
+  "at": 1790857115214
+ },
+ "q:place_id:chijo6zm5zgurjsr5amff0xuhla": {
+  "failed": true,
+  "at": 1790857116366
+ },
+ "q:place_id:chijo6zm5zgurjsr5amff0xuhla, bengaluru": {
+  "failed": true,
+  "at": 1790857117156
+ },
+ "q:place_id:chijo6zm5zgurjsr5amff0xuhla bengaluru": {
+  "failed": true,
+  "at": 1790857118272
+ },
+ "q:place_id:chijtajjmgaurjsrdz-6pxmaake": {
+  "failed": true,
+  "at": 1790857119378
+ },
+ "q:place_id:chijtajjmgaurjsrdz-6pxmaake, bengaluru": {
+  "failed": true,
+  "at": 1790857120738
+ },
+ "q:place_id:chijtajjmgaurjsrdz-6pxmaake bengaluru": {
+  "failed": true,
+  "at": 1790857121920
+ },
+ "q:place_id:chijqw0kbhcvrjsr6zxxwawap8u": {
+  "failed": true,
+  "at": 1790857122967
+ },
+ "q:place_id:chijqw0kbhcvrjsr6zxxwawap8u, bengaluru": {
+  "failed": true,
+  "at": 1790857124462
+ },
+ "q:place_id:chijqw0kbhcvrjsr6zxxwawap8u bengaluru": {
+  "failed": true,
+  "at": 1790857125571
+ },
+ "q:place_id:chij80ieck8urjsrqcffdje09lw": {
+  "failed": true,
+  "at": 1790857126354
+ },
+ "q:place_id:chij80ieck8urjsrqcffdje09lw, bengaluru": {
+  "failed": true,
+  "at": 1790857127406
+ },
+ "q:place_id:chij80ieck8urjsrqcffdje09lw bengaluru": {
+  "failed": true,
+  "at": 1790857128583
+ },
+ "q:place_id:chijrbdg0gutrjsrptngqxfqw-a": {
+  "failed": true,
+  "at": 1790857442451
+ },
+ "q:place_id:chijrbdg0gutrjsrptngqxfqw-a, bengaluru": {
+  "failed": true,
+  "at": 1790857443516
+ },
+ "q:place_id:chijrbdg0gutrjsrptngqxfqw-a bengaluru": {
+  "failed": true,
+  "at": 1790857444552
+ },
+ "q:place_id:chij87w-f6aurjsr-sqohcen6dk": {
+  "failed": true,
+  "at": 1790857445936
+ },
+ "q:place_id:chij87w-f6aurjsr-sqohcen6dk, bengaluru": {
+  "failed": true,
+  "at": 1790857447084
+ },
+ "q:place_id:chij87w-f6aurjsr-sqohcen6dk bengaluru": {
+  "failed": true,
+  "at": 1790857448155
+ },
+ "q:place_id:chijpdaiqt0vrjsrlxqx5zaf8qa": {
+  "failed": true,
+  "at": 1790857449625
+ },
+ "q:place_id:chijpdaiqt0vrjsrlxqx5zaf8qa, bengaluru": {
+  "failed": true,
+  "at": 1790857450391
+ },
+ "q:place_id:chijpdaiqt0vrjsrlxqx5zaf8qa bengaluru": {
+  "failed": true,
+  "at": 1790857451499
+ },
+ "q:place_id:chijkyet_zgtrjsrhluarca4ts0": {
+  "failed": true,
+  "at": 1790857452635
+ },
+ "q:place_id:chijkyet_zgtrjsrhluarca4ts0, bengaluru": {
+  "failed": true,
+  "at": 1790857453451
+ },
+ "q:place_id:chijkyet_zgtrjsrhluarca4ts0 bengaluru": {
+  "failed": true,
+  "at": 1790857454845
+ },
+ "q:place_id:chijers6vhctrjsr_-w1bb3f1k0": {
+  "failed": true,
+  "at": 1790857455939
+ },
+ "q:place_id:chijers6vhctrjsr_-w1bb3f1k0, bengaluru": {
+  "failed": true,
+  "at": 1790857456730
+ },
+ "q:place_id:chijers6vhctrjsr_-w1bb3f1k0 bengaluru": {
+  "failed": true,
+  "at": 1790857458493
+ },
+ "q:place_id:chij9r4ky50trjsrpya8wjdf_oc": {
+  "failed": true,
+  "at": 1790857458928
+ },
+ "q:place_id:chij9r4ky50trjsrpya8wjdf_oc, bengaluru": {
+  "failed": true,
+  "at": 1790857460344
+ },
+ "q:place_id:chij9r4ky50trjsrpya8wjdf_oc bengaluru": {
+  "failed": true,
+  "at": 1790857461477
+ },
+ "q:place_id:chijttfxiekurjsrihd4ybq7o90": {
+  "failed": true,
+  "at": 1790857462277
+ },
+ "q:place_id:chijttfxiekurjsrihd4ybq7o90, bengaluru": {
+  "failed": true,
+  "at": 1790857463658
+ },
+ "q:place_id:chijttfxiekurjsrihd4ybq7o90 bengaluru": {
+  "failed": true,
+  "at": 1790857464508
+ },
+ "q:place_id:chijvvvvvqwvrjsrvp0972yxwkm": {
+  "failed": true,
+  "at": 1790857466158
+ },
+ "q:place_id:chijvvvvvqwvrjsrvp0972yxwkm, bengaluru": {
+  "failed": true,
+  "at": 1790857467000
+ },
+ "q:place_id:chijvvvvvqwvrjsrvp0972yxwkm bengaluru": {
+  "failed": true,
+  "at": 1790857467824
+ },
+ "q:place_id:chijkaqogwwtrjsrnfms_z0iiny": {
+  "failed": true,
+  "at": 1790857469483
+ },
+ "q:place_id:chijkaqogwwtrjsrnfms_z0iiny, bengaluru": {
+  "failed": true,
+  "at": 1790857470318
+ },
+ "q:place_id:chijkaqogwwtrjsrnfms_z0iiny bengaluru": {
+  "failed": true,
+  "at": 1790857471703
+ },
+ "q:place_id:chij____ojkurjsrf6swirxnzx4": {
+  "failed": true,
+  "at": 1790857472516
+ },
+ "q:place_id:chij____ojkurjsrf6swirxnzx4, bengaluru": {
+  "failed": true,
+  "at": 1790857473664
+ },
+ "q:place_id:chij____ojkurjsrf6swirxnzx4 bengaluru": {
+  "failed": true,
+  "at": 1790857474484
+ },
+ "q:place_id:chijd7fefaiurjsr2_s6im67qwu": {
+  "failed": true,
+  "at": 1790857475896
+ },
+ "q:place_id:chijd7fefaiurjsr2_s6im67qwu, bengaluru": {
+  "failed": true,
+  "at": 1790857477241
+ },
+ "q:place_id:chijd7fefaiurjsr2_s6im67qwu bengaluru": {
+  "failed": true,
+  "at": 1790857478073
+ },
+ "q:place_id:chijffmxs3atrjsrtjamq0klhzw": {
+  "failed": true,
+  "at": 1790857479248
+ },
+ "q:place_id:chijffmxs3atrjsrtjamq0klhzw, bengaluru": {
+  "failed": true,
+  "at": 1790857480769
+ },
+ "q:place_id:chijffmxs3atrjsrtjamq0klhzw bengaluru": {
+  "failed": true,
+  "at": 1790857481490
+ },
+ "q:place_id:chijl0f2-mkvrjsrjsqngjcyfe4": {
+  "failed": true,
+  "at": 1790857482626
+ },
+ "q:place_id:chijl0f2-mkvrjsrjsqngjcyfe4, bengaluru": {
+  "failed": true,
+  "at": 1790857484093
+ },
+ "q:place_id:chijl0f2-mkvrjsrjsqngjcyfe4 bengaluru": {
+  "failed": true,
+  "at": 1790857484837
+ },
+ "q:place_id:chijfavze1qvrjsrhtdogjxik5a": {
+  "failed": true,
+  "at": 1790857485947
+ },
+ "q:place_id:chijfavze1qvrjsrhtdogjxik5a, bengaluru": {
+  "failed": true,
+  "at": 1790857487059
+ },
+ "q:place_id:chijfavze1qvrjsrhtdogjxik5a bengaluru": {
+  "failed": true,
+  "at": 1790857487865
+ },
+ "q:place_id:chijl4ii0hwtrjsrvs6l6biubcs": {
+  "failed": true,
+  "at": 1791177907211
+ },
+ "q:place_id:chijl4ii0hwtrjsrvs6l6biubcs, bengaluru": {
+  "failed": true,
+  "at": 1791177908091
+ },
+ "q:place_id:chijl4ii0hwtrjsrvs6l6biubcs bengaluru": {
+  "failed": true,
+  "at": 1791177909330
+ },
+ "q:place_id:chijq9vdfwavrjsrmi7oo0vlnjc": {
+  "failed": true,
+  "at": 1791177910178
+ },
+ "q:place_id:chijq9vdfwavrjsrmi7oo0vlnjc, bengaluru": {
+  "failed": true,
+  "at": 1791177912277
+ },
+ "q:place_id:chijq9vdfwavrjsrmi7oo0vlnjc bengaluru": {
+  "failed": true,
+  "at": 1791177912838
+ },
+ "q:place_id:chijnsdi02wtrjsrs0xjxi-znks": {
+  "failed": true,
+  "at": 1791177914158
+ },
+ "q:place_id:chijnsdi02wtrjsrs0xjxi-znks, bengaluru": {
+  "failed": true,
+  "at": 1791177916456
+ },
+ "q:place_id:chijnsdi02wtrjsrs0xjxi-znks bengaluru": {
+  "failed": true,
+  "at": 1791177918068
+ },
+ "q:place_id:chijl5_xzgeurjsruqmwim1co2a": {
+  "failed": true,
+  "at": 1791177918557
+ },
+ "q:place_id:chijl5_xzgeurjsruqmwim1co2a, bengaluru": {
+  "failed": true,
+  "at": 1791177919976
+ },
+ "q:place_id:chijl5_xzgeurjsruqmwim1co2a bengaluru": {
+  "failed": true,
+  "at": 1791177922238
+ },
+ "q:place_id:chijo7qnpacryzsrq77tuaekydg": {
+  "failed": true,
+  "at": 1791178638612
+ },
+ "q:place_id:chijo7qnpacryzsrq77tuaekydg, bengaluru": {
+  "failed": true,
+  "at": 1791178639144
+ },
+ "q:place_id:chijo7qnpacryzsrq77tuaekydg bengaluru": {
+  "failed": true,
+  "at": 1791178640473
+ },
+ "q:place_id:chij-x6qdwcpyzsrudab5a5o5iy": {
+  "failed": true,
+  "at": 1791178641370
+ },
+ "q:place_id:chij-x6qdwcpyzsrudab5a5o5iy, bengaluru": {
+  "failed": true,
+  "at": 1791178642454
+ },
+ "q:place_id:chij-x6qdwcpyzsrudab5a5o5iy bengaluru": {
+  "failed": true,
+  "at": 1791178643504
+ },
+ "q:place_id:chijeta1zabl0zsrlydnp0whhk8": {
+  "failed": true,
+  "at": 1791178644819
+ },
+ "q:place_id:chijeta1zabl0zsrlydnp0whhk8, bengaluru": {
+  "failed": true,
+  "at": 1791178646414
+ },
+ "q:place_id:chijeta1zabl0zsrlydnp0whhk8 bengaluru": {
+  "failed": true,
+  "at": 1791178647245
+ },
+ "q:place_id:chijrtpviwbdujor50f-e0hhbfs": {
+  "failed": true,
+  "at": 1791178648094
+ },
+ "q:place_id:chijrtpviwbdujor50f-e0hhbfs, bengaluru": {
+  "failed": true,
+  "at": 1791178648950
+ },
+ "q:place_id:chijrtpviwbdujor50f-e0hhbfs bengaluru": {
+  "failed": true,
+  "at": 1791178650907
+ },
+ "q:place_id:chijl54egqcryzsrpneqys8nspg": {
+  "failed": true,
+  "at": 1791178651313
+ },
+ "q:place_id:chijl54egqcryzsrpneqys8nspg, bengaluru": {
+  "failed": true,
+  "at": 1791178652511
+ },
+ "q:place_id:chijl54egqcryzsrpneqys8nspg bengaluru": {
+  "failed": true,
+  "at": 1791178654779
+ },
+ "q:place_id:chijl_ocfwbjujormyw7tucej8g": {
+  "failed": true,
+  "at": 1791178655246
+ },
+ "q:place_id:chijl_ocfwbjujormyw7tucej8g, bengaluru": {
+  "failed": true,
+  "at": 1791178657124
+ },
+ "q:place_id:chijl_ocfwbjujormyw7tucej8g bengaluru": {
+  "failed": true,
+  "at": 1791178657924
+ },
+ "q:place_id:chijmwoyagcbyzsr3mgidbwg3ca": {
+  "failed": true,
+  "at": 1791178659472
+ },
+ "q:place_id:chijmwoyagcbyzsr3mgidbwg3ca, bengaluru": {
+  "failed": true,
+  "at": 1791178660098
+ },
+ "q:place_id:chijmwoyagcbyzsr3mgidbwg3ca bengaluru": {
+  "failed": true,
+  "at": 1791178661126
+ },
+ "q:place_id:chijnsoxoqcnyzsrns10hmoy7py": {
+  "failed": true,
+  "at": 1791178662775
+ },
+ "q:place_id:chijnsoxoqcnyzsrns10hmoy7py, bengaluru": {
+  "failed": true,
+  "at": 1791178663347
+ },
+ "q:place_id:chijnsoxoqcnyzsrns10hmoy7py bengaluru": {
+  "failed": true,
+  "at": 1791178664537
+ },
+ "q:place_id:chijlef8zgavrjsr7pe5xk8e9og": {
+  "failed": true,
+  "at": 1791178665420
+ },
+ "q:place_id:chijlef8zgavrjsr7pe5xk8e9og, bengaluru": {
+  "failed": true,
+  "at": 1791178667114
+ },
+ "q:place_id:chijlef8zgavrjsr7pe5xk8e9og bengaluru": {
+  "failed": true,
+  "at": 1791178667707
+ },
+ "q:place_id:chijm0kfswbn0zsrihvzu3xwmba": {
+  "failed": true,
+  "at": 1791178668942
+ },
+ "q:place_id:chijm0kfswbn0zsrihvzu3xwmba, bengaluru": {
+  "failed": true,
+  "at": 1791178670629
+ },
+ "q:place_id:chijm0kfswbn0zsrihvzu3xwmba bengaluru": {
+  "failed": true,
+  "at": 1791178671209
+ },
+ "q:place_id:chij4zpvmr-pyzsr-zfh765i9uk": {
+  "failed": true,
+  "at": 1791178671941
+ },
+ "q:place_id:chij4zpvmr-pyzsr-zfh765i9uk, bengaluru": {
+  "failed": true,
+  "at": 1791178673137
+ },
+ "q:place_id:chij4zpvmr-pyzsr-zfh765i9uk bengaluru": {
+  "failed": true,
+  "at": 1791178674722
+ },
+ "q:place_id:chijitzxyac7btsrzibyl5bozgc": {
+  "failed": true,
+  "at": 1791178676072
+ },
+ "q:place_id:chijitzxyac7btsrzibyl5bozgc, bengaluru": {
+  "failed": true,
+  "at": 1791178676699
+ },
+ "q:place_id:chijitzxyac7btsrzibyl5bozgc bengaluru": {
+  "failed": true,
+  "at": 1791178678191
+ },
+ "q:place_id:chij7z2raacj2zsr1os4bbbciho": {
+  "failed": true,
+  "at": 1791178679973
+ },
+ "q:place_id:chij7z2raacj2zsr1os4bbbciho, bengaluru": {
+  "failed": true,
+  "at": 1791178680311
+ },
+ "q:place_id:chij7z2raacj2zsr1os4bbbciho bengaluru": {
+  "failed": true,
+  "at": 1791178682042
+ },
+ "q:place_id:chijsrpokwbdotor0aqekfmolds": {
+  "failed": true,
+  "at": 1791178684514
+ },
+ "q:place_id:chijsrpokwbdotor0aqekfmolds, bengaluru": {
+  "failed": true,
+  "at": 1791178686051
+ },
+ "q:place_id:chijsrpokwbdotor0aqekfmolds bengaluru": {
+  "failed": true,
+  "at": 1791178686623
+ },
+ "q:place_id:chijtx7bpwcxyzsr7hw2v8nusbu": {
+  "failed": true,
+  "at": 1791178687609
+ },
+ "q:place_id:chijtx7bpwcxyzsr7hw2v8nusbu, bengaluru": {
+  "failed": true,
+  "at": 1791178688858
+ },
+ "q:place_id:chijtx7bpwcxyzsr7hw2v8nusbu bengaluru": {
+  "failed": true,
+  "at": 1791178690044
+ },
+ "q:place_id:chijh_uei-qjwdcrj-o4b4mxpe8": {
+  "failed": true,
+  "at": 1791178691439
+ },
+ "q:place_id:chijh_uei-qjwdcrj-o4b4mxpe8, bengaluru": {
+  "failed": true,
+  "at": 1791178692971
+ },
+ "q:place_id:chijh_uei-qjwdcrj-o4b4mxpe8 bengaluru": {
+  "failed": true,
+  "at": 1791178694426
+ },
+ "q:place_id:chijacoofwdlntor-cikyn9ywqq": {
+  "failed": true,
+  "at": 1791178694760
+ },
+ "q:place_id:chijacoofwdlntor-cikyn9ywqq, bengaluru": {
+  "failed": true,
+  "at": 1791178696472
+ },
+ "q:place_id:chijacoofwdlntor-cikyn9ywqq bengaluru": {
+  "failed": true,
+  "at": 1791178697472
+ },
+ "q:place_id:chijuydvdwdd5zsrkshu115tzgg": {
+  "failed": true,
+  "at": 1791178698505
+ },
+ "q:place_id:chijuydvdwdd5zsrkshu115tzgg, bengaluru": {
+  "failed": true,
+  "at": 1791178699707
+ },
+ "q:place_id:chijuydvdwdd5zsrkshu115tzgg bengaluru": {
+  "failed": true,
+  "at": 1791178700455
+ },
+ "q:place_id:chijg-awfgcf-dkrxpbi5rm_vlw": {
+  "failed": true,
+  "at": 1791178701928
+ },
+ "q:place_id:chijg-awfgcf-dkrxpbi5rm_vlw, bengaluru": {
+  "failed": true,
+  "at": 1791178702899
+ },
+ "q:place_id:chijg-awfgcf-dkrxpbi5rm_vlw bengaluru": {
+  "failed": true,
+  "at": 1791178704791
+ },
+ "q:place_id:chijj2v_aabpotorrx1r5qyc7_0": {
+  "failed": true,
+  "at": 1791178705416
+ },
+ "q:place_id:chijj2v_aabpotorrx1r5qyc7_0, bengaluru": {
+  "failed": true,
+  "at": 1791178707799
+ },
+ "q:place_id:chijj2v_aabpotorrx1r5qyc7_0 bengaluru": {
+  "failed": true,
+  "at": 1791178708337
+ },
+ "q:place_id:chijh-cpggbl0zsrykpakyzh-gk": {
+  "failed": true,
+  "at": 1791178710372
+ },
+ "q:place_id:chijh-cpggbl0zsrykpakyzh-gk, bengaluru": {
+  "failed": true,
+  "at": 1791178712425
+ },
+ "q:place_id:chijh-cpggbl0zsrykpakyzh-gk bengaluru": {
+  "failed": true,
+  "at": 1791178712716
+ },
+ "q:place_id:chijuzetcp9m0zsrv6wkopfvsww": {
+  "failed": true,
+  "at": 1791178714433
+ },
+ "q:place_id:chijuzetcp9m0zsrv6wkopfvsww, bengaluru": {
+  "failed": true,
+  "at": 1791178715366
+ },
+ "q:place_id:chijuzetcp9m0zsrv6wkopfvsww bengaluru": {
+  "failed": true,
+  "at": 1791178716583
+ },
+ "q:place_id:chijkwo2tozl0zsr3pgizhteiga": {
+  "failed": true,
+  "at": 1791178718633
+ },
+ "q:place_id:chijkwo2tozl0zsr3pgizhteiga, bengaluru": {
+  "failed": true,
+  "at": 1791178719735
+ },
+ "q:place_id:chijkwo2tozl0zsr3pgizhteiga bengaluru": {
+  "failed": true,
+  "at": 1791178721048
+ },
+ "q:place_id:chijhan--gtj0zsrispb9iffo2u": {
+  "failed": true,
+  "at": 1791178721261
+ },
+ "q:place_id:chijhan--gtj0zsrispb9iffo2u, bengaluru": {
+  "failed": true,
+  "at": 1791178723159
+ },
+ "q:place_id:chijhan--gtj0zsrispb9iffo2u bengaluru": {
+  "failed": true,
+  "at": 1791178724988
+ },
+ "q:place_id:chijexv-w1nj0zsrpwpmpq_yrlc": {
+  "failed": true,
+  "at": 1791178727284
+ },
+ "q:place_id:chijexv-w1nj0zsrpwpmpq_yrlc, bengaluru": {
+  "failed": true,
+  "at": 1791178729518
+ },
+ "q:place_id:chijexv-w1nj0zsrpwpmpq_yrlc bengaluru": {
+  "failed": true,
+  "at": 1791178729936
+ },
+ "q:place_id:chijfawtiabl0zsr_b5uvfkw9a4": {
+  "failed": true,
+  "at": 1791179049013
+ },
+ "q:place_id:chijfawtiabl0zsr_b5uvfkw9a4, bengaluru": {
+  "failed": true,
+  "at": 1791179050206
+ },
+ "q:place_id:chijfawtiabl0zsr_b5uvfkw9a4 bengaluru": {
+  "failed": true,
+  "at": 1791179051532
+ },
+ "q:place_id:chijkfxdhgbn0zsrrqlwyk2im24": {
+  "failed": true,
+  "at": 1791179052516
+ },
+ "q:place_id:chijkfxdhgbn0zsrrqlwyk2im24, bengaluru": {
+  "failed": true,
+  "at": 1791179053467
+ },
+ "q:place_id:chijkfxdhgbn0zsrrqlwyk2im24 bengaluru": {
+  "failed": true,
+  "at": 1791179054760
+ },
+ "q:place_id:chijo1gifnll0zsrz1av9zloaus": {
+  "failed": true,
+  "at": 1791179056139
+ },
+ "q:place_id:chijo1gifnll0zsrz1av9zloaus, bengaluru": {
+  "failed": true,
+  "at": 1791179056666
+ },
+ "q:place_id:chijo1gifnll0zsrz1av9zloaus bengaluru": {
+  "failed": true,
+  "at": 1791179057469
+ },
+ "q:place_id:chijs7eragnk0zsr9zvak4jqfka": {
+  "failed": true,
+  "at": 1791179059517
+ },
+ "q:place_id:chijs7eragnk0zsr9zvak4jqfka, bengaluru": {
+  "failed": true,
+  "at": 1791179061301
+ },
+ "q:place_id:chijs7eragnk0zsr9zvak4jqfka bengaluru": {
+  "failed": true,
+  "at": 1791179061585
+ },
+ "q:place_id:chijq24-9-fl0zsrxjblkjwk59i": {
+  "failed": true,
+  "at": 1791179063186
+ },
+ "q:place_id:chijq24-9-fl0zsrxjblkjwk59i, bengaluru": {
+  "failed": true,
+  "at": 1791179064705
+ },
+ "q:place_id:chijq24-9-fl0zsrxjblkjwk59i bengaluru": {
+  "failed": true,
+  "at": 1791179065815
+ },
+ "q:place_id:chij0xz_q0fj0zsruzi3fcvq90o": {
+  "failed": true,
+  "at": 1791179068011
+ },
+ "q:place_id:chij0xz_q0fj0zsruzi3fcvq90o, bengaluru": {
+  "failed": true,
+  "at": 1791179068610
+ },
+ "q:place_id:chij0xz_q0fj0zsruzi3fcvq90o bengaluru": {
+  "failed": true,
+  "at": 1791179070119
+ },
+ "q:place_id:chijvzylcgbp0zsrfz4aln_i238": {
+  "failed": true,
+  "at": 1791179072244
+ },
+ "q:place_id:chijvzylcgbp0zsrfz4aln_i238, bengaluru": {
+  "failed": true,
+  "at": 1791179072845
+ },
+ "q:place_id:chijvzylcgbp0zsrfz4aln_i238 bengaluru": {
+  "failed": true,
+  "at": 1791179074375
+ },
+ "q:place_id:chijpebgvajk0zsr4ofxu-8ea9m": {
+  "failed": true,
+  "at": 1791179077554
+ },
+ "q:place_id:chijpebgvajk0zsr4ofxu-8ea9m, bengaluru": {
+  "failed": true,
+  "at": 1791179078671
+ },
+ "q:place_id:chijpebgvajk0zsr4ofxu-8ea9m bengaluru": {
+  "failed": true,
+  "at": 1791179079440
+ },
+ "q:place_id:chijc6b8aarl0zsrt9o1su2jekk": {
+  "failed": true,
+  "at": 1791179080785
+ },
+ "q:place_id:chijc6b8aarl0zsrt9o1su2jekk, bengaluru": {
+  "failed": true,
+  "at": 1791179081973
+ },
+ "q:place_id:chijc6b8aarl0zsrt9o1su2jekk bengaluru": {
+  "failed": true,
+  "at": 1791179082898
+ },
+ "q:place_id:chijoqj4jkbm0zsruavifemqz0y": {
+  "failed": true,
+  "at": 1791179085014
+ },
+ "q:place_id:chijoqj4jkbm0zsruavifemqz0y, bengaluru": {
+  "failed": true,
+  "at": 1791179085822
+ },
+ "q:place_id:chijoqj4jkbm0zsruavifemqz0y bengaluru": {
+  "failed": true,
+  "at": 1791179086970
+ },
+ "q:place_id:chijiqb2vj9m0zsrzntlbvh91i8": {
+  "failed": true,
+  "at": 1791179087799
+ },
+ "q:place_id:chijiqb2vj9m0zsrzntlbvh91i8, bengaluru": {
+  "failed": true,
+  "at": 1791179089298
+ },
+ "q:place_id:chijiqb2vj9m0zsrzntlbvh91i8 bengaluru": {
+  "failed": true,
+  "at": 1791179090023
+ },
+ "q:place_id:chijz0izsitl0zsr3abfluzainq": {
+  "failed": true,
+  "at": 1791179090873
+ },
+ "q:place_id:chijz0izsitl0zsr3abfluzainq, bengaluru": {
+  "failed": true,
+  "at": 1791179092929
+ },
+ "q:place_id:chijz0izsitl0zsr3abfluzainq bengaluru": {
+  "failed": true,
+  "at": 1791179093512
+ },
+ "q:place_id:chijkd62jr1k0zsrqtgg2kjyv8m": {
+  "failed": true,
+  "at": 1791179408252
+ },
+ "q:place_id:chijkd62jr1k0zsrqtgg2kjyv8m, bengaluru": {
+  "failed": true,
+  "at": 1791179409317
+ },
+ "q:place_id:chijkd62jr1k0zsrqtgg2kjyv8m bengaluru": {
+  "failed": true,
+  "at": 1791179409955
+ },
+ "q:place_id:chijkz9vvpzn0zsrrldrewgofzq": {
+  "failed": true,
+  "at": 1791179411405
+ },
+ "q:place_id:chijkz9vvpzn0zsrrldrewgofzq, bengaluru": {
+  "failed": true,
+  "at": 1791179413481
+ },
+ "q:place_id:chijkz9vvpzn0zsrrldrewgofzq bengaluru": {
+  "failed": true,
+  "at": 1791179414386
+ },
+ "q:place_id:chijaqqfeabn0zsrkytmor5h8bs": {
+  "failed": true,
+  "at": 1791179415551
+ },
+ "q:place_id:chijaqqfeabn0zsrkytmor5h8bs, bengaluru": {
+  "failed": true,
+  "at": 1791179415987
+ },
+ "q:place_id:chijaqqfeabn0zsrkytmor5h8bs bengaluru": {
+  "failed": true,
+  "at": 1791179417656
+ },
+ "q:place_id:chije-aqwfuyrjsrrmfmjy64to0": {
+  "failed": true,
+  "at": 1791180484616
+ },
+ "q:place_id:chije-aqwfuyrjsrrmfmjy64to0, bengaluru": {
+  "failed": true,
+  "at": 1791180485710
+ },
+ "q:place_id:chije-aqwfuyrjsrrmfmjy64to0 bengaluru": {
+  "failed": true,
+  "at": 1791180487124
+ },
+ "q:place_id:chijlbdca_szrjsre0epiwqw0my": {
+  "failed": true,
+  "at": 1791180487638
+ },
+ "q:place_id:chijlbdca_szrjsre0epiwqw0my, bengaluru": {
+  "failed": true,
+  "at": 1791180489474
+ },
+ "q:place_id:chijlbdca_szrjsre0epiwqw0my bengaluru": {
+  "failed": true,
+  "at": 1791180490131
+ },
+ "q:place_id:chij3rrqyuozrjsr5mgovwueqdg": {
+  "failed": true,
+  "at": 1791180491246
+ },
+ "q:place_id:chij3rrqyuozrjsr5mgovwueqdg, bengaluru": {
+  "failed": true,
+  "at": 1791180492032
+ },
+ "q:place_id:chij3rrqyuozrjsr5mgovwueqdg bengaluru": {
+  "failed": true,
+  "at": 1791180493446
+ },
+ "q:place_id:chijean7jzeyrjsrbeicy5zo_d0": {
+  "failed": true,
+  "at": 1791180495210
+ },
+ "q:place_id:chijean7jzeyrjsrbeicy5zo_d0, bengaluru": {
+  "failed": true,
+  "at": 1791180495968
+ },
+ "q:place_id:chijean7jzeyrjsrbeicy5zo_d0 bengaluru": {
+  "failed": true,
+  "at": 1791180497612
+ },
+ "q:place_id:chiji8b6kb8zrjsrhy0qwpvievi": {
+  "failed": true,
+  "at": 1791180498423
+ },
+ "q:place_id:chiji8b6kb8zrjsrhy0qwpvievi, bengaluru": {
+  "failed": true,
+  "at": 1791180499692
+ },
+ "q:place_id:chiji8b6kb8zrjsrhy0qwpvievi bengaluru": {
+  "failed": true,
+  "at": 1791180501284
+ },
+ "q:place_id:chijoyrasdkzrjsr-crlsyny5ec": {
+  "failed": true,
+  "at": 1791180501795
+ },
+ "q:place_id:chijoyrasdkzrjsr-crlsyny5ec, bengaluru": {
+  "failed": true,
+  "at": 1791180503032
+ },
+ "q:place_id:chijoyrasdkzrjsr-crlsyny5ec bengaluru": {
+  "failed": true,
+  "at": 1791180503994
+ },
+ "q:place_id:chijd26t5y0zrjsrl6kwb0y_cca": {
+  "failed": true,
+  "at": 1791180505804
+ },
+ "q:place_id:chijd26t5y0zrjsrl6kwb0y_cca, bengaluru": {
+  "failed": true,
+  "at": 1791180507385
+ },
+ "q:place_id:chijd26t5y0zrjsrl6kwb0y_cca bengaluru": {
+  "failed": true,
+  "at": 1791180507964
+ },
+ "q:place_id:chij-vjbe00yrjsr2bsd0utw3sc": {
+  "failed": true,
+  "at": 1791180509086
+ },
+ "q:place_id:chij-vjbe00yrjsr2bsd0utw3sc, bengaluru": {
+  "failed": true,
+  "at": 1791180510128
+ },
+ "q:place_id:chij-vjbe00yrjsr2bsd0utw3sc bengaluru": {
+  "failed": true,
+  "at": 1791180511970
+ },
+ "q:place_id:chij5dd3etqzrjsrd6qor90rsc0": {
+  "failed": true,
+  "at": 1791180512227
+ },
+ "q:place_id:chij5dd3etqzrjsrd6qor90rsc0, bengaluru": {
+  "failed": true,
+  "at": 1791180513383
+ },
+ "q:place_id:chij5dd3etqzrjsrd6qor90rsc0 bengaluru": {
+  "failed": true,
+  "at": 1791180514375
+ },
+ "q:place_id:chijz4x0baazrjsrlarygqd0sxe": {
+  "failed": true,
+  "at": 1791180515510
+ },
+ "q:place_id:chijz4x0baazrjsrlarygqd0sxe, bengaluru": {
+  "failed": true,
+  "at": 1791180517130
+ },
+ "q:place_id:chijz4x0baazrjsrlarygqd0sxe bengaluru": {
+  "failed": true,
+  "at": 1791180518242
+ },
+ "q:place_id:chijezqi-jyyrjsrbgyvattvc2y": {
+  "failed": true,
+  "at": 1791180519724
+ },
+ "q:place_id:chijezqi-jyyrjsrbgyvattvc2y, bengaluru": {
+  "failed": true,
+  "at": 1791180520487
+ },
+ "q:place_id:chijezqi-jyyrjsrbgyvattvc2y bengaluru": {
+  "failed": true,
+  "at": 1791180521786
+ },
+ "q:place_id:chijwb0vrayzrjsroeht00kzap0": {
+  "failed": true,
+  "at": 1791180522665
+ },
+ "q:place_id:chijwb0vrayzrjsroeht00kzap0, bengaluru": {
+  "failed": true,
+  "at": 1791180523965
+ },
+ "q:place_id:chijwb0vrayzrjsroeht00kzap0 bengaluru": {
+  "failed": true,
+  "at": 1791180525102
+ },
+ "q:place_id:chijxfk11fszrjsrg3diyxzuygo": {
+  "failed": true,
+  "at": 1791180525969
+ },
+ "q:place_id:chijxfk11fszrjsrg3diyxzuygo, bengaluru": {
+  "failed": true,
+  "at": 1791180527532
+ },
+ "q:place_id:chijxfk11fszrjsrg3diyxzuygo bengaluru": {
+  "failed": true,
+  "at": 1791180528018
+ },
+ "q:place_id:chijq6qq6kgyrjsr5mw3n3cw_o0": {
+  "failed": true,
+  "at": 1791180529744
+ },
+ "q:place_id:chijq6qq6kgyrjsr5mw3n3cw_o0, bengaluru": {
+  "failed": true,
+  "at": 1791180529950
+ },
+ "q:place_id:chijq6qq6kgyrjsr5mw3n3cw_o0 bengaluru": {
+  "failed": true,
+  "at": 1791180531357
+ },
+ "q:place_id:chij4_ohap4zrjsrrjtfeutrkqm": {
+  "failed": true,
+  "at": 1791180844229
+ },
+ "q:place_id:chij4_ohap4zrjsrrjtfeutrkqm, bengaluru": {
+  "failed": true,
+  "at": 1791180844912
+ },
+ "q:place_id:chij4_ohap4zrjsrrjtfeutrkqm bengaluru": {
+  "failed": true,
+  "at": 1791180846852
+ },
+ "q:place_id:chij7tsyql4zrjsrdoil5kxztu4": {
+  "failed": true,
+  "at": 1791180847420
+ },
+ "q:place_id:chij7tsyql4zrjsrdoil5kxztu4, bengaluru": {
+  "failed": true,
+  "at": 1791180848770
+ },
+ "q:place_id:chij7tsyql4zrjsrdoil5kxztu4 bengaluru": {
+  "failed": true,
+  "at": 1791180849625
+ },
+ "q:place_id:chijdrm9bfwzrjsrlndpclgfukg": {
+  "failed": true,
+  "at": 1791180850443
+ },
+ "q:place_id:chijdrm9bfwzrjsrlndpclgfukg, bengaluru": {
+  "failed": true,
+  "at": 1791180852354
+ },
+ "q:place_id:chijdrm9bfwzrjsrlndpclgfukg bengaluru": {
+  "failed": true,
+  "at": 1791180853256
+ },
+ "q:place_id:chij9wtqsfo9rjsr1bhq_csf2vy": {
+  "failed": true,
+  "at": 1791180854384
+ },
+ "q:place_id:chij9wtqsfo9rjsr1bhq_csf2vy, bengaluru": {
+  "failed": true,
+  "at": 1791180855181
+ },
+ "q:place_id:chij9wtqsfo9rjsr1bhq_csf2vy bengaluru": {
+  "failed": true,
+  "at": 1791180856234
+ },
+ "q:place_id:chij3zbd5rqxrjsro69kh6p6hsi": {
+  "failed": true,
+  "at": 1791189844444
+ },
+ "q:place_id:chij3zbd5rqxrjsro69kh6p6hsi, bengaluru": {
+  "failed": true,
+  "at": 1791189845124
+ },
+ "q:place_id:chij3zbd5rqxrjsro69kh6p6hsi bengaluru": {
+  "failed": true,
+  "at": 1791189846983
+ },
+ "q:place_id:chijyyiv-f8vrjsr8otbtxmdzjo": {
+  "failed": true,
+  "at": 1791190206125
+ },
+ "q:place_id:chijyyiv-f8vrjsr8otbtxmdzjo, bengaluru": {
+  "failed": true,
+  "at": 1791190206753
+ },
+ "q:place_id:chijyyiv-f8vrjsr8otbtxmdzjo bengaluru": {
+  "failed": true,
+  "at": 1791190207792
+ },
+ "q:place_id:chijmr3xkp4wrjsr9pkeknqa16e": {
+  "failed": true,
+  "at": 1791190208607
+ },
+ "q:place_id:chijmr3xkp4wrjsr9pkeknqa16e, bengaluru": {
+  "failed": true,
+  "at": 1791190210037
+ },
+ "q:place_id:chijmr3xkp4wrjsr9pkeknqa16e bengaluru": {
+  "failed": true,
+  "at": 1791190211123
+ },
+ "q:place_id:chija5szcjoyrjsr5gjbqss7-oy": {
+  "failed": true,
+  "at": 1791190213990
+ },
+ "q:place_id:chija5szcjoyrjsr5gjbqss7-oy, bengaluru": {
+  "failed": true,
+  "at": 1791190214520
+ },
+ "q:place_id:chija5szcjoyrjsr5gjbqss7-oy bengaluru": {
+  "failed": true,
+  "at": 1791190216055
+ },
+ "q:place_id:chijrvl3jpqyrjsrqykoqsaubbq": {
+  "failed": true,
+  "at": 1791190216674
+ },
+ "q:place_id:chijrvl3jpqyrjsrqykoqsaubbq, bengaluru": {
+  "failed": true,
+  "at": 1791190217673
+ },
+ "q:place_id:chijrvl3jpqyrjsrqykoqsaubbq bengaluru": {
+  "failed": true,
+  "at": 1791190218901
+ },
+ "q:place_id:chijhtjlwqayrjsr7hbv3xmxtdw": {
+  "failed": true,
+  "at": 1791190220066
+ },
+ "q:place_id:chijhtjlwqayrjsr7hbv3xmxtdw, bengaluru": {
+  "failed": true,
+  "at": 1791190221117
+ },
+ "q:place_id:chijhtjlwqayrjsr7hbv3xmxtdw bengaluru": {
+  "failed": true,
+  "at": 1791190222299
+ },
+ "q:place_id:chijpxp2y1yjrjsruyguva624mw": {
+  "failed": true,
+  "at": 1791190223359
+ },
+ "q:place_id:chijpxp2y1yjrjsruyguva624mw, bengaluru": {
+  "failed": true,
+  "at": 1791190224836
+ },
+ "q:place_id:chijpxp2y1yjrjsruyguva624mw bengaluru": {
+  "failed": true,
+  "at": 1791190225305
+ },
+ "q:place_id:chijt4nh_wuwrjsrdnbhsuf5dvc": {
+  "failed": true,
+  "at": 1791190226736
+ },
+ "q:place_id:chijt4nh_wuwrjsrdnbhsuf5dvc, bengaluru": {
+  "failed": true,
+  "at": 1791190229122
+ },
+ "q:place_id:chijt4nh_wuwrjsrdnbhsuf5dvc bengaluru": {
+  "failed": true,
+  "at": 1791190229335
+ },
+ "q:place_id:chijzav2bh4wrjsrio6q69tdy8w": {
+  "failed": true,
+  "at": 1791190230428
+ },
+ "q:place_id:chijzav2bh4wrjsrio6q69tdy8w, bengaluru": {
+  "failed": true,
+  "at": 1791190231902
+ },
+ "q:place_id:chijzav2bh4wrjsrio6q69tdy8w bengaluru": {
+  "failed": true,
+  "at": 1791190233070
+ },
+ "q:place_id:chij4qj34h0wrjsrv9hyglg0cso": {
+  "failed": true,
+  "at": 1791190234595
+ },
+ "q:place_id:chij4qj34h0wrjsrv9hyglg0cso, bengaluru": {
+  "failed": true,
+  "at": 1791190235275
+ },
+ "q:place_id:chij4qj34h0wrjsrv9hyglg0cso bengaluru": {
+  "failed": true,
+  "at": 1791190236099
+ },
+ "q:place_id:chijdxzbygiwrjsrn0yjx3mpba4": {
+  "failed": true,
+  "at": 1791190237574
+ },
+ "q:place_id:chijdxzbygiwrjsrn0yjx3mpba4, bengaluru": {
+  "failed": true,
+  "at": 1791190238347
+ },
+ "q:place_id:chijdxzbygiwrjsrn0yjx3mpba4 bengaluru": {
+  "failed": true,
+  "at": 1791190239803
+ },
+ "q:place_id:chijaqa0t2qwrjsrro8bh5iqibm": {
+  "failed": true,
+  "at": 1791190240902
+ },
+ "q:place_id:chijaqa0t2qwrjsrro8bh5iqibm, bengaluru": {
+  "failed": true,
+  "at": 1791190243021
+ },
+ "q:place_id:chijaqa0t2qwrjsrro8bh5iqibm bengaluru": {
+  "failed": true,
+  "at": 1791190243510
+ },
+ "q:place_id:chijk1tvbn4wrjsr8h51iic7oem": {
+  "failed": true,
+  "at": 1791190244632
+ },
+ "q:place_id:chijk1tvbn4wrjsr8h51iic7oem, bengaluru": {
+  "failed": true,
+  "at": 1791190245575
+ },
+ "q:place_id:chijk1tvbn4wrjsr8h51iic7oem bengaluru": {
+  "failed": true,
+  "at": 1791190246870
+ },
+ "q:place_id:chijnujhwgqwrjsry_fzguguqio": {
+  "failed": true,
+  "at": 1791190248908
+ },
+ "q:place_id:chijnujhwgqwrjsry_fzguguqio, bengaluru": {
+  "failed": true,
+  "at": 1791190249836
+ },
+ "q:place_id:chijnujhwgqwrjsry_fzguguqio bengaluru": {
+  "failed": true,
+  "at": 1791190250685
+ },
+ "q:place_id:chijrxeuyh4wrjsrifwy6s9di_y": {
+  "failed": true,
+  "at": 1791190564198
+ },
+ "q:place_id:chijrxeuyh4wrjsrifwy6s9di_y, bengaluru": {
+  "failed": true,
+  "at": 1791190565206
+ },
+ "q:place_id:chijrxeuyh4wrjsrifwy6s9di_y bengaluru": {
+  "failed": true,
+  "at": 1791190569288
+ },
+ "q:place_id:chij-yi_kwiwrjsrlf6tgx7agcy": {
+  "failed": true,
+  "at": 1791190570147
+ },
+ "q:place_id:chij-yi_kwiwrjsrlf6tgx7agcy, bengaluru": {
+  "failed": true,
+  "at": 1791190570906
+ },
+ "q:place_id:chij-yi_kwiwrjsrlf6tgx7agcy bengaluru": {
+  "failed": true,
+  "at": 1791190571791
+ },
+ "q:place_id:chijat7ithoxrjsr398hlks1s0g": {
+  "failed": true,
+  "at": 1791190574226
+ },
+ "q:place_id:chijat7ithoxrjsr398hlks1s0g, bengaluru": {
+  "failed": true,
+  "at": 1791190575275
+ },
+ "q:place_id:chijat7ithoxrjsr398hlks1s0g bengaluru": {
+  "failed": true,
+  "at": 1791190577402
+ },
+ "q:place_id:chij3ta63igxrjsr9h2v8h8_vng": {
+  "failed": true,
+  "at": 1791190577973
+ },
+ "q:place_id:chij3ta63igxrjsr9h2v8h8_vng, bengaluru": {
+  "failed": true,
+  "at": 1791190578806
+ },
+ "q:place_id:chij3ta63igxrjsr9h2v8h8_vng bengaluru": {
+  "failed": true,
+  "at": 1791190580345
+ },
+ "q:place_id:chijwwzhw5cxrjsrsuyk6pvrsju": {
+  "failed": true,
+  "at": 1791190581508
+ },
+ "q:place_id:chijwwzhw5cxrjsrsuyk6pvrsju, bengaluru": {
+  "failed": true,
+  "at": 1791190582555
+ },
+ "q:place_id:chijwwzhw5cxrjsrsuyk6pvrsju bengaluru": {
+  "failed": true,
+  "at": 1791190583420
+ },
+ "q:place_id:chijebyii30wrjsrg7xith7vzro": {
+  "failed": true,
+  "at": 1791190584561
+ },
+ "q:place_id:chijebyii30wrjsrg7xith7vzro, bengaluru": {
+  "failed": true,
+  "at": 1791190585833
+ },
+ "q:place_id:chijebyii30wrjsrg7xith7vzro bengaluru": {
+  "failed": true,
+  "at": 1791190587091
+ },
+ "q:place_id:chij62siejqxrjsroy7xhoobj_c": {
+  "failed": true,
+  "at": 1791190588206
+ },
+ "q:place_id:chij62siejqxrjsroy7xhoobj_c, bengaluru": {
+  "failed": true,
+  "at": 1791190590139
+ },
+ "q:place_id:chij62siejqxrjsroy7xhoobj_c bengaluru": {
+  "failed": true,
+  "at": 1791190591025
+ },
+ "q:place_id:chijpbeveg8wrjsror6i4wx5kjg": {
+  "failed": true,
+  "at": 1791190592255
+ },
+ "q:place_id:chijpbeveg8wrjsror6i4wx5kjg, bengaluru": {
+  "failed": true,
+  "at": 1791190593104
+ },
+ "q:place_id:chijpbeveg8wrjsror6i4wx5kjg bengaluru": {
+  "failed": true,
+  "at": 1791190594359
+ },
+ "q:place_id:chijtyzlmmswrjsrbreduglce4g": {
+  "failed": true,
+  "at": 1791190595423
+ },
+ "q:place_id:chijtyzlmmswrjsrbreduglce4g, bengaluru": {
+  "failed": true,
+  "at": 1791190596477
+ },
+ "q:place_id:chijtyzlmmswrjsrbreduglce4g bengaluru": {
+  "failed": true,
+  "at": 1791190597548
+ },
+ "q:place_id:chij4_aw2woxrjsredhpyjnv3ne": {
+  "failed": true,
+  "at": 1791190598650
+ },
+ "q:place_id:chij4_aw2woxrjsredhpyjnv3ne, bengaluru": {
+  "failed": true,
+  "at": 1791190599518
+ },
+ "q:place_id:chij4_aw2woxrjsredhpyjnv3ne bengaluru": {
+  "failed": true,
+  "at": 1791190600330
+ },
+ "q:place_id:chij0yzrxvvjddkr_xbg7nzdv8q": {
+  "failed": true,
+  "at": 1791191644418
+ },
+ "q:place_id:chij0yzrxvvjddkr_xbg7nzdv8q, bengaluru": {
+  "failed": true,
+  "at": 1791191645678
+ },
+ "q:place_id:chij0yzrxvvjddkr_xbg7nzdv8q bengaluru": {
+  "failed": true,
+  "at": 1791191647678
+ },
+ "q:place_id:chijt2edkpviddkr_awugobwmbm": {
+  "failed": true,
+  "at": 1791191648166
+ },
+ "q:place_id:chijt2edkpviddkr_awugobwmbm, bengaluru": {
+  "failed": true,
+  "at": 1791191649338
+ },
+ "q:place_id:chijt2edkpviddkr_awugobwmbm bengaluru": {
+  "failed": true,
+  "at": 1791191650399
+ },
+ "q:place_id:chijafbcbtd9ddkr67polw0tojc": {
+  "failed": true,
+  "at": 1791191651756
+ },
+ "q:place_id:chijafbcbtd9ddkr67polw0tojc, bengaluru": {
+  "failed": true,
+  "at": 1791191653003
+ },
+ "q:place_id:chijafbcbtd9ddkr67polw0tojc bengaluru": {
+  "failed": true,
+  "at": 1791191654074
+ },
+ "q:place_id:chiju2bb2a_jddkryee2akoqowe": {
+  "failed": true,
+  "at": 1791191655116
+ },
+ "q:place_id:chiju2bb2a_jddkryee2akoqowe, bengaluru": {
+  "failed": true,
+  "at": 1791191656172
+ },
+ "q:place_id:chiju2bb2a_jddkryee2akoqowe bengaluru": {
+  "failed": true,
+  "at": 1791191657264
+ },
+ "q:place_id:chijtyk0wpnjddkrpn7c-ehbha8": {
+  "failed": true,
+  "at": 1791191658307
+ },
+ "q:place_id:chijtyk0wpnjddkrpn7c-ehbha8, bengaluru": {
+  "failed": true,
+  "at": 1791191659223
+ },
+ "q:place_id:chijtyk0wpnjddkrpn7c-ehbha8 bengaluru": {
+  "failed": true,
+  "at": 1791191660394
+ },
+ "q:place_id:chijvwzaqdpiddkrqdb1russure": {
+  "failed": true,
+  "at": 1791191661461
+ },
+ "q:place_id:chijvwzaqdpiddkrqdb1russure, bengaluru": {
+  "failed": true,
+  "at": 1791191662568
+ },
+ "q:place_id:chijvwzaqdpiddkrqdb1russure bengaluru": {
+  "failed": true,
+  "at": 1791191663688
+ },
+ "q:place_id:chiju9mfqzl9ddkrw1t1hnwrg9w": {
+  "failed": true,
+  "at": 1791191664479
+ },
+ "q:place_id:chiju9mfqzl9ddkrw1t1hnwrg9w, bengaluru": {
+  "failed": true,
+  "at": 1791191665944
+ },
+ "q:place_id:chiju9mfqzl9ddkrw1t1hnwrg9w bengaluru": {
+  "failed": true,
+  "at": 1791191667033
+ },
+ "q:place_id:chijreu1ngz9ddkr1apu7a8qvjm": {
+  "failed": true,
+  "at": 1791191668372
+ },
+ "q:place_id:chijreu1ngz9ddkr1apu7a8qvjm, bengaluru": {
+  "failed": true,
+  "at": 1791191669573
+ },
+ "q:place_id:chijreu1ngz9ddkr1apu7a8qvjm bengaluru": {
+  "failed": true,
+  "at": 1791191670590
+ },
+ "q:place_id:chij2bpw0tr9ddkr_jgapo9kb0u": {
+  "failed": true,
+  "at": 1791191671789
+ },
+ "q:place_id:chij2bpw0tr9ddkr_jgapo9kb0u, bengaluru": {
+  "failed": true,
+  "at": 1791191672575
+ },
+ "q:place_id:chij2bpw0tr9ddkr_jgapo9kb0u bengaluru": {
+  "failed": true,
+  "at": 1791191673921
+ },
+ "q:place_id:chijg0aibrtjddkryjfegwlocca": {
+  "failed": true,
+  "at": 1791191675291
+ },
+ "q:place_id:chijg0aibrtjddkryjfegwlocca, bengaluru": {
+  "failed": true,
+  "at": 1791191675619
+ },
+ "q:place_id:chijg0aibrtjddkryjfegwlocca bengaluru": {
+  "failed": true,
+  "at": 1791191677491
+ },
+ "q:place_id:chijbelrgdp9ddkry4vdg7p5gtq": {
+  "failed": true,
+  "at": 1791191678075
+ },
+ "q:place_id:chijbelrgdp9ddkry4vdg7p5gtq, bengaluru": {
+  "failed": true,
+  "at": 1791191679441
+ },
+ "q:place_id:chijbelrgdp9ddkry4vdg7p5gtq bengaluru": {
+  "failed": true,
+  "at": 1791191680326
+ },
+ "q:place_id:chiju45m4eljddkrxsepulve88u": {
+  "failed": true,
+  "at": 1791191681439
+ },
+ "q:place_id:chiju45m4eljddkrxsepulve88u, bengaluru": {
+  "failed": true,
+  "at": 1791191682533
+ },
+ "q:place_id:chiju45m4eljddkrxsepulve88u bengaluru": {
+  "failed": true,
+  "at": 1791191683603
+ },
+ "q:place_id:chiju0icbgdjddkruizz0s_p1xq": {
+  "failed": true,
+  "at": 1791191684410
+ },
+ "q:place_id:chiju0icbgdjddkruizz0s_p1xq, bengaluru": {
+  "failed": true,
+  "at": 1791191686830
+ },
+ "q:place_id:chiju0icbgdjddkruizz0s_p1xq bengaluru": {
+  "failed": true,
+  "at": 1791191687952
+ },
+ "q:place_id:chijezuxfgdjddkrxkv15ic9tcm": {
+  "failed": true,
+  "at": 1791191688617
+ },
+ "q:place_id:chijezuxfgdjddkrxkv15ic9tcm, bengaluru": {
+  "failed": true,
+  "at": 1791191689681
+ },
+ "q:place_id:chijezuxfgdjddkrxkv15ic9tcm bengaluru": {
+  "failed": true,
+  "at": 1791191690791
+ },
+ "q:place_id:chij43ivkbxjddkrsdsazmdfjnq": {
+  "failed": true,
+  "at": 1791192003560
+ },
+ "q:place_id:chij43ivkbxjddkrsdsazmdfjnq, bengaluru": {
+  "failed": true,
+  "at": 1791192003978
+ },
+ "q:place_id:chij43ivkbxjddkrsdsazmdfjnq bengaluru": {
+  "failed": true,
+  "at": 1791192005381
+ },
+ "q:place_id:chij5ugmzwfjddkrkqmva92keac": {
+  "failed": true,
+  "at": 1791192006757
+ },
+ "q:place_id:chij5ugmzwfjddkrkqmva92keac, bengaluru": {
+  "failed": true,
+  "at": 1791192007734
+ },
+ "q:place_id:chij5ugmzwfjddkrkqmva92keac bengaluru": {
+  "failed": true,
+  "at": 1791192008773
+ },
+ "q:place_id:chijz4hfkc3iddkr_7zppnswxug": {
+  "failed": true,
+  "at": 1791192009722
+ },
+ "q:place_id:chijz4hfkc3iddkr_7zppnswxug, bengaluru": {
+  "failed": true,
+  "at": 1791192011312
+ },
+ "q:place_id:chijz4hfkc3iddkr_7zppnswxug bengaluru": {
+  "failed": true,
+  "at": 1791192012374
+ },
+ "q:place_id:chijyy30rtl9ddkrb8w7ru2zeas": {
+  "failed": true,
+  "at": 1791192013435
+ },
+ "q:place_id:chijyy30rtl9ddkrb8w7ru2zeas, bengaluru": {
+  "failed": true,
+  "at": 1791192014302
+ },
+ "q:place_id:chijyy30rtl9ddkrb8w7ru2zeas bengaluru": {
+  "failed": true,
+  "at": 1791192015120
+ },
+ "q:place_id:chij6cnbc-njddkrawjsa94rrpw": {
+  "failed": true,
+  "at": 1791192016763
+ },
+ "q:place_id:chij6cnbc-njddkrawjsa94rrpw, bengaluru": {
+  "failed": true,
+  "at": 1791192017958
+ },
+ "q:place_id:chij6cnbc-njddkrawjsa94rrpw bengaluru": {
+  "failed": true,
+  "at": 1791192019053
+ },
+ "q:place_id:chij38zjkyjjddkrpwthsqb22dk": {
+  "failed": true,
+  "at": 1791192019612
+ },
+ "q:place_id:chij38zjkyjjddkrpwthsqb22dk, bengaluru": {
+  "failed": true,
+  "at": 1791192020937
+ },
+ "q:place_id:chij38zjkyjjddkrpwthsqb22dk bengaluru": {
+  "failed": true,
+  "at": 1791192021941
+ },
+ "q:place_id:chijl0exb2addtkr99fs9qtynam": {
+  "failed": true,
+  "at": 1791192023331
+ },
+ "q:place_id:chijl0exb2addtkr99fs9qtynam, bengaluru": {
+  "failed": true,
+  "at": 1791192024389
+ },
+ "q:place_id:chijl0exb2addtkr99fs9qtynam bengaluru": {
+  "failed": true,
+  "at": 1791192026084
+ },
+ "q:place_id:chijdbwn9uhiddkrbbqtqfrdwka": {
+  "failed": true,
+  "at": 1791192027251
+ },
+ "q:place_id:chijdbwn9uhiddkrbbqtqfrdwka, bengaluru": {
+  "failed": true,
+  "at": 1791192027833
+ },
+ "q:place_id:chijdbwn9uhiddkrbbqtqfrdwka bengaluru": {
+  "failed": true,
+  "at": 1791192029361
+ },
+ "q:place_id:chijm8flzgh9ddkrtd6iwinxvke": {
+  "failed": true,
+  "at": 1791192030120
+ },
+ "q:place_id:chijm8flzgh9ddkrtd6iwinxvke, bengaluru": {
+  "failed": true,
+  "at": 1791192030874
+ },
+ "q:place_id:chijm8flzgh9ddkrtd6iwinxvke bengaluru": {
+  "failed": true,
+  "at": 1791192032190
+ },
+ "q:place_id:chijyqofptx9ddkrp9gfg1ia9p8": {
+  "failed": true,
+  "at": 1791192033053
+ },
+ "q:place_id:chijyqofptx9ddkrp9gfg1ia9p8, bengaluru": {
+  "failed": true,
+  "at": 1791192034723
+ },
+ "q:place_id:chijyqofptx9ddkrp9gfg1ia9p8 bengaluru": {
+  "failed": true,
+  "at": 1791192035988
+ },
+ "q:place_id:chijcwlkcm7iddkrxkdmpqvdhvs": {
+  "failed": true,
+  "at": 1791192037050
+ },
+ "q:place_id:chijcwlkcm7iddkrxkdmpqvdhvs, bengaluru": {
+  "failed": true,
+  "at": 1791192037866
+ },
+ "q:place_id:chijcwlkcm7iddkrxkdmpqvdhvs bengaluru": {
+  "failed": true,
+  "at": 1791192038980
+ },
+ "q:place_id:chijx8ehxtf9ddkrqn9pjtqfyge": {
+  "failed": true,
+  "at": 1791192040007
+ },
+ "q:place_id:chijx8ehxtf9ddkrqn9pjtqfyge, bengaluru": {
+  "failed": true,
+  "at": 1791192041253
+ },
+ "q:place_id:chijx8ehxtf9ddkrqn9pjtqfyge bengaluru": {
+  "failed": true,
+  "at": 1791192042341
+ },
+ "q:place_id:chijtyt6jj7iddkrgbocyn5popi": {
+  "failed": true,
+  "at": 1791192043601
+ },
+ "q:place_id:chijtyt6jj7iddkrgbocyn5popi, bengaluru": {
+  "failed": true,
+  "at": 1791192044881
+ },
+ "q:place_id:chijtyt6jj7iddkrgbocyn5popi bengaluru": {
+  "failed": true,
+  "at": 1791192045227
+ },
+ "q:place_id:chijuz-i2kn9ddkriagphjtm52k": {
+  "failed": true,
+  "at": 1791192046759
+ },
+ "q:place_id:chijuz-i2kn9ddkriagphjtm52k, bengaluru": {
+  "failed": true,
+  "at": 1791192048873
+ },
+ "q:place_id:chijuz-i2kn9ddkriagphjtm52k bengaluru": {
+  "failed": true,
+  "at": 1791192049926
+ },
+ "q:place_id:chijd-qc6zx9ddkrqwwtu31dj84": {
+  "failed": true,
+  "at": 1791192368258
+ },
+ "q:place_id:chijd-qc6zx9ddkrqwwtu31dj84, bengaluru": {
+  "failed": true,
+  "at": 1791192369010
+ },
+ "q:place_id:chijd-qc6zx9ddkrqwwtu31dj84 bengaluru": {
+  "failed": true,
+  "at": 1791192370494
+ },
+ "q:place_id:chij81uwsgd9ddkrihnwvwgxyxq": {
+  "failed": true,
+  "at": 1791192371409
+ },
+ "q:place_id:chij81uwsgd9ddkrihnwvwgxyxq, bengaluru": {
+  "failed": true,
+  "at": 1791192373079
+ },
+ "q:place_id:chij81uwsgd9ddkrihnwvwgxyxq bengaluru": {
+  "failed": true,
+  "at": 1791192373858
+ },
+ "q:place_id:chij2_apejb9ddkrjfapo3zbsco": {
+  "failed": true,
+  "at": 1791192374412
+ },
+ "q:place_id:chij2_apejb9ddkrjfapo3zbsco, bengaluru": {
+  "failed": true,
+  "at": 1791192375851
+ },
+ "q:place_id:chij2_apejb9ddkrjfapo3zbsco bengaluru": {
+  "failed": true,
+  "at": 1791192377284
+ },
+ "q:place_id:chijwwucw9viddkrejrf1qqekte": {
+  "failed": true,
+  "at": 1791192378113
+ },
+ "q:place_id:chijwwucw9viddkrejrf1qqekte, bengaluru": {
+  "failed": true,
+  "at": 1791192379251
+ },
+ "q:place_id:chijwwucw9viddkrejrf1qqekte bengaluru": {
+  "failed": true,
+  "at": 1791192380599
+ },
+ "q:place_id:chijjz3zb7tiddkrphpagfimu-c": {
+  "failed": true,
+  "at": 1791192381437
+ },
+ "q:place_id:chijjz3zb7tiddkrphpagfimu-c, bengaluru": {
+  "failed": true,
+  "at": 1791192382771
+ },
+ "q:place_id:chijjz3zb7tiddkrphpagfimu-c bengaluru": {
+  "failed": true,
+  "at": 1791192384128
+ },
+ "q:place_id:chijqc6dwt79ddkris9umkmnmhy": {
+  "failed": true,
+  "at": 1791192384927
+ },
+ "q:place_id:chijqc6dwt79ddkris9umkmnmhy, bengaluru": {
+  "failed": true,
+  "at": 1791192385942
+ },
+ "q:place_id:chijqc6dwt79ddkris9umkmnmhy bengaluru": {
+  "failed": true,
+  "at": 1791192387102
+ },
+ "q:place_id:chijqthc3kn9ddkrm3yufplsrq8": {
+  "failed": true,
+  "at": 1791192387892
+ },
+ "q:place_id:chijqthc3kn9ddkrm3yufplsrq8, bengaluru": {
+  "failed": true,
+  "at": 1791192389695
+ },
+ "q:place_id:chijqthc3kn9ddkrm3yufplsrq8 bengaluru": {
+  "failed": true,
+  "at": 1791192390452
+ },
+ "q:place_id:chijc3tj8xwddtkriiuprfk9fw4": {
+  "failed": true,
+  "at": 1791192391615
+ },
+ "q:place_id:chijc3tj8xwddtkriiuprfk9fw4, bengaluru": {
+  "failed": true,
+  "at": 1791192392693
+ },
+ "q:place_id:chijc3tj8xwddtkriiuprfk9fw4 bengaluru": {
+  "failed": true,
+  "at": 1791192394717
+ },
+ "q:place_id:chijjzbtalpiddkr0icsq0htev4": {
+  "failed": true,
+  "at": 1791192395277
+ },
+ "q:place_id:chijjzbtalpiddkr0icsq0htev4, bengaluru": {
+  "failed": true,
+  "at": 1791192396136
+ },
+ "q:place_id:chijjzbtalpiddkr0icsq0htev4 bengaluru": {
+  "failed": true,
+  "at": 1791192398204
+ },
+ "q:place_id:chijgvzot1fiddkrhdm1jsmhxgg": {
+  "failed": true,
+  "at": 1791192398398
+ },
+ "q:place_id:chijgvzot1fiddkrhdm1jsmhxgg, bengaluru": {
+  "failed": true,
+  "at": 1791192399832
+ },
+ "q:place_id:chijgvzot1fiddkrhdm1jsmhxgg bengaluru": {
+  "failed": true,
+  "at": 1791192401454
+ },
+ "q:place_id:chijdawrno7iddkrjgd9kr2dnw8": {
+  "failed": true,
+  "at": 1791192402052
+ },
+ "q:place_id:chijdawrno7iddkrjgd9kr2dnw8, bengaluru": {
+  "failed": true,
+  "at": 1791192404400
+ },
+ "q:place_id:chijdawrno7iddkrjgd9kr2dnw8 bengaluru": {
+  "failed": true,
+  "at": 1791192404722
+ },
+ "q:place_id:chijvu0l5z7iddkrx4w-a0-tne4": {
+  "failed": true,
+  "at": 1791192405993
+ },
+ "q:place_id:chijvu0l5z7iddkrx4w-a0-tne4, bengaluru": {
+  "failed": true,
+  "at": 1791192407172
+ },
+ "q:place_id:chijvu0l5z7iddkrx4w-a0-tne4 bengaluru": {
+  "failed": true,
+  "at": 1791192408569
+ },
+ "q:place_id:chijj0vwiftiddkr__kekcwwf8k": {
+  "failed": true,
+  "at": 1791192409089
+ },
+ "q:place_id:chijj0vwiftiddkr__kekcwwf8k, bengaluru": {
+  "failed": true,
+  "at": 1791192410509
+ },
+ "q:place_id:chijj0vwiftiddkr__kekcwwf8k bengaluru": {
+  "failed": true,
+  "at": 1791192411652
+ },
+ "q:place_id:chijn60-haqzrjsrtuc8olevq9i": {
+  "failed": true,
+  "at": 1791192724916
+ },
+ "q:place_id:chijn60-haqzrjsrtuc8olevq9i, bengaluru": {
+  "failed": true,
+  "at": 1791192725870
+ },
+ "q:place_id:chijn60-haqzrjsrtuc8olevq9i bengaluru": {
+  "failed": true,
+  "at": 1791192727097
+ },
+ "q:place_id:chijg2wh3-kjrjsrqmr1ygpsxbk": {
+  "failed": true,
+  "at": 1791192728517
+ },
+ "q:place_id:chijg2wh3-kjrjsrqmr1ygpsxbk, bengaluru": {
+  "failed": true,
+  "at": 1791192729195
+ },
+ "q:place_id:chijg2wh3-kjrjsrqmr1ygpsxbk bengaluru": {
+  "failed": true,
+  "at": 1791192730298
+ },
+ "q:place_id:chijtfyxfgazrjsrt7twn-748to": {
+  "failed": true,
+  "at": 1791192731271
+ },
+ "q:place_id:chijtfyxfgazrjsrt7twn-748to, bengaluru": {
+  "failed": true,
+  "at": 1791192733013
+ },
+ "q:place_id:chijtfyxfgazrjsrt7twn-748to bengaluru": {
+  "failed": true,
+  "at": 1791192733421
+ },
+ "q:place_id:chijs_sdylo9rjsrypfk7pdsb74": {
+  "failed": true,
+  "at": 1791192734958
+ },
+ "q:place_id:chijs_sdylo9rjsrypfk7pdsb74, bengaluru": {
+  "failed": true,
+  "at": 1791192735999
+ },
+ "q:place_id:chijs_sdylo9rjsrypfk7pdsb74 bengaluru": {
+  "failed": true,
+  "at": 1791192737243
+ },
+ "q:place_id:chijadhbeccyrjsrjxpiohuum2s": {
+  "failed": true,
+  "at": 1791192738136
+ },
+ "q:place_id:chijadhbeccyrjsrjxpiohuum2s, bengaluru": {
+  "failed": true,
+  "at": 1791192739291
+ },
+ "q:place_id:chijadhbeccyrjsrjxpiohuum2s bengaluru": {
+  "failed": true,
+  "at": 1791192740311
+ },
+ "q:place_id:chijnvk0ew0zrjsrpstgyc_qixy": {
+  "failed": true,
+  "at": 1791192741741
+ },
+ "q:place_id:chijnvk0ew0zrjsrpstgyc_qixy, bengaluru": {
+  "failed": true,
+  "at": 1791192742555
+ },
+ "q:place_id:chijnvk0ew0zrjsrpstgyc_qixy bengaluru": {
+  "failed": true,
+  "at": 1791192743317
+ },
+ "q:place_id:chijl5tdhdkyrjsrngdh8jdnavo": {
+  "failed": true,
+  "at": 1791192744923
+ },
+ "q:place_id:chijl5tdhdkyrjsrngdh8jdnavo, bengaluru": {
+  "failed": true,
+  "at": 1791192745888
+ },
+ "q:place_id:chijl5tdhdkyrjsrngdh8jdnavo bengaluru": {
+  "failed": true,
+  "at": 1791192747112
+ },
+ "q:place_id:chijlssjg80zrjsr_p10gsem7sq": {
+  "failed": true,
+  "at": 1791192747874
+ },
+ "q:place_id:chijlssjg80zrjsr_p10gsem7sq, bengaluru": {
+  "failed": true,
+  "at": 1791192749192
+ },
+ "q:place_id:chijlssjg80zrjsr_p10gsem7sq bengaluru": {
+  "failed": true,
+  "at": 1791192750305
+ },
+ "q:place_id:chijucq-bbuzrjsri7twuyiagli": {
+  "failed": true,
+  "at": 1791192751330
+ },
+ "q:place_id:chijucq-bbuzrjsri7twuyiagli, bengaluru": {
+  "failed": true,
+  "at": 1791192752667
+ },
+ "q:place_id:chijucq-bbuzrjsri7twuyiagli bengaluru": {
+  "failed": true,
+  "at": 1791192753979
+ },
+ "q:place_id:chija9hbdeazrjsrgonmkq_wzru": {
+  "failed": true,
+  "at": 1791192755237
+ },
+ "q:place_id:chija9hbdeazrjsrgonmkq_wzru, bengaluru": {
+  "failed": true,
+  "at": 1791192756393
+ },
+ "q:place_id:chija9hbdeazrjsrgonmkq_wzru bengaluru": {
+  "failed": true,
+  "at": 1791192757050
+ },
+ "q:place_id:chijvrxmzpyirjsrvrysxtdfkea": {
+  "failed": true,
+  "at": 1791192758194
+ },
+ "q:place_id:chijvrxmzpyirjsrvrysxtdfkea, bengaluru": {
+  "failed": true,
+  "at": 1791192759310
+ },
+ "q:place_id:chijvrxmzpyirjsrvrysxtdfkea bengaluru": {
+  "failed": true,
+  "at": 1791192760276
+ },
+ "q:place_id:chij74yuqguzrjsrjjbptmxxbqg": {
+  "failed": true,
+  "at": 1791192761558
+ },
+ "q:place_id:chij74yuqguzrjsrjjbptmxxbqg, bengaluru": {
+  "failed": true,
+  "at": 1791192762399
+ },
+ "q:place_id:chij74yuqguzrjsrjjbptmxxbqg bengaluru": {
+  "failed": true,
+  "at": 1791192763817
+ },
+ "q:place_id:chijbyuarkyirjsru4dtueybfec": {
+  "failed": true,
+  "at": 1791192764909
+ },
+ "q:place_id:chijbyuarkyirjsru4dtueybfec, bengaluru": {
+  "failed": true,
+  "at": 1791192766382
+ },
+ "q:place_id:chijbyuarkyirjsru4dtueybfec bengaluru": {
+  "failed": true,
+  "at": 1791192767146
+ },
+ "q:place_id:chijc9hpo8gzrjsrfzmvelimoju": {
+  "failed": true,
+  "at": 1791192768041
+ },
+ "q:place_id:chijc9hpo8gzrjsrfzmvelimoju, bengaluru": {
+  "failed": true,
+  "at": 1791192769230
+ },
+ "q:place_id:chijc9hpo8gzrjsrfzmvelimoju bengaluru": {
+  "failed": true,
+  "at": 1791192770177
+ },
+ "q:place_id:chijhuddu54zrjsrhvznlqiowzi": {
+  "failed": true,
+  "at": 1791193083704
+ },
+ "q:place_id:chijhuddu54zrjsrhvznlqiowzi, bengaluru": {
+  "failed": true,
+  "at": 1791193084779
+ },
+ "q:place_id:chijhuddu54zrjsrhvznlqiowzi bengaluru": {
+  "failed": true,
+  "at": 1791193085620
+ },
+ "q:place_id:chijqym-nqutsdsrsorqe1rqv0e": {
+  "failed": true,
+  "at": 1791194586710
+ },
+ "q:place_id:chijqym-nqutsdsrsorqe1rqv0e, bengaluru": {
+  "failed": true,
+  "at": 1791194587681
+ },
+ "q:place_id:chijqym-nqutsdsrsorqe1rqv0e bengaluru": {
+  "failed": true,
+  "at": 1791194588999
+ },
+ "q:place_id:chijeajhj9wtsdsryf2-5gsfmsu": {
+  "failed": true,
+  "at": 1791194590007
+ },
+ "q:place_id:chijeajhj9wtsdsryf2-5gsfmsu, bengaluru": {
+  "failed": true,
+  "at": 1791194590534
+ },
+ "q:place_id:chijeajhj9wtsdsryf2-5gsfmsu bengaluru": {
+  "failed": true,
+  "at": 1791194592089
+ },
+ "q:place_id:chijt2whmhwtsdsre_6wpx5irty": {
+  "failed": true,
+  "at": 1791194592726
+ },
+ "q:place_id:chijt2whmhwtsdsre_6wpx5irty, bengaluru": {
+  "failed": true,
+  "at": 1791194594163
+ },
+ "q:place_id:chijt2whmhwtsdsre_6wpx5irty bengaluru": {
+  "failed": true,
+  "at": 1791194595341
+ },
+ "q:place_id:chijaa0vvwavsdsrazoycipilg8": {
+  "failed": true,
+  "at": 1791194596690
+ },
+ "q:place_id:chijaa0vvwavsdsrazoycipilg8, bengaluru": {
+  "failed": true,
+  "at": 1791194597457
+ },
+ "q:place_id:chijaa0vvwavsdsrazoycipilg8 bengaluru": {
+  "failed": true,
+  "at": 1791194598550
+ },
+ "q:place_id:chijpwzm1bovsdsrxlgrx0nzuj0": {
+  "failed": true,
+  "at": 1791194599900
+ },
+ "q:place_id:chijpwzm1bovsdsrxlgrx0nzuj0, bengaluru": {
+  "failed": true,
+  "at": 1791194601225
+ },
+ "q:place_id:chijpwzm1bovsdsrxlgrx0nzuj0 bengaluru": {
+  "failed": true,
+  "at": 1791194602172
+ },
+ "q:place_id:chij52_3_0otsdsr7vnrmbdcwgk": {
+  "failed": true,
+  "at": 1791194603043
+ },
+ "q:place_id:chij52_3_0otsdsr7vnrmbdcwgk, bengaluru": {
+  "failed": true,
+  "at": 1791194604339
+ },
+ "q:place_id:chij52_3_0otsdsr7vnrmbdcwgk bengaluru": {
+  "failed": true,
+  "at": 1791194605381
+ },
+ "q:place_id:chijpwohbwatsdsrlnrseyt094m": {
+  "failed": true,
+  "at": 1791194606149
+ },
+ "q:place_id:chijpwohbwatsdsrlnrseyt094m, bengaluru": {
+  "failed": true,
+  "at": 1791194607860
+ },
+ "q:place_id:chijpwohbwatsdsrlnrseyt094m bengaluru": {
+  "failed": true,
+  "at": 1791194608700
+ },
+ "q:place_id:chija2y2g0ytsdsr_jzwsuddr84": {
+  "failed": true,
+  "at": 1791194609900
+ },
+ "q:place_id:chija2y2g0ytsdsr_jzwsuddr84, bengaluru": {
+  "failed": true,
+  "at": 1791194611326
+ },
+ "q:place_id:chija2y2g0ytsdsr_jzwsuddr84 bengaluru": {
+  "failed": true,
+  "at": 1791194612153
+ },
+ "q:place_id:chijudbuuqatsdsrppll2f1gl-u": {
+  "failed": true,
+  "at": 1791194613449
+ },
+ "q:place_id:chijudbuuqatsdsrppll2f1gl-u, bengaluru": {
+  "failed": true,
+  "at": 1791194614572
+ },
+ "q:place_id:chijudbuuqatsdsrppll2f1gl-u bengaluru": {
+  "failed": true,
+  "at": 1791194615437
+ },
+ "q:place_id:chij7rcqp98tsdsr5ift0zaszgi": {
+  "failed": true,
+  "at": 1791194616646
+ },
+ "q:place_id:chij7rcqp98tsdsr5ift0zaszgi, bengaluru": {
+  "failed": true,
+  "at": 1791194617697
+ },
+ "q:place_id:chij7rcqp98tsdsr5ift0zaszgi bengaluru": {
+  "failed": true,
+  "at": 1791194618743
+ },
+ "q:place_id:chijrr3aagavsdsruhe9hfg9xso": {
+  "failed": true,
+  "at": 1791194619893
+ },
+ "q:place_id:chijrr3aagavsdsruhe9hfg9xso, bengaluru": {
+  "failed": true,
+  "at": 1791194621007
+ },
+ "q:place_id:chijrr3aagavsdsruhe9hfg9xso bengaluru": {
+  "failed": true,
+  "at": 1791194622132
+ },
+ "q:place_id:chijausarrwtsdsr292rktehg3s": {
+  "failed": true,
+  "at": 1791194622975
+ },
+ "q:place_id:chijausarrwtsdsr292rktehg3s, bengaluru": {
+  "failed": true,
+  "at": 1791194624623
+ },
+ "q:place_id:chijausarrwtsdsr292rktehg3s bengaluru": {
+  "failed": true,
+  "at": 1791194625721
+ },
+ "q:place_id:chijfvrskaatsdsru1ehbfefuhw": {
+  "failed": true,
+  "at": 1791194626318
+ },
+ "q:place_id:chijfvrskaatsdsru1ehbfefuhw, bengaluru": {
+  "failed": true,
+  "at": 1791194628057
+ },
+ "q:place_id:chijfvrskaatsdsru1ehbfefuhw bengaluru": {
+  "failed": true,
+  "at": 1791194628519
+ },
+ "q:place_id:chijjxaybwatsdsrxzcd6jlt2-0": {
+  "failed": true,
+  "at": 1791194629884
+ },
+ "q:place_id:chijjxaybwatsdsrxzcd6jlt2-0, bengaluru": {
+  "failed": true,
+  "at": 1791194630996
+ },
+ "q:place_id:chijjxaybwatsdsrxzcd6jlt2-0 bengaluru": {
+  "failed": true,
+  "at": 1791194631847
+ },
+ "q:place_id:chijj-1uqmitsdsrssybzfczfma": {
+  "failed": true,
+  "at": 1791194943873
+ },
+ "q:place_id:chijj-1uqmitsdsrssybzfczfma, bengaluru": {
+  "failed": true,
+  "at": 1791194945092
+ },
+ "q:place_id:chijj-1uqmitsdsrssybzfczfma bengaluru": {
+  "failed": true,
+  "at": 1791194946193
+ },
+ "q:place_id:chijkxkebaatsdsrtpaikecanao": {
+  "failed": true,
+  "at": 1791194946833
+ },
+ "q:place_id:chijkxkebaatsdsrtpaikecanao, bengaluru": {
+  "failed": true,
+  "at": 1791194948178
+ },
+ "q:place_id:chijkxkebaatsdsrtpaikecanao bengaluru": {
+  "failed": true,
+  "at": 1791194949633
+ },
+ "q:place_id:chijrwazbqavsdsrgwxlsdzfgxa": {
+  "failed": true,
+  "at": 1791194950373
+ },
+ "q:place_id:chijrwazbqavsdsrgwxlsdzfgxa, bengaluru": {
+  "failed": true,
+  "at": 1791194951211
+ },
+ "q:place_id:chijrwazbqavsdsrgwxlsdzfgxa bengaluru": {
+  "failed": true,
+  "at": 1791194952616
+ },
+ "q:place_id:chijreepvb0tsdsrqu7ediugl1i": {
+  "failed": true,
+  "at": 1791194953408
+ },
+ "q:place_id:chijreepvb0tsdsrqu7ediugl1i, bengaluru": {
+  "failed": true,
+  "at": 1791194954607
+ },
+ "q:place_id:chijreepvb0tsdsrqu7ediugl1i bengaluru": {
+  "failed": true,
+  "at": 1791194955960
+ },
+ "q:place_id:chijs6stpk4tsdsr3orpnjgxgn8": {
+  "failed": true,
+  "at": 1791194957098
+ },
+ "q:place_id:chijs6stpk4tsdsr3orpnjgxgn8, bengaluru": {
+  "failed": true,
+  "at": 1791194958184
+ },
+ "q:place_id:chijs6stpk4tsdsr3orpnjgxgn8 bengaluru": {
+  "failed": true,
+  "at": 1791194959251
+ },
+ "q:place_id:chijd2re5c0tsdsrme6-zzbqweo": {
+  "failed": true,
+  "at": 1791194961215
+ },
+ "q:place_id:chijd2re5c0tsdsrme6-zzbqweo, bengaluru": {
+  "failed": true,
+  "at": 1791194961975
+ },
+ "q:place_id:chijd2re5c0tsdsrme6-zzbqweo bengaluru": {
+  "failed": true,
+  "at": 1791194963314
+ },
+ "q:place_id:chijewfvpx0ssdsrzir1knnkntk": {
+  "failed": true,
+  "at": 1791194963737
+ },
+ "q:place_id:chijewfvpx0ssdsrzir1knnkntk, bengaluru": {
+  "failed": true,
+  "at": 1791194965430
+ },
+ "q:place_id:chijewfvpx0ssdsrzir1knnkntk bengaluru": {
+  "failed": true,
+  "at": 1791194966465
+ },
+ "q:place_id:chija5poor0rsdsr6txk7gvq_vc": {
+  "failed": true,
+  "at": 1791194967079
+ },
+ "q:place_id:chija5poor0rsdsr6txk7gvq_vc, bengaluru": {
+  "failed": true,
+  "at": 1791194968438
+ },
+ "q:place_id:chija5poor0rsdsr6txk7gvq_vc bengaluru": {
+  "failed": true,
+  "at": 1791194969897
+ },
+ "q:place_id:chijv2ljnsgssdsrw21brf7nx4m": {
+  "failed": true,
+  "at": 1791194970644
+ },
+ "q:place_id:chijv2ljnsgssdsrw21brf7nx4m, bengaluru": {
+  "failed": true,
+  "at": 1791194971704
+ },
+ "q:place_id:chijv2ljnsgssdsrw21brf7nx4m bengaluru": {
+  "failed": true,
+  "at": 1791194972491
+ },
+ "q:place_id:chijivixlyyrsdsrhq_yf1lqaee": {
+  "failed": true,
+  "at": 1791194974267
+ },
+ "q:place_id:chijivixlyyrsdsrhq_yf1lqaee, bengaluru": {
+  "failed": true,
+  "at": 1791194975217
+ },
+ "q:place_id:chijivixlyyrsdsrhq_yf1lqaee bengaluru": {
+  "failed": true,
+  "at": 1791194976274
+ },
+ "q:place_id:chijp4qetmqrsdsri9pcpkzmxeu": {
+  "failed": true,
+  "at": 1791194977335
+ },
+ "q:place_id:chijp4qetmqrsdsri9pcpkzmxeu, bengaluru": {
+  "failed": true,
+  "at": 1791194978390
+ },
+ "q:place_id:chijp4qetmqrsdsri9pcpkzmxeu bengaluru": {
+  "failed": true,
+  "at": 1791194979221
+ },
+ "q:place_id:chijx8xtuj8ssdsrdhewnyqjozm": {
+  "failed": true,
+  "at": 1791194980272
+ },
+ "q:place_id:chijx8xtuj8ssdsrdhewnyqjozm, bengaluru": {
+  "failed": true,
+  "at": 1791194981452
+ },
+ "q:place_id:chijx8xtuj8ssdsrdhewnyqjozm bengaluru": {
+  "failed": true,
+  "at": 1791194982915
+ },
+ "q:place_id:chijm8kxbygssdsryer33feryle": {
+  "failed": true,
+  "at": 1791194984246
+ },
+ "q:place_id:chijm8kxbygssdsryer33feryle, bengaluru": {
+  "failed": true,
+  "at": 1791194985149
+ },
+ "q:place_id:chijm8kxbygssdsryer33feryle bengaluru": {
+  "failed": true,
+  "at": 1791194986631
+ },
+ "q:place_id:chij-_3_thwtsdsrpkyosbdgu5o": {
+  "failed": true,
+  "at": 1791194987733
+ },
+ "q:place_id:chij-_3_thwtsdsrpkyosbdgu5o, bengaluru": {
+  "failed": true,
+  "at": 1791194988827
+ },
+ "q:place_id:chij-_3_thwtsdsrpkyosbdgu5o bengaluru": {
+  "failed": true,
+  "at": 1791194989458
+ },
+ "q:place_id:chijmvpdf-ctsdsrlbbaxts1i7w": {
+  "failed": true,
+  "at": 1791195304639
+ },
+ "q:place_id:chijmvpdf-ctsdsrlbbaxts1i7w, bengaluru": {
+  "failed": true,
+  "at": 1791195305570
+ },
+ "q:place_id:chijmvpdf-ctsdsrlbbaxts1i7w bengaluru": {
+  "failed": true,
+  "at": 1791195306952
+ },
+ "q:place_id:chij2uk0bncvsdsreujftjb7uoc": {
+  "failed": true,
+  "at": 1791195307507
+ },
+ "q:place_id:chij2uk0bncvsdsreujftjb7uoc, bengaluru": {
+  "failed": true,
+  "at": 1791195309705
+ },
+ "q:place_id:chij2uk0bncvsdsreujftjb7uoc bengaluru": {
+  "failed": true,
+  "at": 1791195311802
+ },
+ "q:place_id:chijxx5tlectsdsrql0pxaq8rhs": {
+  "failed": true,
+  "at": 1791195313067
+ },
+ "q:place_id:chijxx5tlectsdsrql0pxaq8rhs, bengaluru": {
+  "failed": true,
+  "at": 1791195313900
+ },
+ "q:place_id:chijxx5tlectsdsrql0pxaq8rhs bengaluru": {
+  "failed": true,
+  "at": 1791195314816
+ },
+ "q:place_id:chijewadqsavsdsrlreyzkduteu": {
+  "failed": true,
+  "at": 1791195316248
+ },
+ "q:place_id:chijewadqsavsdsrlreyzkduteu, bengaluru": {
+  "failed": true,
+  "at": 1791195317074
+ },
+ "q:place_id:chijewadqsavsdsrlreyzkduteu bengaluru": {
+  "failed": true,
+  "at": 1791195318013
+ },
+ "q:place_id:chijj9matuitsdsrl7v2wt4bzcy": {
+  "failed": true,
+  "at": 1791195319156
+ },
+ "q:place_id:chijj9matuitsdsrl7v2wt4bzcy, bengaluru": {
+  "failed": true,
+  "at": 1791195320262
+ },
+ "q:place_id:chijj9matuitsdsrl7v2wt4bzcy bengaluru": {
+  "failed": true,
+  "at": 1791195322292
+ },
+ "q:place_id:chijq91jyjgssdsremrayxiyads": {
+  "failed": true,
+  "at": 1791195323038
+ },
+ "q:place_id:chijq91jyjgssdsremrayxiyads, bengaluru": {
+  "failed": true,
+  "at": 1791195323870
+ },
+ "q:place_id:chijq91jyjgssdsremrayxiyads bengaluru": {
+  "failed": true,
+  "at": 1791195324791
+ },
+ "q:place_id:chijt3ndceassdsr8wbphtu0gxo": {
+  "failed": true,
+  "at": 1791195326399
+ },
+ "q:place_id:chijt3ndceassdsr8wbphtu0gxo, bengaluru": {
+  "failed": true,
+  "at": 1791195327065
+ },
+ "q:place_id:chijt3ndceassdsr8wbphtu0gxo bengaluru": {
+  "failed": true,
+  "at": 1791195328492
+ },
+ "q:place_id:chijc3sohautsdsr2fzmuo3e1l8": {
+  "failed": true,
+  "at": 1791195330177
+ },
+ "q:place_id:chijc3sohautsdsr2fzmuo3e1l8, bengaluru": {
+  "failed": true,
+  "at": 1791195331837
+ },
+ "q:place_id:chijc3sohautsdsr2fzmuo3e1l8 bengaluru": {
+  "failed": true,
+  "at": 1791195332703
+ },
+ "q:place_id:chijmxvvxcatsdsrtukub66m59e": {
+  "failed": true,
+  "at": 1791195333571
+ },
+ "q:place_id:chijmxvvxcatsdsrtukub66m59e, bengaluru": {
+  "failed": true,
+  "at": 1791195334381
+ },
+ "q:place_id:chijmxvvxcatsdsrtukub66m59e bengaluru": {
+  "failed": true,
+  "at": 1791195336326
+ },
+ "q:place_id:chijd11ngdatsdsrmxkuo3pc6ws": {
+  "failed": true,
+  "at": 1791195337433
+ },
+ "q:place_id:chijd11ngdatsdsrmxkuo3pc6ws, bengaluru": {
+  "failed": true,
+  "at": 1791195337773
+ },
+ "q:place_id:chijd11ngdatsdsrmxkuo3pc6ws bengaluru": {
+  "failed": true,
+  "at": 1791195339098
+ },
+ "q:place_id:chija1lqdwavsdsrrolt29bmkae": {
+  "failed": true,
+  "at": 1791195340025
+ },
+ "q:place_id:chija1lqdwavsdsrrolt29bmkae, bengaluru": {
+  "failed": true,
+  "at": 1791195340984
+ },
+ "q:place_id:chija1lqdwavsdsrrolt29bmkae bengaluru": {
+  "failed": true,
+  "at": 1791195344219
+ },
+ "q:place_id:chijf4ktelrrrjsr2cwcz_iqyou": {
+  "failed": true,
+  "at": 1791270603999
+ },
+ "q:place_id:chijf4ktelrrrjsr2cwcz_iqyou, bengaluru": {
+  "failed": true,
+  "at": 1791270604953
+ },
+ "q:place_id:chijf4ktelrrrjsr2cwcz_iqyou bengaluru": {
+  "failed": true,
+  "at": 1791270606206
+ },
+ "q:place_id:chijvvvvrtjrrjsrunmlyaie9ee": {
+  "failed": true,
+  "at": 1791270607063
+ },
+ "q:place_id:chijvvvvrtjrrjsrunmlyaie9ee, bengaluru": {
+  "failed": true,
+  "at": 1791270608145
+ },
+ "q:place_id:chijvvvvrtjrrjsrunmlyaie9ee bengaluru": {
+  "failed": true,
+  "at": 1791270609041
+ },
+ "q:place_id:chijusaewinrrjsrqt9_dknwvnw": {
+  "failed": true,
+  "at": 1791270610687
+ },
+ "q:place_id:chijusaewinrrjsrqt9_dknwvnw, bengaluru": {
+  "failed": true,
+  "at": 1791270611507
+ },
+ "q:place_id:chijusaewinrrjsrqt9_dknwvnw bengaluru": {
+  "failed": true,
+  "at": 1791270612425
+ },
+ "q:place_id:chij_0oa_tovrjsrsgp_c0nn_4o": {
+  "failed": true,
+  "at": 1791270614055
+ },
+ "q:place_id:chij_0oa_tovrjsrsgp_c0nn_4o, bengaluru": {
+  "failed": true,
+  "at": 1791270614887
+ },
+ "q:place_id:chij_0oa_tovrjsrsgp_c0nn_4o bengaluru": {
+  "failed": true,
+  "at": 1791270616160
+ },
+ "q:place_id:chijdfieidavrjsrouy6dg7xv9k": {
+  "failed": true,
+  "at": 1791270617446
+ },
+ "q:place_id:chijdfieidavrjsrouy6dg7xv9k, bengaluru": {
+  "failed": true,
+  "at": 1791270618197
+ },
+ "q:place_id:chijdfieidavrjsrouy6dg7xv9k bengaluru": {
+  "failed": true,
+  "at": 1791270618951
+ },
+ "q:place_id:chijtdnn1wzrrjsrjke9_dsy7g0": {
+  "failed": true,
+  "at": 1791270620351
+ },
+ "q:place_id:chijtdnn1wzrrjsrjke9_dsy7g0, bengaluru": {
+  "failed": true,
+  "at": 1791270621469
+ },
+ "q:place_id:chijtdnn1wzrrjsrjke9_dsy7g0 bengaluru": {
+  "failed": true,
+  "at": 1791270622589
+ },
+ "q:place_id:chijb8mgdc5qrjsrgcxrcihk3kw": {
+  "failed": true,
+  "at": 1791270623694
+ },
+ "q:place_id:chijb8mgdc5qrjsrgcxrcihk3kw, bengaluru": {
+  "failed": true,
+  "at": 1791270624508
+ },
+ "q:place_id:chijb8mgdc5qrjsrgcxrcihk3kw bengaluru": {
+  "failed": true,
+  "at": 1791270626150
+ },
+ "q:place_id:chijp6cs-ghrrjsrzctg6afqqii": {
+  "failed": true,
+  "at": 1791270626696
+ },
+ "q:place_id:chijp6cs-ghrrjsrzctg6afqqii, bengaluru": {
+  "failed": true,
+  "at": 1791270628106
+ },
+ "q:place_id:chijp6cs-ghrrjsrzctg6afqqii bengaluru": {
+  "failed": true,
+  "at": 1791270629218
+ },
+ "q:place_id:chijt0wo7m1qrjsrn8vkt7axe3u": {
+  "failed": true,
+  "at": 1791270630677
+ },
+ "q:place_id:chijt0wo7m1qrjsrn8vkt7axe3u, bengaluru": {
+  "failed": true,
+  "at": 1791270631452
+ },
+ "q:place_id:chijt0wo7m1qrjsrn8vkt7axe3u bengaluru": {
+  "failed": true,
+  "at": 1791270632249
+ },
+ "q:place_id:chijjctvitjqrjsr1untayno9ya": {
+  "failed": true,
+  "at": 1791270633728
+ },
+ "q:place_id:chijjctvitjqrjsr1untayno9ya, bengaluru": {
+  "failed": true,
+  "at": 1791270634852
+ },
+ "q:place_id:chijjctvitjqrjsr1untayno9ya bengaluru": {
+  "failed": true,
+  "at": 1791270635879
+ },
+ "q:place_id:chijtzzv7kuvrjsrvszlskxq8fy": {
+  "failed": true,
+  "at": 1791270636977
+ },
+ "q:place_id:chijtzzv7kuvrjsrvszlskxq8fy, bengaluru": {
+  "failed": true,
+  "at": 1791270638112
+ },
+ "q:place_id:chijtzzv7kuvrjsrvszlskxq8fy bengaluru": {
+  "failed": true,
+  "at": 1791270639201
+ },
+ "q:place_id:chijz49rzxnrrjsrofsronj9s1g": {
+  "failed": true,
+  "at": 1791270640260
+ },
+ "q:place_id:chijz49rzxnrrjsrofsronj9s1g, bengaluru": {
+  "failed": true,
+  "at": 1791270641513
+ },
+ "q:place_id:chijz49rzxnrrjsrofsronj9s1g bengaluru": {
+  "failed": true,
+  "at": 1791270642637
+ },
+ "q:place_id:chijrxymo1ctrjsri6us8g4rsuc": {
+  "failed": true,
+  "at": 1791270643328
+ },
+ "q:place_id:chijrxymo1ctrjsri6us8g4rsuc, bengaluru": {
+  "failed": true,
+  "at": 1791270644758
+ },
+ "q:place_id:chijrxymo1ctrjsri6us8g4rsuc bengaluru": {
+  "failed": true,
+  "at": 1791270645691
+ },
+ "q:place_id:chij32_eixgvrjsrzalzjzlgyxe": {
+  "failed": true,
+  "at": 1791270646932
+ },
+ "q:place_id:chij32_eixgvrjsrzalzjzlgyxe, bengaluru": {
+  "failed": true,
+  "at": 1791270647733
+ },
+ "q:place_id:chij32_eixgvrjsrzalzjzlgyxe bengaluru": {
+  "failed": true,
+  "at": 1791270648865
+ },
+ "q:place_id:chije0yrafgvrjsr-8hx0obenzu": {
+  "failed": true,
+  "at": 1791270963092
+ },
+ "q:place_id:chije0yrafgvrjsr-8hx0obenzu, bengaluru": {
+  "failed": true,
+  "at": 1791270964632
+ },
+ "q:place_id:chije0yrafgvrjsr-8hx0obenzu bengaluru": {
+  "failed": true,
+  "at": 1791270965737
+ },
+ "q:place_id:chijarkxkjiurjsrea3njw5qyea": {
+  "failed": true,
+  "at": 1791270966486
+ },
+ "q:place_id:chijarkxkjiurjsrea3njw5qyea, bengaluru": {
+  "failed": true,
+  "at": 1791270967667
+ },
+ "q:place_id:chijarkxkjiurjsrea3njw5qyea bengaluru": {
+  "failed": true,
+  "at": 1791270968791
+ },
+ "q:place_id:chijz83ygrivrjsr-n-hev3giwg": {
+  "failed": true,
+  "at": 1791270970122
+ },
+ "q:place_id:chijz83ygrivrjsr-n-hev3giwg, bengaluru": {
+  "failed": true,
+  "at": 1791270971090
+ },
+ "q:place_id:chijz83ygrivrjsr-n-hev3giwg bengaluru": {
+  "failed": true,
+  "at": 1791270971863
+ },
+ "q:place_id:chij9wl0s2aurjsrni2pqmbxt_y": {
+  "failed": true,
+  "at": 1791270973180
+ },
+ "q:place_id:chij9wl0s2aurjsrni2pqmbxt_y, bengaluru": {
+  "failed": true,
+  "at": 1791270974322
+ },
+ "q:place_id:chij9wl0s2aurjsrni2pqmbxt_y bengaluru": {
+  "failed": true,
+  "at": 1791270975343
+ },
+ "q:place_id:chijtxf4zpqvrjsr1byzpbqiqwy": {
+  "failed": true,
+  "at": 1791270976267
+ },
+ "q:place_id:chijtxf4zpqvrjsr1byzpbqiqwy, bengaluru": {
+  "failed": true,
+  "at": 1791270977804
+ },
+ "q:place_id:chijtxf4zpqvrjsr1byzpbqiqwy bengaluru": {
+  "failed": true,
+  "at": 1791270978721
+ },
+ "q:place_id:chijmc-ezgcvrjsryd0ekrt8wrk": {
+  "failed": true,
+  "at": 1791270980045
+ },
+ "q:place_id:chijmc-ezgcvrjsryd0ekrt8wrk, bengaluru": {
+  "failed": true,
+  "at": 1791270980979
+ },
+ "q:place_id:chijmc-ezgcvrjsryd0ekrt8wrk bengaluru": {
+  "failed": true,
+  "at": 1791270982003
+ },
+ "q:place_id:chijz8yp3d4vrjsrkeluelb-xdg": {
+  "failed": true,
+  "at": 1791270983490
+ },
+ "q:place_id:chijz8yp3d4vrjsrkeluelb-xdg, bengaluru": {
+  "failed": true,
+  "at": 1791270984336
+ },
+ "q:place_id:chijz8yp3d4vrjsrkeluelb-xdg bengaluru": {
+  "failed": true,
+  "at": 1791270985777
+ },
+ "q:place_id:chijjvuxsxovrjsrs3hxykokbag": {
+  "failed": true,
+  "at": 1791270986851
+ },
+ "q:place_id:chijjvuxsxovrjsrs3hxykokbag, bengaluru": {
+  "failed": true,
+  "at": 1791270987331
+ },
+ "q:place_id:chijjvuxsxovrjsrs3hxykokbag bengaluru": {
+  "failed": true,
+  "at": 1791270988773
+ },
+ "q:place_id:chijt4wvsryvrjsryqirhdaljnq": {
+  "failed": true,
+  "at": 1791270989855
+ },
+ "q:place_id:chijt4wvsryvrjsryqirhdaljnq, bengaluru": {
+  "failed": true,
+  "at": 1791270990959
+ },
+ "q:place_id:chijt4wvsryvrjsryqirhdaljnq bengaluru": {
+  "failed": true,
+  "at": 1791270992139
+ },
+ "q:place_id:chijr_vxdqavrjsrj4qh0woc87g": {
+  "failed": true,
+  "at": 1791270993266
+ },
+ "q:place_id:chijr_vxdqavrjsrj4qh0woc87g, bengaluru": {
+  "failed": true,
+  "at": 1791270994387
+ },
+ "q:place_id:chijr_vxdqavrjsrj4qh0woc87g bengaluru": {
+  "failed": true,
+  "at": 1791270995395
+ },
+ "q:place_id:chij4ug4wzqvrjsragt8o3pj3cc": {
+  "failed": true,
+  "at": 1791281883053
+ },
+ "q:place_id:chij4ug4wzqvrjsragt8o3pj3cc, bengaluru": {
+  "failed": true,
+  "at": 1791281884228
+ },
+ "q:place_id:chij4ug4wzqvrjsragt8o3pj3cc bengaluru": {
+  "failed": true,
+  "at": 1791281885084
+ },
+ "q:place_id:chijpztjeckvrjsrqf8tqe4_scy": {
+  "failed": true,
+  "at": 1791281886200
+ },
+ "q:place_id:chijpztjeckvrjsrqf8tqe4_scy, bengaluru": {
+  "failed": true,
+  "at": 1791281887309
+ },
+ "q:place_id:chijpztjeckvrjsrqf8tqe4_scy bengaluru": {
+  "failed": true,
+  "at": 1791281888763
+ },
+ "q:place_id:chij02orad8vrjsraaqf7bqgiic": {
+  "failed": true,
+  "at": 1791281889236
+ },
+ "q:place_id:chij02orad8vrjsraaqf7bqgiic, bengaluru": {
+  "failed": true,
+  "at": 1791281890895
+ },
+ "q:place_id:chij02orad8vrjsraaqf7bqgiic bengaluru": {
+  "failed": true,
+  "at": 1791281891767
+ },
+ "q:place_id:chij8fcnkdmurjsrurufkbn0wlm": {
+  "failed": true,
+  "at": 1791281892570
+ },
+ "q:place_id:chij8fcnkdmurjsrurufkbn0wlm, bengaluru": {
+  "failed": true,
+  "at": 1791281894305
+ },
+ "q:place_id:chij8fcnkdmurjsrurufkbn0wlm bengaluru": {
+  "failed": true,
+  "at": 1791281895068
+ },
+ "q:place_id:chijmb7uwnjqrjsrwk689or6_re": {
+  "failed": true,
+  "at": 1791281895892
+ },
+ "q:place_id:chijmb7uwnjqrjsrwk689or6_re, bengaluru": {
+  "failed": true,
+  "at": 1791281897270
+ },
+ "q:place_id:chijmb7uwnjqrjsrwk689or6_re bengaluru": {
+  "failed": true,
+  "at": 1791281898737
+ },
+ "q:place_id:chijhyvdhzyvrjsr-cyr7g4svnw": {
+  "failed": true,
+  "at": 1791281899189
+ },
+ "q:place_id:chijhyvdhzyvrjsr-cyr7g4svnw, bengaluru": {
+  "failed": true,
+  "at": 1791281900620
+ },
+ "q:place_id:chijhyvdhzyvrjsr-cyr7g4svnw bengaluru": {
+  "failed": true,
+  "at": 1791281901968
+ },
+ "q:place_id:chij4xrcrdcurjsrwwyxsuufzvs": {
+  "failed": true,
+  "at": 1791281902818
+ },
+ "q:place_id:chij4xrcrdcurjsrwwyxsuufzvs, bengaluru": {
+  "failed": true,
+  "at": 1791281903908
+ },
+ "q:place_id:chij4xrcrdcurjsrwwyxsuufzvs bengaluru": {
+  "failed": true,
+  "at": 1791281905036
+ },
+ "q:place_id:chijpb8gr9fqrjsrfljcpddfx4g": {
+  "failed": true,
+  "at": 1791281906164
+ },
+ "q:place_id:chijpb8gr9fqrjsrfljcpddfx4g, bengaluru": {
+  "failed": true,
+  "at": 1791281907264
+ },
+ "q:place_id:chijpb8gr9fqrjsrfljcpddfx4g bengaluru": {
+  "failed": true,
+  "at": 1791281908382
+ },
+ "q:place_id:chijz-ngnxkvrjsrxje9gdxsoxo": {
+  "failed": true,
+  "at": 1791281909850
+ },
+ "q:place_id:chijz-ngnxkvrjsrxje9gdxsoxo, bengaluru": {
+  "failed": true,
+  "at": 1791281910585
+ },
+ "q:place_id:chijz-ngnxkvrjsrxje9gdxsoxo bengaluru": {
+  "failed": true,
+  "at": 1791281911447
+ },
+ "q:place_id:chijj1bp-m1qrjsrdj4gflci7ru": {
+  "failed": true,
+  "at": 1791281913178
+ },
+ "q:place_id:chijj1bp-m1qrjsrdj4gflci7ru, bengaluru": {
+  "failed": true,
+  "at": 1791281913962
+ },
+ "q:place_id:chijj1bp-m1qrjsrdj4gflci7ru bengaluru": {
+  "failed": true,
+  "at": 1791281915280
+ },
+ "q:place_id:chijx7hrad0vrjsrv9ll7yeqecu": {
+  "failed": true,
+  "at": 1791281916155
+ },
+ "q:place_id:chijx7hrad0vrjsrv9ll7yeqecu, bengaluru": {
+  "failed": true,
+  "at": 1791281916966
+ },
+ "q:place_id:chijx7hrad0vrjsrv9ll7yeqecu bengaluru": {
+  "failed": true,
+  "at": 1791281918612
+ },
+ "q:place_id:chij_ylcpc4vrjsrps4z3n_8ov8": {
+  "failed": true,
+  "at": 1791281919459
+ },
+ "q:place_id:chij_ylcpc4vrjsrps4z3n_8ov8, bengaluru": {
+  "failed": true,
+  "at": 1791281920588
+ },
+ "q:place_id:chij_ylcpc4vrjsrps4z3n_8ov8 bengaluru": {
+  "failed": true,
+  "at": 1791281921383
+ },
+ "q:place_id:chijy_mmrsmvrjsrnaosooetv7m": {
+  "failed": true,
+  "at": 1791281922809
+ },
+ "q:place_id:chijy_mmrsmvrjsrnaosooetv7m, bengaluru": {
+  "failed": true,
+  "at": 1791281923634
+ },
+ "q:place_id:chijy_mmrsmvrjsrnaosooetv7m bengaluru": {
+  "failed": true,
+  "at": 1791281925272
+ },
+ "q:place_id:chij11-ha-vjpdsr4acox9caggq": {
+  "failed": true,
+  "at": 1791458823587
+ },
+ "q:place_id:chij11-ha-vjpdsr4acox9caggq, bengaluru": {
+  "failed": true,
+  "at": 1791458824608
+ },
+ "q:place_id:chij11-ha-vjpdsr4acox9caggq bengaluru": {
+  "failed": true,
+  "at": 1791458825628
+ },
+ "q:place_id:chiji1_tk0-3pdsr3yiy-tlcp4y": {
+  "failed": true,
+  "at": 1791458826451
+ },
+ "q:place_id:chiji1_tk0-3pdsr3yiy-tlcp4y, bengaluru": {
+  "failed": true,
+  "at": 1791458827487
+ },
+ "q:place_id:chiji1_tk0-3pdsr3yiy-tlcp4y bengaluru": {
+  "failed": true,
+  "at": 1791458828705
+ },
+ "q:place_id:chijvqg8xv22pdsrvo33zdev_tq": {
+  "failed": true,
+  "at": 1791458829728
+ },
+ "q:place_id:chijvqg8xv22pdsrvo33zdev_tq, bengaluru": {
+  "failed": true,
+  "at": 1791458830547
+ },
+ "q:place_id:chijvqg8xv22pdsrvo33zdev_tq bengaluru": {
+  "failed": true,
+  "at": 1791458831630
+ },
+ "q:place_id:chijnsq4bac3pdsrmq2q0mzxmr4": {
+  "failed": true,
+  "at": 1791458833100
+ },
+ "q:place_id:chijnsq4bac3pdsrmq2q0mzxmr4, bengaluru": {
+  "failed": true,
+  "at": 1791458834234
+ },
+ "q:place_id:chijnsq4bac3pdsrmq2q0mzxmr4 bengaluru": {
+  "failed": true,
+  "at": 1791458835360
+ },
+ "q:place_id:chijuwr9fwc5pdsrpkiz2e193c4": {
+  "failed": true,
+  "at": 1791458836385
+ },
+ "q:place_id:chijuwr9fwc5pdsrpkiz2e193c4, bengaluru": {
+  "failed": true,
+  "at": 1791458837814
+ },
+ "q:place_id:chijuwr9fwc5pdsrpkiz2e193c4 bengaluru": {
+  "failed": true,
+  "at": 1791458838639
+ },
+ "q:place_id:chijiw7ccac3pdsr_4r1hdgmgja": {
+  "failed": true,
+  "at": 1791458839765
+ },
+ "q:place_id:chijiw7ccac3pdsr_4r1hdgmgja, bengaluru": {
+  "failed": true,
+  "at": 1791458840788
+ },
+ "q:place_id:chijiw7ccac3pdsr_4r1hdgmgja bengaluru": {
+  "failed": true,
+  "at": 1791458841709
+ },
+ "q:place_id:chijzdz7htw3pdsr0mp02zfhlda": {
+  "failed": true,
+  "at": 1791458843348
+ },
+ "q:place_id:chijzdz7htw3pdsr0mp02zfhlda, bengaluru": {
+  "failed": true,
+  "at": 1791458844158
+ },
+ "q:place_id:chijzdz7htw3pdsr0mp02zfhlda bengaluru": {
+  "failed": true,
+  "at": 1791458845294
+ },
+ "q:place_id:chijyxquagc5pdsrgoo9-ltarsi": {
+  "failed": true,
+  "at": 1791458846727
+ },
+ "q:place_id:chijyxquagc5pdsrgoo9-ltarsi, bengaluru": {
+  "failed": true,
+  "at": 1791458847547
+ },
+ "q:place_id:chijyxquagc5pdsrgoo9-ltarsi bengaluru": {
+  "failed": true,
+  "at": 1791458848878
+ },
+ "q:place_id:chijhdymqgc3pdsrwywdxp2rmne": {
+  "failed": true,
+  "at": 1791458849701
+ },
+ "q:place_id:chijhdymqgc3pdsrwywdxp2rmne, bengaluru": {
+  "failed": true,
+  "at": 1791458850823
+ },
+ "q:place_id:chijhdymqgc3pdsrwywdxp2rmne bengaluru": {
+  "failed": true,
+  "at": 1791458851862
+ },
+ "q:place_id:chijx9f8vle3pdsri9f5jxit7hs": {
+  "failed": true,
+  "at": 1791458853076
+ },
+ "q:place_id:chijx9f8vle3pdsri9f5jxit7hs, bengaluru": {
+  "failed": true,
+  "at": 1791458853854
+ },
+ "q:place_id:chijx9f8vle3pdsri9f5jxit7hs bengaluru": {
+  "failed": true,
+  "at": 1791458854920
+ },
+ "q:place_id:chijw2bjqw7jpdsritkaiy3ngp4": {
+  "failed": true,
+  "at": 1791458856570
+ },
+ "q:place_id:chijw2bjqw7jpdsritkaiy3ngp4, bengaluru": {
+  "failed": true,
+  "at": 1791458857480
+ },
+ "q:place_id:chijw2bjqw7jpdsritkaiy3ngp4 bengaluru": {
+  "failed": true,
+  "at": 1791458858811
+ },
+ "q:place_id:chijyyqa6brbpdsr5phzbjspzp8": {
+  "failed": true,
+  "at": 1791458859732
+ },
+ "q:place_id:chijyyqa6brbpdsr5phzbjspzp8, bengaluru": {
+  "failed": true,
+  "at": 1791458861119
+ },
+ "q:place_id:chijyyqa6brbpdsr5phzbjspzp8 bengaluru": {
+  "failed": true,
+  "at": 1791458862236
+ },
+ "q:place_id:chijafyaxqdjpdsrelfo0blgzum": {
+  "failed": true,
+  "at": 1791458863011
+ },
+ "q:place_id:chijafyaxqdjpdsrelfo0blgzum, bengaluru": {
+  "failed": true,
+  "at": 1791458864106
+ },
+ "q:place_id:chijafyaxqdjpdsrelfo0blgzum bengaluru": {
+  "failed": true,
+  "at": 1791458865507
+ },
+ "q:place_id:chijmbe4x6fjpdsrafoxeliu2n8": {
+  "failed": true,
+  "at": 1791458866392
+ },
+ "q:place_id:chijmbe4x6fjpdsrafoxeliu2n8, bengaluru": {
+  "failed": true,
+  "at": 1791458867518
+ },
+ "q:place_id:chijmbe4x6fjpdsrafoxeliu2n8 bengaluru": {
+  "failed": true,
+  "at": 1791458868341
+ },
+ "q:place_id:chijx_quxwdjpdsrgqz_9srd35u": {
+  "failed": true,
+  "at": 1791459184192
+ },
+ "q:place_id:chijx_quxwdjpdsrgqz_9srd35u, bengaluru": {
+  "failed": true,
+  "at": 1791459185269
+ },
+ "q:place_id:chijx_quxwdjpdsrgqz_9srd35u bengaluru": {
+  "failed": true,
+  "at": 1791459186294
+ },
+ "q:place_id:chijrttl6w23pdsrbsl4ljknidw": {
+  "failed": true,
+  "at": 1791459187420
+ },
+ "q:place_id:chijrttl6w23pdsrbsl4ljknidw, bengaluru": {
+  "failed": true,
+  "at": 1791459188544
+ },
+ "q:place_id:chijrttl6w23pdsrbsl4ljknidw bengaluru": {
+  "failed": true,
+  "at": 1791459189672
+ },
+ "q:place_id:chijh67hco7jpdsrbjxf3h1ltfm": {
+  "failed": true,
+  "at": 1791459190799
+ },
+ "q:place_id:chijh67hco7jpdsrbjxf3h1ltfm, bengaluru": {
+  "failed": true,
+  "at": 1791459191926
+ },
+ "q:place_id:chijh67hco7jpdsrbjxf3h1ltfm bengaluru": {
+  "failed": true,
+  "at": 1791459192950
+ },
+ "q:place_id:chiji3ot5vthpdsridhcqimiuqk": {
+  "failed": true,
+  "at": 1791459194383
+ },
+ "q:place_id:chiji3ot5vthpdsridhcqimiuqk, bengaluru": {
+  "failed": true,
+  "at": 1791459194919
+ },
+ "q:place_id:chiji3ot5vthpdsridhcqimiuqk bengaluru": {
+  "failed": true,
+  "at": 1791459196534
+ },
+ "q:place_id:chijs3k-g4jjpdsre40-e-_pdya": {
+  "failed": true,
+  "at": 1791459197660
+ },
+ "q:place_id:chijs3k-g4jjpdsre40-e-_pdya, bengaluru": {
+  "failed": true,
+  "at": 1791459198479
+ },
+ "q:place_id:chijs3k-g4jjpdsre40-e-_pdya bengaluru": {
+  "failed": true,
+  "at": 1791459199605
+ },
+ "q:place_id:chijjtdwkgdjpdsrocjpw8wefgc": {
+  "failed": true,
+  "at": 1791459200732
+ },
+ "q:place_id:chijjtdwkgdjpdsrocjpw8wefgc, bengaluru": {
+  "failed": true,
+  "at": 1791459201552
+ },
+ "q:place_id:chijjtdwkgdjpdsrocjpw8wefgc bengaluru": {
+  "failed": true,
+  "at": 1791459202883
+ },
+ "q:place_id:chijtfmrntbjpdsrhaanhmjsowu": {
+  "failed": true,
+  "at": 1791459204316
+ },
+ "q:place_id:chijtfmrntbjpdsrhaanhmjsowu, bengaluru": {
+  "failed": true,
+  "at": 1791459205136
+ },
+ "q:place_id:chijtfmrntbjpdsrhaanhmjsowu bengaluru": {
+  "failed": true,
+  "at": 1791459206182
+ },
+ "q:place_id:chij0ysjm4fjpdsrjm8oakakzqi": {
+  "failed": true,
+  "at": 1791459207292
+ },
+ "q:place_id:chij0ysjm4fjpdsrjm8oakakzqi, bengaluru": {
+  "failed": true,
+  "at": 1791459208515
+ },
+ "q:place_id:chij0ysjm4fjpdsrjm8oakakzqi bengaluru": {
+  "failed": true,
+  "at": 1791459209552
+ },
+ "q:place_id:chijb2kzb-vjpdsrnelccqwhcq0": {
+  "failed": true,
+  "at": 1791459210334
+ },
+ "q:place_id:chijb2kzb-vjpdsrnelccqwhcq0, bengaluru": {
+  "failed": true,
+  "at": 1791459211792
+ },
+ "q:place_id:chijb2kzb-vjpdsrnelccqwhcq0 bengaluru": {
+  "failed": true,
+  "at": 1791459212918
+ },
+ "q:place_id:chijsejemhs3pdsrwyisji05bi0": {
+  "failed": true,
+  "at": 1791459213948
+ },
+ "q:place_id:chijsejemhs3pdsrwyisji05bi0, bengaluru": {
+  "failed": true,
+  "at": 1791459214831
+ },
+ "q:place_id:chijsejemhs3pdsrwyisji05bi0 bengaluru": {
+  "failed": true,
+  "at": 1791459216138
+ },
+ "q:place_id:chijctot5i-2pdsrm6gcn6r6dio": {
+  "failed": true,
+  "at": 1791459217052
+ },
+ "q:place_id:chijctot5i-2pdsrm6gcn6r6dio, bengaluru": {
+  "failed": true,
+  "at": 1791459218616
+ },
+ "q:place_id:chijctot5i-2pdsrm6gcn6r6dio bengaluru": {
+  "failed": true,
+  "at": 1791459219508
+ },
+ "q:place_id:chij5usx23vipdsrfnyea9-vo6w": {
+  "failed": true,
+  "at": 1791459220700
+ },
+ "q:place_id:chij5usx23vipdsrfnyea9-vo6w, bengaluru": {
+  "failed": true,
+  "at": 1791459221715
+ },
+ "q:place_id:chij5usx23vipdsrfnyea9-vo6w bengaluru": {
+  "failed": true,
+  "at": 1791459222648
+ },
+ "q:place_id:chijbzsk4sw2pdsrxckzsxtg3jo": {
+  "failed": true,
+  "at": 1791459223978
+ },
+ "q:place_id:chijbzsk4sw2pdsrxckzsxtg3jo, bengaluru": {
+  "failed": true,
+  "at": 1791459225411
+ },
+ "q:place_id:chijbzsk4sw2pdsrxckzsxtg3jo bengaluru": {
+  "failed": true,
+  "at": 1791459226230
+ },
+ "q:place_id:chijbblzlu_jpdsrxdut1bavrxc": {
+  "failed": true,
+  "at": 1791459227562
+ },
+ "q:place_id:chijbblzlu_jpdsrxdut1bavrxc, bengaluru": {
+  "failed": true,
+  "at": 1791459228483
+ },
+ "q:place_id:chijbblzlu_jpdsrxdut1bavrxc bengaluru": {
+  "failed": true,
+  "at": 1791459229200
+ },
+ "q:place_id:chijasfc8ya2pdsrop3yghug_cw": {
+  "failed": true,
+  "at": 1791459544802
+ },
+ "q:place_id:chijasfc8ya2pdsrop3yghug_cw, bengaluru": {
+  "failed": true,
+  "at": 1791459545601
+ },
+ "q:place_id:chijasfc8ya2pdsrop3yghug_cw bengaluru": {
+  "failed": true,
+  "at": 1791459546618
+ },
+ "q:place_id:chijuyspdau3pdsreqbp19t-2iy": {
+  "failed": true,
+  "at": 1791459548130
+ },
+ "q:place_id:chijuyspdau3pdsreqbp19t-2iy, bengaluru": {
+  "failed": true,
+  "at": 1791459549111
+ },
+ "q:place_id:chijuyspdau3pdsreqbp19t-2iy bengaluru": {
+  "failed": true,
+  "at": 1791459550241
+ },
+ "q:place_id:chijryfygs63pdsr8lpvwbdkepq": {
+  "failed": true,
+  "at": 1791459551154
+ },
+ "q:place_id:chijryfygs63pdsr8lpvwbdkepq, bengaluru": {
+  "failed": true,
+  "at": 1791459552584
+ },
+ "q:place_id:chijryfygs63pdsr8lpvwbdkepq bengaluru": {
+  "failed": true,
+  "at": 1791459553569
+ },
+ "q:place_id:chijj_zaacy3pdsrb_olsz4l3hi": {
+  "failed": true,
+  "at": 1791459554683
+ },
+ "q:place_id:chijj_zaacy3pdsrb_olsz4l3hi, bengaluru": {
+  "failed": true,
+  "at": 1791459556135
+ },
+ "q:place_id:chijj_zaacy3pdsrb_olsz4l3hi bengaluru": {
+  "failed": true,
+  "at": 1791459556902
+ },
+ "q:place_id:chijcuhgpra3pdsrr3bzol0aesq": {
+  "failed": true,
+  "at": 1791459558004
+ },
+ "q:place_id:chijcuhgpra3pdsrr3bzol0aesq, bengaluru": {
+  "failed": true,
+  "at": 1791459559226
+ },
+ "q:place_id:chijcuhgpra3pdsrr3bzol0aesq bengaluru": {
+  "failed": true,
+  "at": 1791459560268
+ },
+ "q:place_id:chijivh52to3pdsrj9sl9upopne": {
+  "failed": true,
+  "at": 1791459561702
+ },
+ "q:place_id:chijivh52to3pdsrj9sl9upopne, bengaluru": {
+  "failed": true,
+  "at": 1791459562216
+ },
+ "q:place_id:chijivh52to3pdsrj9sl9upopne bengaluru": {
+  "failed": true,
+  "at": 1791459563955
+ },
+ "q:place_id:chijqcrpn2i3pdsrvs7ewjcg0lo": {
+  "failed": true,
+  "at": 1791459564673
+ },
+ "q:place_id:chijqcrpn2i3pdsrvs7ewjcg0lo, bengaluru": {
+  "failed": true,
+  "at": 1791459565798
+ },
+ "q:place_id:chijqcrpn2i3pdsrvs7ewjcg0lo bengaluru": {
+  "failed": true,
+  "at": 1791459566927
+ },
+ "q:place_id:chijvwepssw2pdsrj5sk7oixara": {
+  "failed": true,
+  "at": 1791459568051
+ },
+ "q:place_id:chijvwepssw2pdsrj5sk7oixara, bengaluru": {
+  "failed": true,
+  "at": 1791459569076
+ },
+ "q:place_id:chijvwepssw2pdsrj5sk7oixara bengaluru": {
+  "failed": true,
+  "at": 1791459570305
+ },
+ "q:place_id:chij2xug4hqvpdsrbazwunhukn8": {
+  "failed": true,
+  "at": 1791459571359
+ },
+ "q:place_id:chij2xug4hqvpdsrbazwunhukn8, bengaluru": {
+  "failed": true,
+  "at": 1791459572658
+ },
+ "q:place_id:chij2xug4hqvpdsrbazwunhukn8 bengaluru": {
+  "failed": true,
+  "at": 1791459574095
+ },
+ "q:place_id:chijo0cv_j-3pdsrnadbhhixkna": {
+  "failed": true,
+  "at": 1791459575242
+ },
+ "q:place_id:chijo0cv_j-3pdsrnadbhhixkna, bengaluru": {
+  "failed": true,
+  "at": 1791459576345
+ },
+ "q:place_id:chijo0cv_j-3pdsrnadbhhixkna bengaluru": {
+  "failed": true,
+  "at": 1791459577165
+ },
+ "q:place_id:chijkeb1uuw2pdsr9xrvjwmsx1k": {
+  "failed": true,
+  "at": 1791459577881
+ },
+ "q:place_id:chijkeb1uuw2pdsr9xrvjwmsx1k, bengaluru": {
+  "failed": true,
+  "at": 1791459579315
+ },
+ "q:place_id:chijkeb1uuw2pdsr9xrvjwmsx1k bengaluru": {
+  "failed": true,
+  "at": 1791459580647
+ },
+ "q:place_id:chiju1vpaezjpdsr6fahhw3dnym": {
+  "failed": true,
+  "at": 1791459581494
+ },
+ "q:place_id:chiju1vpaezjpdsr6fahhw3dnym, bengaluru": {
+  "failed": true,
+  "at": 1791459582576
+ },
+ "q:place_id:chiju1vpaezjpdsr6fahhw3dnym bengaluru": {
+  "failed": true,
+  "at": 1791459583700
+ },
+ "q:place_id:chijj74rhzu3pdsrzpusxzjfeig": {
+  "failed": true,
+  "at": 1791459584537
+ },
+ "q:place_id:chijj74rhzu3pdsrzpusxzjfeig, bengaluru": {
+  "failed": true,
+  "at": 1791459586161
+ },
+ "q:place_id:chijj74rhzu3pdsrzpusxzjfeig bengaluru": {
+  "failed": true,
+  "at": 1791459587098
+ },
+ "q:place_id:chijjrlga8airjsrvdora8o2hjq": {
+  "failed": true,
+  "at": 1792043583205
+ },
+ "q:place_id:chijjrlga8airjsrvdora8o2hjq, bengaluru": {
+  "failed": true,
+  "at": 1792043584351
+ },
+ "q:place_id:chijjrlga8airjsrvdora8o2hjq bengaluru": {
+  "failed": true,
+  "at": 1792043585826
+ },
+ "q:place_id:chijas9y4aqyrjsrbqspqvu7nwg": {
+  "failed": true,
+  "at": 1792049883882
+ },
+ "q:place_id:chijas9y4aqyrjsrbqspqvu7nwg, bengaluru": {
+  "failed": true,
+  "at": 1792049884702
+ },
+ "q:place_id:chijas9y4aqyrjsrbqspqvu7nwg bengaluru": {
+  "failed": true,
+  "at": 1792049886131
+ }
+}

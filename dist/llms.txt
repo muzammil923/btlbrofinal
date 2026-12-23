@@ -1,0 +1,20 @@
+# BTLbro
+
+> BTLbro is an integrated marketing and business growth partner helping brands run hyperlocal BTL activations, creative campaigns, lead generation, and measurable growth across India.
+
+## Key pages
+- [Home](https://www.btlbro.com/)
+- [Products](https://www.btlbro.com/products)
+
+## Services
+- Creative & Brand Marketing
+- Business Development & Lead Generation
+- Media & Activations (BTL/ATL/TTL)
+- Field Research & Impact
+
+## Contact
+- [Website](https://www.btlbro.com/)
+
+## Agent resources
+- [AI catalog](https://www.btlbro.com/.well-known/ai-catalog.json)
+- [Agent card](https://www.btlbro.com/.well-known/agent-card.json)

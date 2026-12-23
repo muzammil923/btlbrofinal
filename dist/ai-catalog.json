@@ -1,0 +1,25 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "BTLbro",
+    "identifier": "did:web:www.btlbro.com",
+    "documentationUrl": "https://www.btlbro.com/llms.txt"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:btlbro.com:services:marketing-zone-finder",
+      "displayName": "BTLbro marketing zone finder",
+      "type": "application/agent-card+json",
+      "url": "https://www.btlbro.com/.well-known/agent-card.json",
+      "description": "Find hyperlocal marketing activation locations and services by pin code, city, or location.",
+      "tags": ["btl", "marketing", "hyperlocal", "location-search"],
+      "capabilities": ["location_search", "marketing_zone_discovery", "campaign_enquiry"],
+      "representativeQueries": [
+        "Find BTL marketing options near a pin code",
+        "Which hyperlocal activation services are available in my city?",
+        "Help me plan a local brand activation campaign"
+      ],
+      "version": "1.0.0"
+    }
+  ]
+}

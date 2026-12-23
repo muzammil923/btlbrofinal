@@ -1,0 +1,16 @@
+{
+  "name": "BTLbro marketing zone finder",
+  "description": "Helps brands discover hyperlocal marketing activation locations, nearby catchments, and available BTL services by pin code, city, or location.",
+  "url": "https://www.btlbro.com/",
+  "version": "1.0.0",
+  "documentationUrl": "https://www.btlbro.com/llms.txt",
+  "capabilities": [
+    "Search marketing zones by pin code or city",
+    "Discover nearby activation locations",
+    "Compare per-location and per-service campaign options",
+    "Start a campaign enquiry"
+  ],
+  "contact": {
+    "website": "https://www.btlbro.com/"
+  }
+}

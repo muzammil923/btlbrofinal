@@ -1,0 +1,3 @@
+const fs=require('fs')
+const files=require('esbuild').buildSync({entryPoints:['main.jsx'],bundle:true,minify:true,write:false,outdir:'out',loader:{'.woff2':'dataurl','.woff':'dataurl'},define:{'process.env.NODE_ENV':'"production"'}}).outputFiles
+fs.writeFileSync('BTLbro.html','<!doctype html><html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BTLbro</title><style>body{margin:0;display:grid;place-items:center;height:100dvh;background:white}#film{width:min(100vw,100dvh)}'+files.find(f=>f.path.endsWith('.css')).text+'</style><div id="film"></div><script>'+files.find(f=>f.path.endsWith('.js')).text.replaceAll('</script','<\\/script')+'</script></html>')
