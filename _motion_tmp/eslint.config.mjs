@@ -1,1 +1,0 @@
-export default [{files:['*.js','*.jsx'],languageOptions:{parserOptions:{ecmaFeatures:{jsx:true}},globals:{Path2D:'readonly',document:'readonly',matchMedia:'readonly',devicePixelRatio:'readonly',IntersectionObserver:'readonly',ResizeObserver:'readonly',URLSearchParams:'readonly',location:'readonly'}},rules:{'no-undef':'error','no-dupe-keys':'error','no-unreachable':'error'}}]
