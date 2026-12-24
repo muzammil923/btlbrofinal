@@ -1,2 +1,0 @@
-import{j as r}from"./index-D8ZOvORS.js";import{r as e}from"./vendor-icons-Ccj39ehM.js";import{ax as a,R as n}from"./AccountingLedger-CDqsSXvW.js";import"./vendor-react-DIdXL3l8.js";import"./browser-BJzWpxwN.js";import"./theme-h_RsLJqN.js";function l(){const t=a(),o=new URLSearchParams(window.location.search).get("project_id");return e.useEffect(()=>{t||window.location.replace("/login")},[t]),t?r.jsx(n,{projectId:o,standalone:!0,showRecord:!1}):null}export{l as default};
-//# sourceMappingURL=PaymentDetailsPage-B3EZWMUC.js.map

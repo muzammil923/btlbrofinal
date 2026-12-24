@@ -74,7 +74,7 @@ export default function Sidebar({ staff, activeTabId, onNavigate, onLogout, coll
           <span style={s.brandMark}>B</span>
           {!mini && (
             <div>
-              <div style={s.brandName}><img src='/btlbro-logo.png' alt='BTLbro' style={{ height: 28, width: 'auto', objectFit: 'contain' }} /></div>
+              <div style={s.brandName}><img src='/btlbro-logo.png' alt='BTLbro' style={{ height: 36, width: 'auto', objectFit: 'contain' }} /></div>
               <div style={s.brandTag}>CRM Admin</div>
             </div>
           )}

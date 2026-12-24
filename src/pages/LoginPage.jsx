@@ -62,7 +62,7 @@ export default function LoginPage({ onNavigate }) {
         <div style={styles.logoRow}>
           <span style={styles.logoMark}>B</span>
           <div>
-            <img src='/btlbro-logo.png' alt='BTLbro' style={{ height: 32, width: 'auto', objectFit: 'contain' }} />
+            <img src='/btlbro-logo.png' alt='BTLbro' style={{ height: 40, width: 'auto', objectFit: 'contain' }} />
             <div style={styles.sub}>One account for customers & team</div>
           </div>
         </div>

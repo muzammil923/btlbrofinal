@@ -74,7 +74,7 @@ function LogoMark({ size = 54 }) {
 
 function Wordmark({ scale = 2.5 }) {
   return (
-    <img src="/btlbro-logo.png" alt="BTLbro" style={{ height: 26 * scale, width: "auto", objectFit: "contain" }} />
+    <img src="/btlbro-logo.png" alt="BTLbro" style={{ height: 32 * scale, width: "auto", objectFit: "contain" }} />
   );
 }
 

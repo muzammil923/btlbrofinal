@@ -165,7 +165,7 @@ export default function AdminPanel() {
           <div style={loginStyles.logo}>
             <span style={loginStyles.logoMark}>B</span>
             <div>
-              <div style={loginStyles.brand}><img src='/btlbro-logo.png' alt='BTLbro' style={{ height: 32, width: 'auto', objectFit: 'contain' }} /></div>
+              <div style={loginStyles.brand}><img src='/btlbro-logo.png' alt='BTLbro' style={{ height: 40, width: 'auto', objectFit: 'contain' }} /></div>
               <div style={loginStyles.sub}>Admin Panel</div>
             </div>
           </div>

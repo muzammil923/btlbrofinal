@@ -123,7 +123,7 @@ export default function ClientReport({ token }) {
     <div style={{ minHeight: '100vh', background: '#FAF9F7', color: c.text, fontFamily: 'Inter, system-ui, sans-serif', padding: '28px 20px 64px' }}>
       <div style={{ maxWidth: 920, margin: '0 auto', display: 'grid', gap: 18 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-          <img src='/btlbro-logo.png' alt='BTLbro' style={{ height: 32, width: 'auto', objectFit: 'contain' }} />
+          <img src='/btlbro-logo.png' alt='BTLbro' style={{ height: 40, width: 'auto', objectFit: 'contain' }} />
           <a href={report.pdf_url} target="_blank" rel="noreferrer" style={{ ...ghost, textDecoration: 'none', display: 'inline-block' }}>Download PDF</a>
         </div>
 

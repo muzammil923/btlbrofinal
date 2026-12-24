@@ -295,7 +295,7 @@ export default function IntroScreen({ onComplete }) {
             }
           >
             <div className="intro-wordmark">
-              <img src="/btlbro-logo.png" alt="BTLbro" style={{ height: 48, width: "auto", objectFit: "contain" }} />
+              <img src="/btlbro-logo.png" alt="BTLbro" style={{ height: 60, width: "auto", objectFit: "contain" }} />
             </div>
             <div className="intro-tagline">Your growth ecosystem</div>
           </div>

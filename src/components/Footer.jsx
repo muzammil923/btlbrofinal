@@ -24,7 +24,7 @@ function Logo({ dark = false }) {
         <circle cx="11" cy="11" r="2.3" fill={dark ? "#ffffff" : "#161616"} />
       </svg>
       <span className="logo-text">
-        <img src="/btlbro-logo.png" alt="BTLbro" style={{ height: 20, width: "auto", objectFit: "contain" }} />
+        <img src="/btlbro-logo.png" alt="BTLbro" style={{ height: 26, width: "auto", objectFit: "contain" }} />
         <span className="logo-tag" style={{ color: dark ? "rgba(255,255,255,.55)" : "#949494" }}>Hyperlocal marketing, simplified.</span>
       </span>
     </div>

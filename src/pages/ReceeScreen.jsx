@@ -678,7 +678,7 @@ function geoVerdict(target, coords, accuracy) {
           <div style={{ ...styles.header }}>
             <div style={styles.brandRow}>
               <span style={styles.logoMark}>B</span>
-              <img src='/btlbro-logo.png' alt='BTLbro' style={{ height: 32, width: 'auto', objectFit: 'contain' }} />
+              <img src='/btlbro-logo.png' alt='BTLbro' style={{ height: 40, width: 'auto', objectFit: 'contain' }} />
             </div>
             <button type="button" onClick={() => setShowChat(false)} style={{ background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.18)', color: '#fff', padding: '8px 12px', borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: 'pointer' }}>
               ← Back
@@ -768,7 +768,7 @@ function geoVerdict(target, coords, accuracy) {
         <div style={{ ...styles.header }}>
           <div style={styles.brandRow}>
             <span style={styles.logoMark}>B</span>
-            <img src='/btlbro-logo.png' alt='BTLbro' style={{ height: 32, width: 'auto', objectFit: 'contain' }} />
+            <img src='/btlbro-logo.png' alt='BTLbro' style={{ height: 40, width: 'auto', objectFit: 'contain' }} />
           </div>
           <button type="button" onClick={() => setChatRoom(null)} style={{ background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.18)', color: '#fff', padding: '8px 12px', borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: 'pointer' }}>
             ← Chats
@@ -886,7 +886,7 @@ function geoVerdict(target, coords, accuracy) {
       <div className="recee-header" style={styles.header}>
         <div style={styles.brandRow}>
           <span style={styles.logoMark}>B</span>
-          <img src='/btlbro-logo.png' alt='BTLbro' style={{ height: 32, width: 'auto', objectFit: 'contain' }} />
+          <img src='/btlbro-logo.png' alt='BTLbro' style={{ height: 40, width: 'auto', objectFit: 'contain' }} />
         </div>
         <div className="recee-userRow" style={styles.userRow}>
           <div style={styles.profileWrap} ref={menuRef}>

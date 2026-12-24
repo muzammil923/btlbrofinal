@@ -2387,7 +2387,7 @@ function ProposalTab({ project, proposals, reload, setNotice, setError }) {
       <div class="brand">
         <div class="mark">B</div>
         <div>
-          <div class="brand-name"><img src="/btlbro-logo.png" alt="BTLbro" style={{ height: 28, width: "auto", objectFit: "contain" }} /></div>
+          <div class="brand-name"><img src="/btlbro-logo.png" alt="BTLbro" style={{ height: 36, width: "auto", objectFit: "contain" }} /></div>
           <div class="brand-tag">Hyperlocal Marketing Agency</div>
         </div>
       </div>
@@ -2656,7 +2656,7 @@ function InvoicesTab({ project, invoices, reload, setNotice, setError, createOpe
       <div class="brand">
         <div class="mark">B</div>
         <div>
-          <div class="brand-name"><img src="/btlbro-logo.png" alt="BTLbro" style={{ height: 28, width: "auto", objectFit: "contain" }} /></div>
+          <div class="brand-name"><img src="/btlbro-logo.png" alt="BTLbro" style={{ height: 36, width: "auto", objectFit: "contain" }} /></div>
           <div class="brand-tag">Hyperlocal Marketing Agency</div>
         </div>
       </div>
@@ -2675,7 +2675,7 @@ function InvoicesTab({ project, invoices, reload, setNotice, setError, createOpe
       </div>
       <div class="block">
         <label>From</label>
-        <div class="name"><img src="/btlbro-logo.png" alt="BTLbro" style="height:24px;width:auto;object-fit:contain;" /></div>
+        <div class="name"><img src="/btlbro-logo.png" alt="BTLbro" style="height:30px;width:auto;object-fit:contain;" /></div>
         <div>Hyperlocal Marketing Agency</div>
         <div>Invoice date: ${fmtDT(inv.invoice_date || inv.created_at)}</div>
         <div>Due date: ${fmtDT(inv.due_date)}</div>

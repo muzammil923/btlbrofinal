@@ -321,7 +321,7 @@ const CustomerForm = () => {
       <header className="btl-page-header" style={styles.header}>
         <div className="btl-header-inner" style={styles.headerInner}>
           <a href="/" style={styles.logo}>
-            <img src="/btlbro-logo.png" alt="BTLbro" style={{ height: 32, width: "auto", objectFit: "contain" }} />
+            <img src="/btlbro-logo.png" alt="BTLbro" style={{ height: 40, width: "auto", objectFit: "contain" }} />
           </a>
         </div>
       </header>
