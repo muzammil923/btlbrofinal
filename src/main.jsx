@@ -3,8 +3,11 @@ import ReactDOM from "react-dom/client";
 import Navbar from "./components/Navbar.jsx";
 import { CartProvider, useCart } from "./components/CartContext.jsx";
 import App from "./pages/Landing.jsx";
-import { getUser } from "./services/shopClient.js";
+import { getToken, getUser, me } from "./services/shopClient.js";
+import CheckoutGate from "./components/CheckoutGate.jsx";
 import "./styles/responsive.css";
+import "./styles/pageContainer.css";
+import "./styles/checkoutGate.css";
 
 const AdminPanel = lazy(() => import("./pages/admin/AdminPanel.jsx"));
 const CustomerForm = lazy(() => import("./pages/CustomerForm.jsx"));
@@ -16,6 +19,7 @@ const LoginPage = lazy(() => import("./pages/LoginPage.jsx"));
 const ReceeScreen = lazy(() => import("./pages/ReceeScreen.jsx"));
 const PaymentDetailsPage = lazy(() => import("./pages/admin/PaymentDetailsPage.jsx"));
 const ClientProjectTracking = lazy(() => import("./pages/ClientProjectTracking.jsx"));
+const ClientReport = lazy(() => import("./pages/ClientReport.jsx"));
 
 function useLocation() {
   const [loc, setLoc] = useState({ path: window.location.pathname, search: window.location.search });
@@ -38,6 +42,36 @@ function Router() {
   const urlTab = new URLSearchParams(search).get("tab");
   const [activeTab, setActiveTab] = useState(urlTab || "marketing");
   const { count: cartCount, openCart } = useCart();
+  const campaignPath = path === "/checkout" || path === "/customize";
+  const [authRevision, setAuthRevision] = useState(0);
+  const [campaignAccess, setCampaignAccess] = useState(null);
+  const token = getToken();
+  const access = !token ? "required" : campaignAccess?.token === token && campaignAccess?.revision === authRevision && campaignAccess?.path === path
+    ? campaignAccess.status : "checking";
+
+  useEffect(() => {
+    const recheck = () => setAuthRevision(value => value + 1);
+    window.addEventListener("btl-auth-change", recheck);
+    window.addEventListener("btl-session-recheck", recheck);
+    window.addEventListener("storage", recheck);
+    return () => {
+      window.removeEventListener("btl-auth-change", recheck);
+      window.removeEventListener("btl-session-recheck", recheck);
+      window.removeEventListener("storage", recheck);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!campaignPath || !token) return;
+    const controller = new AbortController();
+    const update = status => {
+      if (!controller.signal.aborted) setCampaignAccess({ token, revision: authRevision, status, path });
+    };
+    me({ signal: controller.signal }).then(({ user }) => {
+      update(user?.is_team ? "staff" : user && user.is_active !== false ? "allowed" : "required");
+    }).catch(error => update(error.status === 401 ? "expired" : "unavailable"));
+    return () => controller.abort();
+  }, [path, campaignPath, token, authRevision]);
 
   useEffect(() => {
     if (urlTab) setActiveTab(urlTab);
@@ -52,6 +86,12 @@ function Router() {
     let token = "";
     try { token = decodeURIComponent(rawToken); } catch { token = rawToken; }
     return <ClientProjectTracking token={token} />;
+  }
+  if (path.startsWith("/report/")) {
+    const rawToken = path.slice("/report/".length).split("/")[0];
+    let token = "";
+    try { token = decodeURIComponent(rawToken); } catch { token = rawToken; }
+    return <ClientReport token={token} />;
   }
   if (path === "/login") {
     return <LoginPage onNavigate={handleNavigate} />;
@@ -78,7 +118,8 @@ function Router() {
     return <Dashboard onNavigate={handleNavigate} />;
   }
 
-  const hideNavbar = path === "/customize" || path === "/checkout" || path === "/shop/checkout";
+  const hideNavbar = (campaignPath && access === "allowed") || path === "/shop/checkout";
+  const campaignAction = path === "/checkout" ? "continue to checkout" : "customize your campaign";
   const page = path === "/products" ? "products" : "landing";
 
   return (
@@ -91,13 +132,18 @@ function Router() {
           cartCount={cartCount}
           onCartClick={openCart}
           onNavigate={handleNavigate}
+          campaignAuthAction={campaignPath && ["staff", "required", "expired"].includes(access) ? campaignAction : null}
+          campaignAuthStatus={access}
         />
       )}
-      {path === "/customize" && <CustomerForm />}
-      {path === "/checkout" && <QuickCheckout />}
+      {campaignPath && access !== "allowed" && (
+        <CheckoutGate status={access} action={campaignAction} onRetry={() => setAuthRevision(value => value + 1)} />
+      )}
+      {path === "/customize" && access === "allowed" && <Suspense fallback={<CheckoutGate status="checking" action={campaignAction} />}><CustomerForm /></Suspense>}
+      {path === "/checkout" && access === "allowed" && <Suspense fallback={<CheckoutGate status="checking" />}><QuickCheckout /></Suspense>}
       {path === "/products" && <ProductsPage />}
       {path === "/shop/checkout" && <ShopCheckout />}
-      {(!path || path === "/") && <App activeTab={activeTab} setActiveTab={setActiveTab} />}
+      {(!path || path === "/") && <App activeTab={activeTab} setActiveTab={setActiveTab} onNavigate={handleNavigate} />}
     </>
   );
 }

@@ -52,6 +52,15 @@ export function requireAuth(req, res, next) {
   next();
 }
 
+export function requireCustomer(req, res, next) {
+  return requireAuth(req, res, () => {
+    if (req.user.is_team || req.user.is_active === false) {
+      return res.status(403).json({ error: 'Sign in with an active customer account to continue' });
+    }
+    next();
+  });
+}
+
 function publicUser(u) {
   const base = {
     id: u.id, name: u.name, email: u.email, created_at: u.created_at,

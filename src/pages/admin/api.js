@@ -457,3 +457,61 @@ export const billPurchaseOrder = (id, payload) => api(`/api/admin/pos/${id}/bill
 export const collectFor = (kind, id, payload) =>
   api('/api/admin/payments/collect/for', { method: 'POST', body: JSON.stringify({ kind, id, ...payload }) });
 export const getMoneyFor = (kind, id) => api(`/api/admin/payments/for/${kind}/${id}`);
+
+// ---------- Unified booking & campaign workflow ----------
+export const WF_API = '/api/admin/workflow';
+const wf = (path, opts = {}) => api(`${WF_API}${path}`, opts);
+const wfPost = (path, body = {}) => wf(path, { method: 'POST', body: JSON.stringify(body) });
+
+export const getWorkflowDashboard = () => wf('/dashboard');
+export const getWorkflowBookings = (params = {}) => {
+  const qs = new URLSearchParams();
+  if (params.search) qs.set('search', params.search);
+  if (params.status) qs.set('status', params.status);
+  return wf(`/bookings${qs.toString() ? `?${qs}` : ''}`);
+};
+export const getWorkflowBooking = (key) => wf(`/bookings/${encodeURIComponent(key)}`);
+export const convertWorkflowBooking = (bookingKey) => wfPost('/bookings/convert', { booking_key: bookingKey });
+export const saveWorkflowLocations = (projectId, locations) => wf(`/projects/${projectId}/locations`, { method: 'PUT', body: JSON.stringify({ locations }) });
+export const saveWorkflowLocation = (projectId, locationId, payload) => wf(`/projects/${projectId}/locations/${locationId}`, { method: 'PUT', body: JSON.stringify(payload) });
+export const getWorkflowAssignments = (params = {}) => {
+  const qs = new URLSearchParams();
+  for (const [k, v] of Object.entries(params)) if (v != null && v !== '') qs.set(k, v);
+  return wf(`/assignments${qs.toString() ? `?${qs}` : ''}`);
+};
+export const getWorkflowWorkloads = () => wf('/assignments/workloads');
+export const getWorkflowAssignmentHistory = (projectId) => wf(`/projects/${projectId}/assignments/history`);
+export const assignWorkflowPM = (projectId, payload) => wfPost(`/projects/${projectId}/assignments/pm`, payload);
+export const assignWorkflowStaff = (projectId, payload) => wfPost(`/projects/${projectId}/assignments`, payload);
+export const updateWorkflowAssignmentStatus = (projectId, assignmentId, status) => wf(`/projects/${projectId}/assignments/${assignmentId}`, { method: 'PUT', body: JSON.stringify({ status }) });
+export const getWorkflowRecee = (projectId) => wf(`/projects/${projectId}/recee`);
+export const createWorkflowRecee = (projectId, payload) => wfPost(`/projects/${projectId}/recee`, payload);
+export const assignWorkflowRecee = (projectId, id, payload) => wfPost(`/projects/${projectId}/recee/${id}/assign`, payload);
+export const submitWorkflowRecee = (projectId, id, payload) => wfPost(`/projects/${projectId}/recee/${id}/submit`, payload);
+export const reviewWorkflowRecee = (projectId, id, payload) => wfPost(`/projects/${projectId}/recee/${id}/review`, payload);
+export const getWorkflowExecution = (projectId) => wf(`/projects/${projectId}/execution`);
+export const addWorkflowExecution = (projectId, payload) => wfPost(`/projects/${projectId}/execution`, payload);
+export const getWorkflowProof = (projectId) => wf(`/projects/${projectId}/proof`);
+export const submitWorkflowProof = (projectId, payload) => wfPost(`/projects/${projectId}/proof`, payload);
+export const reviewWorkflowProof = (projectId, proofId, payload) => wfPost(`/projects/${projectId}/proof/${proofId}/review`, payload);
+export const getWorkflowReport = (projectId) => wf(`/projects/${projectId}/report`);
+export const generateWorkflowReport = (projectId) => wfPost(`/projects/${projectId}/report/generate`);
+export const publishWorkflowReport = (projectId, payload = {}) => wfPost(`/projects/${projectId}/report/publish`, payload);
+export const getWorkflowPayments = () => wf('/payments');
+export const confirmWorkflowPayment = (payload) => wfPost('/payments/confirm', payload);
+export const processWorkflowReminders = (now) => wfPost('/payments/process-reminders', { now });
+export const getWorkflowClosure = (projectId) => wf(`/projects/${projectId}/closure`);
+export const closeWorkflowProject = (projectId) => wfPost(`/projects/${projectId}/close`);
+export const getWorkflowTeamRoles = () => wf('/team-roles');
+export const getWorkflowAudit = () => wf('/audit');
+export const uploadWorkflowEvidence = async (files) => {
+  const fd = new FormData();
+  for (const file of Array.isArray(files) ? files : [files]) fd.append('files', file);
+  const headers = {};
+  const token = getToken();
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const res = await fetch(`${WF_API}/evidence/upload`, { method: 'POST', headers, body: fd });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || 'Evidence upload failed');
+  return data;
+};

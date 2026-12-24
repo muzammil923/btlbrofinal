@@ -446,6 +446,22 @@ function loadStop(req, res) {
   return { stop, route, delivery: loaded.delivery, project: loaded.project };
 }
 
+function loadProof(req, res) {
+  const proof = dbHelpers.getProofById(req.params.id);
+  if (!proof) {
+    res.status(404).json({ error: 'Proof not found' });
+    return null;
+  }
+  const stop = dbHelpers.getStopById(proof.delivery_stop_id);
+  if (!stop) {
+    res.status(404).json({ error: 'Stop not found' });
+    return null;
+  }
+  const loaded = loadStop({ ...req, params: { ...req.params, id: stop.id } }, res);
+  if (!loaded) return null;
+  return { proof, ...loaded };
+}
+
 function resolveDriver(id) {
   if (id == null || id === '') return { driver_id: null, driver_name: '' };
   const user = dbHelpers.getUserById(Number(id));
@@ -1291,7 +1307,7 @@ router.delete('/delivery-proofs/:id', requireStaff, (req, res, next) => { const 
 
 router.delete('/delivery-stops/:id/proof', requireStaff, (req, res, next) => { const loaded = loadStop(req,res); if(!loaded) return; req.deliveryProject = loaded.project; req.loadedStop = loaded; next(); }, requireProjectDeliveryManage, (req, res) => {
   try {
-    const loaded = ensureStop(req, res);
+    const loaded = req.loadedStop;
     if (!loaded) return;
     if (!isManage(req.staff) && !isAssignedDriver(req.staff, loaded.route)) return res.status(403).json({ error: 'Not authorized to remove proof for this stop' });
     const proof = activeProof(loaded.stop.id) || dbHelpers.getProofsByStop(loaded.stop.id)[0];

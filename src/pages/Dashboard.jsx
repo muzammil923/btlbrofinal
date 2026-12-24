@@ -102,7 +102,7 @@ export default function Dashboard({ onNavigate }) {
                 <button className="auth-close" onClick={() => setAuthOpen(false)}><X size={18} /></button>
                 <div className="auth-brand">
                   <div className="auth-brand-text">
-                    <span className="auth-brand-name">BTL<span style={{ color: "#F2701D" }}>bro</span></span>
+                    <img src="/btlbro-logo.png" alt="BTLbro" style={{ height: 32, width: "auto", objectFit: "contain" }} />
                   </div>
                 </div>
                 <h2 className="auth-title">{authTab === "signin" ? "Welcome back" : "Create your account"}</h2>

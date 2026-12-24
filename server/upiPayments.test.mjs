@@ -28,7 +28,7 @@ const dbSource = fs.readFileSync(path.join(__dirname, 'db.js'), 'utf8')
   .replace(`path.join(__dirname, 'data')`, `path.join(__dirname, 'test-data')`);
 fs.writeFileSync(path.join(tmpDir, 'db.js'), dbSource);
 
-for (const f of ['services/upi.js', 'services/payu.js', 'middleware/staffAuth.js', 'routes/upiPayments.js', 'routes/checkout.js', 'routes/settings.js']) {
+for (const f of ['services/upi.js', 'services/payu.js', 'services/permissions.js', 'services/bookingInventory.js', 'services/catchmentCatalog.js', 'middleware/staffAuth.js', 'routes/upiPayments.js', 'routes/checkout.js', 'routes/settings.js', 'routes/auth.js']) {
   fs.copyFileSync(path.join(__dirname, f), path.join(tmpDir, f));
 }
 
@@ -277,22 +277,32 @@ check('every tile field the UI reads is present',
   ['in_paid', 'in_pending', 'out_paid', 'out_pending'].every(k => typeof body[k] === 'number'),
   JSON.stringify(Object.keys(body)));
 
-// == Test 12: public checkout — the server owns the amount ==
-// The customer is not signed in and the browser is not trusted. These assert
+// == Test 12: customer checkout — the server owns the amount ==
+// The customer is signed in, but the browser is not trusted. These assert
 // the two things that protect the booking price: the charged amount is derived
 // from admin settings, and a lead is recorded even when the rail is dead.
 console.log('\n== Test 12: checkout charges the settings amount, not the client\'s ==');
 
+db.data.users.push({ id: 9901, email: 'customer@test.local', is_team: false, is_active: true });
+db.data.sessions.push({ token: 'tok_checkout_customer', user_id: 9901, expires_at: new Date(Date.now() + 864e5).toISOString() });
+const guestPay = await fetch(`${root}/api/checkout/pay`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+check('guest cannot initiate checkout payment', guestPay.status === 401);
+db.data.sessions.push({ token: 'tok_expired_customer', user_id: 9901, expires_at: new Date(Date.now() - 1000).toISOString() });
+for (const [label, token, status] of [['Super Admin', tokens.super_admin, 403], ['expired customer', 'tok_expired_customer', 401]]) {
+  const response = await fetch(`${root}/api/checkout/pay`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: '{}' });
+  check(`${label} cannot initiate a customer booking`, response.status === status);
+}
+
 async function pay(body) {
   const res = await fetch(`${root}/api/checkout/pay`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer tok_checkout_customer' },
     body: JSON.stringify({ selections: CART, duration_months: 1, ...body }),
   });
   return { status: res.status, body: await res.json() };
 }
 
 // A cart the server can price: one location, one real service off the sheet.
-const CART = [{ name: 'Prestige Kingfisher Tower', type: 'apartments', services: ['digital promotion'] }];
+const CART = [{ locationId: '1', categoryId: 'residential_communities', services: ['digital promotion'] }];
 // digital_promotion 3000 + 10% agency fee (300) = 3300 + 18% GST (594) = 3894
 const SERVER_QUOTE = 3894;
 
@@ -307,7 +317,7 @@ let r = await pay({
   businessName: "Asha's Cafe", contactName: 'Asha Rao', phone: '9876543210', email: 'asha@example.com',
   paymentChoice: 'booking', amountPaid: 1, invoice: { total: 99999 },
 });
-check('checkout 200 without a session', r.status === 200, String(r.status));
+check('checkout 200 with a customer session', r.status === 200, String(r.status));
 check('charges the settings amount, ignoring amountPaid: 1', r.body.amount === 1750, String(r.body.amount));
 check('ignores a client-inflated invoice for a booking', r.body.amount !== 99999, String(r.body.amount));
 check('lead was created', dbHelpers.getLeads().length === leadsBefore + 1);
@@ -364,13 +374,26 @@ check('status poll reports awaiting', poll.status === 'awaiting', poll.status);
 // A location with no sheet row is a gap in OUR pricing data, not something the
 // customer did wrong. It must still be payable, on the booking amount, and the
 // gap has to be recorded so the recee team can price it and bill the balance.
-console.log('\n== Test 12b: an unpriced location is still payable ==');
+console.log('\n== Test 12b: only verified inventory can be booked ==');
+const { rememberNearbyLocation, validateBookingSelections } = await import(pathToFileURL(path.join(tmpDir, 'services/bookingInventory.js')));
+for (const [label, selections] of [
+  ['empty selection', []],
+  ['search origin', [{ locationId: 'searched_center', categoryId: 'residential_communities' }]],
+  ['unknown inventory', [{ locationId: 'nearby_invented', categoryId: 'residential_communities' }]],
+  ['category mismatch', [{ locationId: '1', categoryId: 'parks_public_spaces' }]],
+  ['duplicate location', [...CART, ...CART]],
+]) {
+  let rejected = false;
+  try { validateBookingSelections(selections); } catch (error) { rejected = error.status === 400; }
+  check(`booking validator rejects ${label}`, rejected);
+}
+const nearbyId = rememberNearbyLocation({ place_id: 'test-place', name: 'Verified on-request building', lat: 12.97, lng: 77.59 }, 'apartments');
 r = await pay({
   businessName: 'Unpriced Tower Co', contactName: 'Ravi Iyer', phone: '9812345678', email: 'ravi@example.com',
   paymentChoice: 'booking',
-  selections: [{ name: 'Some Building We Never Synced', type: 'apartments', services: ['digital promotion'] }],
+  selections: [{ locationId: nearbyId, categoryId: 'residential_communities', services: ['digital promotion'] }],
 });
-check('checkout is NOT rejected for a missing sheet row', r.status === 200, `${r.status}: ${JSON.stringify(r.body).slice(0, 140)}`);
+check('a provider-verified on-request location can be booked', r.status === 200, `${r.status}: ${JSON.stringify(r.body).slice(0, 140)}`);
 check('it is charged the booking amount', r.body.amount === 1750, String(r.body.amount));
 const unpricedLead = dbHelpers.getLeadById(r.body.lead_id);
 check('the gap is recorded on the lead', Array.isArray(unpricedLead?.unpricedLocations) && unpricedLead.unpricedLocations.length === 1, JSON.stringify(unpricedLead?.unpricedLocations));
@@ -400,7 +423,7 @@ console.log('\n== a receed 0 price means not available, not free ==');
   const z = await pay({
     contactName: 'Zero Test', phone: '9876500099', paymentChoice: 'booking',
     invoice: { total: 1 },
-    selections: [{ name: 'Zero Priced Tower', type: 'apartments', services: ['digital promotion'] }],
+    selections: [{ locationId: '2', categoryId: 'residential_communities', services: ['digital promotion'] }],
   });
   check('a 0-priced service can be selected without erroring', z.status === 200, JSON.stringify(z.body).slice(0, 120));
   check('and it contributes nothing to the quote', z.body.quoted_total === 0, String(z.body.quoted_total));
@@ -410,7 +433,7 @@ console.log('\n== a receed 0 price means not available, not free ==');
   const z2 = await pay({
     contactName: 'Zero Test 2', phone: '9876500098', paymentChoice: 'booking',
     invoice: { total: 1 },
-    selections: [{ name: 'Zero Priced Tower', type: 'apartments', services: ['lift promotion'] }],
+    selections: [{ locationId: '2', categoryId: 'residential_communities', services: ['lift promotion'] }],
   });
   // 4000 + 10% (400) = 4400 + 18% (792) = 5192
   check('a priced service on the same row prices normally', z2.body.quoted_total === 5192, String(z2.body.quoted_total));

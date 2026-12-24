@@ -1,4 +1,7 @@
-import React, { useState, useEffect, useCallback, useRef } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import { customerJsonHeaders } from "../services/shopClient.js";
+import { catchmentIdForType, catchmentLabelForId } from "../config/catchments";
+import CheckoutGate from "../components/CheckoutGate.jsx";
 import {
   MapPin,
   Target,
@@ -18,7 +21,6 @@ import {
   X,
 } from "lucide-react";
 
-const DRIVE_API = "/api/locations";
 
 // Campaigns are billed for a single month. The duration picker was removed, so
 // this is fixed rather than user-chosen. The server clamps duration_months to
@@ -87,20 +89,25 @@ function servicesOf(loc) {
 
 const QuickCheckout = () => {
   const params = new URLSearchParams(window.location.search);
-  const locationCountParam = parseInt(params.get("count")) || 0;
-  const categoriesParam = params.get("categories") || params.get("category") || "Apartments";
-  const categoryList = categoriesParam.split(",");
-  const category = categoryList.join(", ");
+  const urlLocations = params.get('locations')?.split(',') || [];
+  const urlCategories = params.get('categories')?.split(',') || [];
 
   // Checkout handoff data from the MarketingTool selection (sessionStorage —
   // temporary, auto-deleted when the tab closes; never persistent data)
   const [localCheckoutData] = useState(() => {
     try {
-      return JSON.parse(sessionStorage.getItem("btl_checkout_data") || "[]");
+      const rows = JSON.parse(sessionStorage.getItem("btl_checkout_data") || "[]");
+      return Array.isArray(rows) ? rows : [];
     } catch { return []; }
   });
   const [pincode] = useState(() => sessionStorage.getItem("btl_checkout_pincode") || "");
-  // findDriveRecord retained for name-based fallback lookups (not pricing)
+  const [checkoutContext] = useState(() => {
+    try { return JSON.parse(sessionStorage.getItem('btl_checkout_context') || '{}') || {}; } catch { return {}; }
+  });
+  const draftKey = `btl_campaign_draft:${localCheckoutData.map(location => location?.id).join(',')}`;
+  const [draft] = useState(() => {
+    try { return JSON.parse(sessionStorage.getItem(draftKey) || '{}') || {}; } catch { return {}; }
+  });
 
   // Admin pricing settings from the server DB
   const [settings, setSettings] = useState({ per_location_price: 0, agency_fee: 10, min_booking: 999 });
@@ -126,16 +133,12 @@ const QuickCheckout = () => {
       .catch(() => {});
   }, []);
 
-  // Drive-synced data fallback
-  const [driveRecords, setDriveRecords] = useState([]);
-  const [driveLoading, setDriveLoading] = useState(false);
-  const [dataSource, setDataSource] = useState("local");
-
   // Promotion selections per location (in-memory only, not persisted).
   // Service ticks carried over from the MarketingTool table are applied here,
   // so checkout starts with exactly what the user picked (priced services are
   // pre-selected; anything unticked there starts unticked here).
   const [locPromoSelections, setLocPromoSelections] = useState(() => {
+    if (draft.services) return draft.services;
     try {
       const saved = JSON.parse(sessionStorage.getItem("btl_checkout_data") || "[]");
       const init = {};
@@ -151,12 +154,13 @@ const QuickCheckout = () => {
 
   // If user came from MarketingTool with selections, show ONLY those exact apartments.
   // Stale junk selections (stray sheet rows saved as "Record 18") are dropped.
-  const cleanedLocalData = localCheckoutData.filter(
-    (l) => String(l.fullName || l.name || '').trim() && !/^Record \d+$/i.test(String(l.name || ''))
-  );
-  const hasSelections = cleanedLocalData.length > 0;
-  const checkoutData = hasSelections ? cleanedLocalData : driveRecords;
-  const locationCount = locationCountParam || checkoutData.length;
+  const cleanedLocalData = localCheckoutData.filter(l => l && !l.isCenter && l.id != null && l.id !== 'searched_center' && catchmentIdForType(l.type) && String(l.fullName || l.name || '').trim());
+  const selectedCategoryIds = [...new Set(cleanedLocalData.map(l => catchmentIdForType(l.type)))];
+  const category = selectedCategoryIds.map(catchmentLabelForId).join(', ');
+  const validHandoff = (!urlLocations.length || (urlLocations.length === cleanedLocalData.length && new Set(urlLocations).size === urlLocations.length && urlLocations.every(id => cleanedLocalData.some(row => String(row.id) === id)))) &&
+    (!urlCategories.length || (urlCategories.length === selectedCategoryIds.length && new Set(urlCategories).size === urlCategories.length && urlCategories.every(id => selectedCategoryIds.includes(id))));
+  const checkoutData = validHandoff ? cleanedLocalData : [];
+  const locationCount = checkoutData.length;
 
   // Toggle a promotion for a specific location
   function togglePromo(locId, promoKey) {
@@ -166,69 +170,14 @@ const QuickCheckout = () => {
     });
   }
 
-  // Fetch Drive data from API as fresh source
-  const fetchDriveData = useCallback(async () => {
-    setDriveLoading(true);
-    try {
-      const filesRes = await fetch(`${DRIVE_API}/files`);
-      const filesData = await filesRes.json();
-      const allRecords = [];
-      for (const file of (filesData.files || [])) {
-        if (file.records_count > 0) {
-          try {
-            const dataRes = await fetch(`${DRIVE_API}/data/${file.id}?limit=1000`);
-            const dataResult = await dataRes.json();
-            for (const record of (dataResult.records || [])) {
-              const d = record.data || record;
-              // Skip junk rows from the sheet (empty name / stray rows)
-              if (!String(d.name ?? '').trim()) continue;
-              allRecords.push({
-                id: record.id,
-                name: d.name || "",
-                fullName: d.name || "",
-                type: d.type || file.file_type || "Unknown",
-                lat: parseFloat(d.lat) || 0,
-                lng: parseFloat(d.lng) || 0,
-                address: d.address || "",
-                zone: d.zone || "",
-                city: d.city || "",
-                promotions: {},
-                // Dynamic catchment services from the sheet tab: { "notice board": 3000, … }
-                services: d.services && typeof d.services === "object" ? d.services : null,
-                // Legacy flat promo columns (older single-tab sheets)
-                digital_promotion: toNum(d.digital_promotion),
-                lift_promotion: toNum(d.lift_promotion),
-                stall_space: toNum(d.stall_space),
-                digital_screen: toNum(d.digital_screen),
-                notice_board: toNum(d.notice_board),
-              });
-            }
-          } catch (e) { /* skip file */ }
-        }
-      }
-      setDriveRecords(allRecords);
-
-      // Switch to Drive mode when no local data
-      if (localCheckoutData.length === 0 && allRecords.length > 0) {
-        setDataSource("drive");
-        // Do NOT auto-select — let user pick only what they need
-      }
-    } catch (err) { /* API not available */ }
-    setDriveLoading(false);
-  }, [localCheckoutData.length]);
-
-  useEffect(() => {
-    fetchDriveData();
-  }, [fetchDriveData]);
-
-  const [step, setStep] = useState(1);
-  const [formData, setFormData] = useState({
+  const [step, setStep] = useState(draft.step === 2 ? 2 : 1);
+  const [formData, setFormData] = useState(draft.form || {
     name: "",
     email: "",
     phone: "",
     business: "",
   });
-  const [paymentMethod, setPaymentMethod] = useState("upi");
+  const [paymentMethod, setPaymentMethod] = useState(draft.paymentMethod || "upi");
   const [isProcessing, setIsProcessing] = useState(false);
   const [formErrors, setFormErrors] = useState({});
   const [touched, setTouched] = useState({});
@@ -243,48 +192,28 @@ const QuickCheckout = () => {
   const settledRef = useRef(false);
   const [statusCheckDead, setStatusCheckDead] = useState(false);
   const qrDataUrl = useQrDataUrl(session?.intentUri || "");
+  useEffect(() => {
+    if (!locationCount) return;
+    if (step === 3) sessionStorage.removeItem(draftKey);
+    else sessionStorage.setItem(draftKey, JSON.stringify({ step, form: formData, services: locPromoSelections, paymentMethod }));
+  }, [draftKey, locationCount, step, formData, locPromoSelections, paymentMethod]);
 
   // Load Razorpay checkout script (lightweight, no-op if unused)
   useEffect(() => {
-    if (!document.getElementById('razorpay-script')) {
+    if (razorpayConfig.enabled && locationCount && !document.getElementById('razorpay-script')) {
       const script = document.createElement('script');
       script.id = 'razorpay-script';
       script.src = 'https://checkout.razorpay.com/v1/checkout.js';
       script.async = true;
       document.body.appendChild(script);
     }
-  }, []);
-
-  // When using Drive data with real sheet prices, no extra per-location cost
-  // Drive mode: only when user explicitly clicked "Use Latest Drive Data"
-  // When coming from MarketingTool: show only selected apartments with real prices
-  const dataSourceIsDrive = dataSource === 'drive' && !hasSelections;
-
-  // Find matching Drive record — by id first (exact), then by name
-  function findDriveRecord(loc) {
-    return findDriveRecordSync(loc, driveRecords);
-  }
-
-  // Find matching Drive record: exact id match first, then name match
-  function findDriveRecordSync(loc, records) {
-    if (!loc || !records || !records.length) return null;
-    if (loc.id != null) {
-      const byId = records.find((r) => r.id === loc.id);
-      if (byId) return byId;
-    }
-    const n = String(loc.name || loc.fullName || '').toLowerCase().trim();
-    if (!n) return null;
-    return records.find((r) => {
-      const rn = (r.name || '').toLowerCase().trim();
-      return rn === n || n.includes(rn) || rn.includes(n);
-    });
-  }
+  }, [razorpayConfig.enabled, locationCount]);
 
   // Base per-location fee: only what the admin explicitly set — no hidden default
   const perLocationSetting = settings.per_location_price;
   // Selections priced from the sheet don't pay a separate base location fee
   const selectionHasSheetPrices = checkoutData.some((loc) => servicesOf(loc).some((s) => s.price > 0));
-  const perLocation = dataSourceIsDrive || selectionHasSheetPrices ? 0 : perLocationSetting;
+  const perLocation = selectionHasSheetPrices ? 0 : perLocationSetting;
   const locationCost = perLocation * locationCount * CAMPAIGN_MONTHS;
 
   let promoCost = 0;
@@ -391,6 +320,7 @@ const QuickCheckout = () => {
   }
 
   function handlePay() {
+    if (!locationCount || isProcessing) return;
     setIsProcessing(true);
 
     const payAmount = advancePayment;   // booking only — the balance is collected later
@@ -399,10 +329,13 @@ const QuickCheckout = () => {
     if (razorpayConfig.enabled && razorpayConfig.key_id) {
       fetch('/api/payments/create-order', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ amount: payAmount, currency: 'INR' }),
+        headers: customerJsonHeaders(),
+        body: JSON.stringify({ amount: payAmount, currency: 'INR', selections: buildLeadPayload().selections }),
       })
-        .then(r => r.json())
+        .then(async r => {
+          if (r.status === 401) window.dispatchEvent(new Event('btl-session-recheck'));
+          return r.json();
+        })
         .then(orderData => {
           if (orderData.error) throw new Error(orderData.error);
 
@@ -420,9 +353,12 @@ const QuickCheckout = () => {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(response),
               })
-                .then(r => r.json())
-                .then(() => finishWithRazorpay(response.razorpay_payment_id))
-                .catch(() => finishWithRazorpay(response.razorpay_payment_id));
+                .then(async r => {
+                  const verification = await r.json();
+                  if (!r.ok || !verification.verified) throw new Error(verification.error || 'Payment verification is pending.');
+                  await finishWithRazorpay(response.razorpay_payment_id);
+                })
+                .catch(error => setCheckoutError(error.message));
             },
             prefill: { name: formData.name, email: formData.email, contact: formData.phone },
             theme: { color: '#F2701D' },
@@ -430,9 +366,9 @@ const QuickCheckout = () => {
           rzp.open();
           setIsProcessing(false);
         })
-        .catch(() => {
+        .catch((error) => {
           setIsProcessing(false);
-          setCheckoutError("We couldn't start the payment. Please try again.");
+          setCheckoutError(error.message || "We couldn't start the payment. Please try again.");
         });
       return;
     }
@@ -443,10 +379,13 @@ const QuickCheckout = () => {
     setCheckoutError("");
     fetch('/api/checkout/pay', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: customerJsonHeaders(),
       body: JSON.stringify(buildLeadPayload()),
     })
-      .then((r) => r.json().then((d) => ({ ok: r.ok, d })))
+      .then((r) => {
+        if (r.status === 401) window.dispatchEvent(new Event('btl-session-recheck'));
+        return r.json().then((d) => ({ ok: r.ok, d }));
+      })
       .then(({ ok, d }) => {
         if (!ok) throw new Error(d?.error || 'Payment could not be started');
         setSession({
@@ -584,7 +523,7 @@ const QuickCheckout = () => {
       phone: formData.phone,
       category,
       locations: locationCount.toString(),
-      radius: "5",
+      radius: String(checkoutContext.radius || 5),
       pincode: pincode || "N/A",
       zone: "",
       duration: `${CAMPAIGN_MONTHS} month${CAMPAIGN_MONTHS > 1 ? 's' : ''}`,
@@ -612,8 +551,8 @@ const QuickCheckout = () => {
         const locId = loc.id || loc.name;
         const sel = locPromoSelections[locId] || {};
         return {
-          name: loc.fullName || loc.name,
-          type: loc.type,
+          locationId: String(loc.id),
+          categoryId: catchmentIdForType(loc.type),
           services: servicesOf(loc).filter((svc) => sel[svc.key] === true).map((svc) => svc.key),
         };
       }),
@@ -623,16 +562,21 @@ const QuickCheckout = () => {
   }
 
   // Razorpay path: the lead is still created, tagged with the gateway's id.
-  function finishWithRazorpay(paymentId) {
+  async function finishWithRazorpay(paymentId) {
     const lead = { ...buildLeadPayload(), amountPaid: advancePayment, razorpay_payment_id: paymentId };
-    fetch('/api/leads', {
+    const response = await fetch('/api/leads', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: customerJsonHeaders(),
       body: JSON.stringify(lead),
-    }).catch(() => {});
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Your booking could not be saved.');
+    setSession({ status: 'paid', amount: advancePayment, reference: paymentId });
     setIsProcessing(false);
     setStep(3);
   }
+
+  if (!locationCount) return <CheckoutGate status="empty" />;
 
   return (
     <div className="checkout-page" style={styles.page}>
@@ -688,7 +632,7 @@ const QuickCheckout = () => {
                 <Target size={28} color="#F2701D" className="co-intro-icon" />
                 <div style={{ minWidth: 0 }}>
                   <h1 style={styles.title} className="co-title">Quick Checkout</h1>
-                  <p style={styles.subtitle} className="co-sub">{locationCount} {category} location{locationCount === 1 ? "" : "s"} {dataSourceIsDrive ? 'available' : 'selected'} {pincode ? `· Pincode: ${pincode}` : ''}</p>
+                  <p style={styles.subtitle} className="co-sub">{locationCount} {category} location{locationCount === 1 ? "" : "s"} selected{pincode ? ` · Search origin: ${pincode}` : ''}{checkoutContext.radius ? ` · ${checkoutContext.radius} km radius` : ''}</p>
                 </div>
               </div>
 
@@ -1004,7 +948,7 @@ const QuickCheckout = () => {
 
           {/* ===== STEP 3: SUCCESS ===== */}
           {step === 3 && (
-            <div style={{ ...styles.card, textAlign: "center" }}>
+            <div className="checkout-card" style={{ ...styles.card, textAlign: "center" }}>
               <div style={{ width: 80, height: 80, borderRadius: "50%", background: "#dcfce7", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 20px" }}>
                 <CheckCircle size={40} color="#16a34a" />
               </div>
@@ -1025,7 +969,7 @@ const QuickCheckout = () => {
                 )}
               </p>
               <div style={{ display: 'inline-block', padding: '10px 14px', background: '#FFF4EC', border: '1px solid #FCD9BD', borderRadius: 10, marginBottom: 16, textAlign: 'left' }}>
-                <div style={{ fontSize: 12, color: '#5A5A5A' }}><strong style={{ color: '#161616' }}>Reference:</strong> {session?.reference || `BTLB-${new Date().getFullYear()}-${String(Date.now()).slice(-5)}`}</div>
+                {(session?.reference || session?.leadId) && <div style={{ fontSize: 12, color: '#5A5A5A' }}><strong style={{ color: '#161616' }}>Reference:</strong> {session.reference || `Enquiry #${session.leadId}`}</div>}
                 <div style={{ fontSize: 12, color: '#5A5A5A', marginTop: 4 }}><strong style={{ color: '#161616' }}>Status:</strong> {session?.status === 'paid' ? 'Confirmation Call Pending' : 'New Enquiry'}</div>
                 <div style={{ fontSize: 12, color: '#5A5A5A', marginTop: 4 }}><strong style={{ color: '#161616' }}>Indicative estimate:</strong> Rs 35,000 - Rs 55,000 (final after confirmation call)</div>
               </div>

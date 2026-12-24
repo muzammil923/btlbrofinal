@@ -47,6 +47,7 @@ export default function Sidebar({ staff, activeTabId, onNavigate, onLogout, coll
     { id: 'brands',    label: 'Brands',    icon: Building2,       feature: 'brands' },
     { id: 'categories',label: 'Categories',icon: Tags,            feature: 'categories' },
     { id: 'projects',  label: 'Projects',  icon: FolderKanban,    feature: 'projects' },
+    { id: 'workflow',  label: 'Project Console', icon: ClipboardList, feature: 'projects' },
     { id: 'team',      label: 'Team',      icon: Users,           feature: 'team' },
     { id: 'locations', label: 'Locations', icon: MapPin,          feature: 'locations' },
     { id: 'website',   label: 'Website',   icon: Globe,           feature: 'website' },
@@ -73,7 +74,7 @@ export default function Sidebar({ staff, activeTabId, onNavigate, onLogout, coll
           <span style={s.brandMark}>B</span>
           {!mini && (
             <div>
-              <div style={s.brandName}>BTL<span style={{ color: '#FF7518' }}>bro</span></div>
+              <div style={s.brandName}><img src='/btlbro-logo.png' alt='BTLbro' style={{ height: 28, width: 'auto', objectFit: 'contain' }} /></div>
               <div style={s.brandTag}>CRM Admin</div>
             </div>
           )}

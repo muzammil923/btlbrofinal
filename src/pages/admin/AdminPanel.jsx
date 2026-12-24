@@ -28,12 +28,13 @@ import VendorsTab from './tabs/VendorsTab.jsx';
 import BrandsTab from './tabs/BrandsTab.jsx';
 import CategoriesTab from './tabs/CategoriesTab.jsx';
 import ProjectsTab from './tabs/ProjectsTab.jsx';
+import WorkflowConsole from './tabs/workflow/Console.jsx';
 
 
 const NAV_LABELS = {
   dashboard: 'Dashboard', orders: 'Orders', payments: 'Payments', leads: 'Leads', chat: 'Team Chat', whatsapp: 'WhatsApp',
   accounts: 'Accounts', vendors: 'Vendors', brands: 'Brands', categories: 'Categories', projects: 'Projects',
-  team: 'Team', locations: 'Locations', website: 'Website',
+  workflow: 'Project Console', team: 'Team', locations: 'Locations', website: 'Website',
   uploads: 'Uploads', drive: 'Google Drive', analytics: 'Analytics', surveys: 'Site Surveys',
   settings: 'Settings',
 };
@@ -47,7 +48,7 @@ const NAV_SUBTITLES = {
 const TAB_FEATURE = {
   dashboard: 'dashboard', orders: 'orders', payments: 'payments', leads: 'leads', chat: 'team_chat',
   whatsapp: 'whatsapp', accounts: 'accounts', vendors: 'vendors', brands: 'brands', categories: 'categories',
-  projects: 'projects', team: 'team', locations: 'locations', website: 'website', uploads: 'uploads',
+  projects: 'projects', workflow: 'projects', team: 'team', locations: 'locations', website: 'website', uploads: 'uploads',
   drive: 'google_drive', analytics: 'analytics', surveys: 'site_surveys', settings: 'settings',
 };
 
@@ -124,7 +125,7 @@ export default function AdminPanel() {
 
   // Compute allowed tabs from per-member feature permissions (role defaults + overrides).
   const canAccess = (id) => hasFeature(staff, TAB_FEATURE[id] || id);
-  const allowedTabs = ['dashboard', 'orders', 'payments', 'leads', 'chat', 'whatsapp', 'accounts', 'vendors', 'brands', 'categories', 'projects', 'team', 'locations', 'website', 'uploads', 'drive', 'analytics', 'surveys', 'settings']
+  const allowedTabs = ['dashboard', 'orders', 'payments', 'leads', 'chat', 'whatsapp', 'accounts', 'vendors', 'brands', 'categories', 'projects', 'workflow', 'team', 'locations', 'website', 'uploads', 'drive', 'analytics', 'surveys', 'settings']
     .filter(canAccess);
   const activeTabId = tab === 'data' ? 'locations' : (allowedTabs.includes(tab) ? tab : (allowedTabs[0] || 'dashboard'));
 
@@ -164,7 +165,7 @@ export default function AdminPanel() {
           <div style={loginStyles.logo}>
             <span style={loginStyles.logoMark}>B</span>
             <div>
-              <div style={loginStyles.brand}>BTL<span style={{ color: '#FF7518' }}>bro</span></div>
+              <div style={loginStyles.brand}><img src='/btlbro-logo.png' alt='BTLbro' style={{ height: 32, width: 'auto', objectFit: 'contain' }} /></div>
               <div style={loginStyles.sub}>Admin Panel</div>
             </div>
           </div>
@@ -202,6 +203,7 @@ export default function AdminPanel() {
       case 'brands':      return <BrandsTab />;
       case 'categories':  return <CategoriesTab />;
       case 'projects':    return <ProjectsTab onHeaderActions={setTopbarActions} onNavigate={changeTab} />;
+      case 'workflow':    return <WorkflowConsole staff={staff} />;
 
       case 'team':       return <TeamTab />;
       case 'locations':  return <LocationsTab initialView={tab === 'data' ? 'data' : 'catchments'} allowData={hasFeature(staff, 'website') || hasFeature(staff, 'uploads') || ['super_admin','manager','bdm','ops_manager','ops_executive','bd_executive'].includes(staff?.role || '')} />;

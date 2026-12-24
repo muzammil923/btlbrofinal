@@ -8,7 +8,7 @@ import { dbHelpers } from '../db.js';
 import { queueGoogleSurface, flushGoogleSoon } from './sheetBackfill.js';
 
 // Reverse of frontend getTypeFromGoogleTypes — map google types to our type key
-function getTypeFromGoogleTypes(types) {
+export function getTypeFromGoogleTypes(types) {
   const t = (types || []).join(' ').toLowerCase();
   if (t.includes('apartment')) return 'apartments';
   if (t.includes('cafe') || t.includes('coffee')) return 'cafes';

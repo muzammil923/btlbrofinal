@@ -1,2 +1,0 @@
-import{j as e}from"./index-DBOL2nc4.js";import{r}from"./vendor-icons-gI_Bd12s.js";import{aH as a,_ as n}from"./AccountingLedger-CnKpN4bL.js";import"./vendor-react-Db81ijDJ.js";import"./browser-BJzWpxwN.js";function p(){const t=a(),o=new URLSearchParams(window.location.search).get("project_id");return r.useEffect(()=>{t||window.location.replace("/login")},[t]),t?e.jsx(n,{projectId:o,standalone:!0,showRecord:!1}):null}export{p as default};
-//# sourceMappingURL=PaymentDetailsPage-CSk4JCCc.js.map

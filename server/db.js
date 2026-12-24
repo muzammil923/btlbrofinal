@@ -40,6 +40,14 @@ const defaultData = {
   payment_audit: [],
   project_team: [],
   leads: [],
+  booking_locations: [],
+  booking_assignments: [],
+  booking_recee: [],
+  execution_updates: [],
+  proof_of_work: [],
+  campaign_reports: [],
+  audit_log: [],
+  payment_reminders: [],
   companies: [],
   conversations: [],
   team_messages: [],
@@ -1562,6 +1570,48 @@ getUserByEmail(email) {
   getProjects() {
     return (db.data.projects || []).filter((p) => !p.is_parent).slice().sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
   },
+  addAuditLog(entry) {
+    if (!db.data.audit_log) db.data.audit_log = [];
+    const row = { id: Math.max(0, ...db.data.audit_log.map(x=>x.id||0)) + 1, at: new Date().toISOString(), ...entry };
+    db.data.audit_log.push(row); return row;
+  },
+  getAuditLog(filter={}) {
+    let rows = (db.data.audit_log||[]).slice().reverse();
+    if (filter.project_id != null) rows = rows.filter(r=>Number(r.project_id)===Number(filter.project_id));
+    if (filter.booking_id != null) rows = rows.filter(r=>String(r.booking_id)===String(filter.booking_id));
+    return rows;
+  },
+  getBookingLocations(projectId) { return (db.data.booking_locations||[]).filter(r=>Number(r.project_id)===Number(projectId)); },
+  upsertBookingLocations(projectId, locations=[]) {
+    if (!db.data.booking_locations) db.data.booking_locations=[];
+    db.data.booking_locations = db.data.booking_locations.filter(r=>Number(r.project_id)!==Number(projectId));
+    const now=new Date().toISOString();
+    for (const loc of locations) {
+      const id=Math.max(0,...db.data.booking_locations.map(x=>x.id||0))+1;
+      db.data.booking_locations.push({ id, project_id:Number(projectId), status: loc.status||'planned', created_at:now, updated_at:now, ...loc });
+    }
+    return this.getBookingLocations(projectId);
+  },
+  updateBookingLocation(projectId, locId, updates) {
+    const row=(db.data.booking_locations||[]).find(r=>Number(r.project_id)===Number(projectId)&&Number(r.id)===Number(locId));
+    if (!row) return null; Object.assign(row, updates, {updated_at:new Date().toISOString()}); return row;
+  },
+  getAssignments(projectId) { return (db.data.booking_assignments||[]).filter(r=>Number(r.project_id)===Number(projectId)); },
+  addAssignment(data) { if(!db.data.booking_assignments) db.data.booking_assignments=[]; const row={id:Math.max(0,...db.data.booking_assignments.map(x=>x.id||0))+1, created_at:new Date().toISOString(), ...data}; db.data.booking_assignments.push(row); return row; },
+  getReceeItems(projectId) { return (db.data.booking_recee||[]).filter(r=>Number(r.project_id)===Number(projectId)); },
+  addReceeItem(data) { if(!db.data.booking_recee) db.data.booking_recee=[]; const row={id:Math.max(0,...db.data.booking_recee.map(x=>x.id||0))+1,status:data.status||'pending_assignment', created_at:new Date().toISOString(), updated_at:new Date().toISOString(), ...data}; db.data.booking_recee.push(row); return row; },
+  updateReceeItem(projectId, id, updates) { const row=(db.data.booking_recee||[]).find(r=>Number(r.project_id)===Number(projectId)&&Number(r.id)===Number(id)); if(!row) return null; Object.assign(row, updates,{updated_at:new Date().toISOString()}); return row; },
+  getExecutionUpdates(projectId) { return (db.data.execution_updates||[]).filter(r=>Number(r.project_id)===Number(projectId)).sort((a,b)=>new Date(a.created_at)-new Date(b.created_at)); },
+  addExecutionUpdate(data) { if(!db.data.execution_updates) db.data.execution_updates=[]; const row={id:Math.max(0,...db.data.execution_updates.map(x=>x.id||0))+1, created_at:new Date().toISOString(), ...data}; db.data.execution_updates.push(row); return row; },
+  getProofItems(projectId) { return (db.data.proof_of_work||[]).filter(r=>Number(r.project_id)===Number(projectId)).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)); },
+  addProofItem(data) { if(!db.data.proof_of_work) db.data.proof_of_work=[]; const row={id:Math.max(0,...db.data.proof_of_work.map(x=>x.id||0))+1,status:data.status||'submitted', created_at:new Date().toISOString(), updated_at:new Date().toISOString(), ...data}; db.data.proof_of_work.push(row); return row; },
+  updateProofItem(projectId, id, updates) { const row=(db.data.proof_of_work||[]).find(r=>Number(r.project_id)===Number(projectId)&&Number(r.id)===Number(id)); if(!row) return null; Object.assign(row, updates,{updated_at:new Date().toISOString()}); return row; },
+  getCampaignReport(projectId) { return (db.data.campaign_reports||[]).find(r=>Number(r.project_id)===Number(projectId)) || null; },
+  upsertCampaignReport(projectId, updates) { if(!db.data.campaign_reports) db.data.campaign_reports=[]; let row=this.getCampaignReport(projectId); const now=new Date().toISOString(); if(!row){ row={id:Math.max(0,...db.data.campaign_reports.map(x=>x.id||0))+1, project_id:Number(projectId), created_at:now, updated_at:now, status:'draft', ...updates}; db.data.campaign_reports.push(row);} else { Object.assign(row, updates,{updated_at:now}); } return row; },
+  getPaymentReminders(projectId) { return (db.data.payment_reminders||[]).filter(r=>Number(r.project_id)===Number(projectId)); },
+  addPaymentReminder(data) { if(!db.data.payment_reminders) db.data.payment_reminders=[]; const row={id:Math.max(0,...db.data.payment_reminders.map(x=>x.id||0))+1, status:'pending', created_at:new Date().toISOString(), ...data}; db.data.payment_reminders.push(row); return row; },
+  updatePaymentReminder(id, updates) { const row=(db.data.payment_reminders||[]).find(r=>Number(r.id)===Number(id)); if(!row) return null; Object.assign(row, updates,{updated_at:new Date().toISOString()}); return row; },
+
 
   getChildProjects(parentId) {
     return (db.data.projects || []).filter((p) => Number(p.parent_project_id) === Number(parentId)).slice().sort((a, b) => String(a.city || '').localeCompare(String(b.city || '')));

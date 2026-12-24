@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ArrowLeft, ShieldCheck, Truck, FileText, CreditCard, MapPin, User } from "lucide-react";
-import { getUser, checkout, verifyPayment } from "../services/shopClient.js";
+import { getToken, me, login, register, setSession, checkout, verifyPayment } from "../services/shopClient.js";
 
 /* ============================================================
    BTLbro — Shop Checkout
@@ -19,12 +19,36 @@ function loadCheckoutData() {
 
 export default function ShopCheckout() {
   const [data] = useState(loadCheckoutData);
-  const [step, setStep] = useState(1);
+  const [step, setStep] = useState(() => getToken() ? 0 : 1);
+  const [user, setUser] = useState(null);
+  const [sessionCheck, setSessionCheck] = useState(0);
+  const [sessionError, setSessionError] = useState(false);
+  const [authMode, setAuthMode] = useState("signin");
   const [auth, setAuth] = useState({ name: "", email: "", password: "" });
   const [authError, setAuthError] = useState("");
   const [address, setAddress] = useState({ line1: "", city: "", pincode: "", phone: "", notes: "" });
   const [placing, setPlacing] = useState(false);
   const [done, setDone] = useState(null); // {mode:'paid'|'confirmation'|'quote', ...}
+
+  const hasItems = Boolean(data?.items?.length);
+  useEffect(() => {
+    if (!hasItems || !getToken()) return;
+    const controller = new AbortController();
+    me({ signal: controller.signal }).then(({ user: verified }) => {
+      if (controller.signal.aborted) return;
+      setUser(verified);
+      setStep(2);
+    }).catch(error => {
+      if (controller.signal.aborted) return;
+      if (error.status === 401) {
+        setAuthError("Your session expired. Sign in to continue with your cart.");
+        setStep(1);
+      } else {
+        setSessionError(true);
+      }
+    });
+    return () => controller.abort();
+  }, [hasItems, sessionCheck]);
 
   // ---------- No cart data → empty state ----------
   if (!data || !data.items || data.items.length === 0) {
@@ -39,7 +63,6 @@ export default function ShopCheckout() {
     );
   }
 
-  const user = getUser();
   const subtotal = data.items.reduce((s, i) => s + i.unit_price * i.qty, 0);
   const gst = Math.round(subtotal * 0.18);
   const total = subtotal + gst;
@@ -50,18 +73,14 @@ export default function ShopCheckout() {
     setAuthError("");
     setPlacing(true);
     try {
-      const { login, register, mergeGuestCart } = await import("../services/shopClient.js");
-      let session;
-      try {
-        session = await login(auth.email, auth.password);
-      } catch {
-        session = await register(auth.name || auth.email.split("@")[0], auth.email, auth.password);
+      const session = authMode === "register"
+        ? await register(auth.name.trim(), auth.email, auth.password)
+        : await login(auth.email, auth.password);
+      if (authMode === "register") {
+        setSession(session.user, session.token);
       }
-      // Merge the guest cart that came here from ProductsPage
-      await mergeGuestCart(data.items.map((i) => ({
-        key: i.key, product_id: i.product_id, size_label: i.size_label,
-        qty: i.qty, addons: i.addons, unit_price: i.unit_price, name: i.name,
-      })));
+      setUser(session.user);
+      window.dispatchEvent(new CustomEvent("btl-auth-change", { detail: { user: session.user } }));
       setStep(2);
     } catch (err) {
       setAuthError(err.message);
@@ -94,7 +113,6 @@ export default function ShopCheckout() {
   async function handlePay(mode) {
     setPlacing(true);
     try {
-      const session = getUser();
       const payload = {
         items: data.items,
         address,
@@ -128,7 +146,7 @@ export default function ShopCheckout() {
           currency: result.currency,
           name: "BTLbro",
           description: `Order #${result.order_id}`,
-          prefill: { name: session?.name, email: session?.email, contact: address.phone },
+          prefill: { name: user?.name, email: user?.email, contact: address.phone },
           theme: { color: "#F2701D" },
           handler: async (resp) => {
             try {
@@ -151,7 +169,12 @@ export default function ShopCheckout() {
       setDone({ mode: "confirmation", orderId: result.order_id, total });
       setPlacing(false);
     } catch (err) {
-      alert(err.message || "Checkout failed");
+      if (err.status === 401) {
+        setAuthError("Your session expired. Sign in to continue with your cart.");
+        setStep(1);
+      } else {
+        alert(err.message || "Checkout failed");
+      }
       setPlacing(false);
     }
   }
@@ -179,12 +202,18 @@ export default function ShopCheckout() {
         <div className="btl-container btl-two-col" style={styles.twoCol}>
           {/* LEFT: step content */}
           <div style={styles.left}>
+            {step === 0 && (
+              <div style={styles.card}>
+                <p role="status">{sessionError ? "We couldn’t check your account. Your cart is saved." : "Checking your account…"}</p>
+                {sessionError && <button type="button" style={styles.primaryBtn} onClick={() => { setSessionError(false); setSessionCheck(value => value + 1); }}>Try again</button>}
+              </div>
+            )}
             {step === 1 && (
               <form style={styles.card} onSubmit={handleAuth}>
                 <h3 style={styles.cardTitle}><User size={16} /> Account</h3>
                 <p style={styles.hint}>Sign in or create a free account — your cart and wishlist are saved to it.</p>
-                {!auth.email && (
-                  <input style={styles.input} placeholder="Full name" value={auth.name}
+                 {authMode === "register" && (
+                   <input style={styles.input} placeholder="Full name" value={auth.name} required
                     onChange={(e) => setAuth({ ...auth, name: e.target.value })} />
                 )}
                 <input style={styles.input} type="email" placeholder="Email" required value={auth.email}
@@ -193,8 +222,11 @@ export default function ShopCheckout() {
                   value={auth.password} onChange={(e) => setAuth({ ...auth, password: e.target.value })} />
                 {authError && <div style={styles.error}>{authError}</div>}
                 <button style={styles.primaryBtn} disabled={placing} type="submit">
-                  {placing ? "Please wait…" : "Continue →"}
-                </button>
+                   {placing ? "Please wait…" : authMode === "register" ? "Create account" : "Sign in"}
+                 </button>
+                 <button type="button" style={styles.ghostBtn} disabled={placing} onClick={() => { setAuthMode(authMode === "signin" ? "register" : "signin"); setAuthError(""); }}>
+                   {authMode === "signin" ? "Create an account" : "Already have an account? Sign in"}
+                 </button>
               </form>
             )}
 

@@ -38,6 +38,8 @@ import deliveriesRoutes from './routes/deliveries.js';
 import { adminRouter as clientTrackingAdminRoutes, publicRouter as clientTrackingPublicRoutes } from './routes/clientTracking.js';
 import receeRoutes from './routes/recee.js';
 import { startScheduler } from './services/scheduler.js';
+import workflowRoutes, { publicRouter as workflowPublicRoutes } from './routes/workflow.js';
+import { startWorkflowReminders } from './services/workflowReminders.js';
 import { install as installNotifier } from './services/notify.js';
 import { adminAuth } from './middleware/adminAuth.js';
 import { requireManager, requireFeature } from './middleware/staffAuth.js';
@@ -184,6 +186,9 @@ app.use('/api/auth', authRoutes);
 // Shop: per-user cart, wishlist, checkout (Razorpay / pay-on-confirmation)
 app.use('/api/shop', shopRoutes);
 
+app.use('/api/public/reports', workflowPublicRoutes);
+app.use('/api/admin/workflow', requireFeature('projects'), workflowRoutes);
+
 // ========== ERROR HANDLING ==========
 app.use((err, req, res, next) => {
   console.error('Server error:', err);
@@ -206,6 +211,7 @@ server.listen(PORT, () => {
 
   // Start the scheduler
   startScheduler();
+  startWorkflowReminders();
 
   // First-run: ensure a Super Admin exists from env, so the panel is reachable
   const admin = ensureSuperAdmin();

@@ -1,6 +1,9 @@
 import express from 'express';
 import { dbHelpers } from '../db.js';
 import { optionalStaff, requireStaff } from '../middleware/staffAuth.js';
+import { requireCustomer } from './auth.js';
+import { validateBookingSelections, bookingLocations } from '../services/bookingInventory.js';
+import { catchmentLabelForId } from '../services/catchmentCatalog.js';
 import { queueBackfill, flushBackfill } from '../services/sheetBackfill.js';
 
 const router = express.Router();
@@ -119,23 +122,23 @@ router.get('/', optionalStaff, (req, res) => {
   }
 });
 
-// POST /api/leads — public (checkout / customize form create leads)
-router.post('/', (req, res) => {
+// POST /api/leads — campaign requests from signed-in customers
+router.post('/', requireCustomer, (req, res) => {
   try {
     if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
       return res.status(400).json({ error: 'Invalid lead payload' });
     }
     const b = req.body;
+    const selections = b.source !== 'customize' || b.selections?.length ? validateBookingSelections(b.selections) : null;
     const text = (v, max) => String(v == null ? '' : v).trim().slice(0, max);
-    // Allowlist: this endpoint is unauthenticated, so a caller must not be able
-    // to set pipeline state (status, assignment, payment fields) by posting.
+    // Customers cannot set pipeline state (status, assignment, payment fields).
     const leadData = {
       businessName: text(b.businessName, 100),
       contactName: text(b.contactName, 100),
       email: text(b.email, 100),
       phone: text(b.phone, 20),
-      category: text(b.category, 300),
-      locations: text(b.locations, 20),
+      category: selections && b.source !== 'customize' ? [...new Set(selections.map(item => catchmentLabelForId(item.categoryId)))].join(', ') : text(b.category, 300),
+      locations: selections && b.source !== 'customize' ? String(selections.length) : text(b.locations, 20),
       radius: text(b.radius, 20),
       pincode: text(b.pincode, 100),
       zone: text(b.zone, 50),
@@ -143,7 +146,7 @@ router.post('/', (req, res) => {
       startDate: text(b.startDate, 30),
       message: text(b.message, 1000),
       budget: text(b.budget, 50),
-      selectedLocations: Array.isArray(b.selectedLocations) ? b.selectedLocations.slice(0, 500) : [],
+      selectedLocations: selections ? bookingLocations(selections) : [],
       invoice: b.invoice && typeof b.invoice === 'object' ? b.invoice : undefined,
       status: 'new',
       source: text(b.source, 30) || 'checkout',
@@ -182,15 +185,20 @@ router.post('/', (req, res) => {
 
     res.json({ success: true, lead });
   } catch (error) {
-    res.status(500).json({ error: 'Failed to save lead', details: error.message });
+    res.status(error.status || 500).json({ error: error.error || 'Failed to save lead' });
   }
 });
 
 // GET /api/leads/:id — single lead
 router.get('/:id', optionalStaff, (req, res) => {
   try {
+    if (!req.staff) return res.status(401).json({ error: 'Staff sign-in required' });
     const lead = dbHelpers.getLeadById(req.params.id);
     if (!lead) return res.status(404).json({ error: 'Lead not found' });
+    if (!['super_admin', 'manager', 'bdm', 'ops_manager'].includes(req.staff.role)
+      && Number(lead.assigned_to) !== Number(req.staff.id)) {
+      return res.status(403).json({ error: 'Not authorized for this lead' });
+    }
     res.json({ lead });
   } catch (error) {
     res.status(500).json({ error: 'Failed to load lead', details: error.message });

@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useCallback, useEffect } from "react";
-import { getUser as getSessionUser, getCart, mergeGuestCart, addToCart as apiAddToCart, removeFromCart as apiRemoveFromCart } from "../services/shopClient.js";
+import { getToken, getUser as getSessionUser, getCart, mergeGuestCart, addToCart as apiAddToCart, removeFromCart as apiRemoveFromCart } from "../services/shopClient.js";
 import CartDrawer from "./CartDrawer.jsx";
 
 /* ============================================================
@@ -23,6 +23,7 @@ export function CartProvider({ children }) {
   const [items, setItems] = useState(readGuestCart);
   const [open, setOpen] = useState(false);
   const [user, setUser] = useState(() => getSessionUser());
+  const sessionToken = getToken();
 
   useEffect(() => {
     const onAuth = (e) => setUser(e.detail?.user ?? null);
@@ -33,17 +34,20 @@ export function CartProvider({ children }) {
   // On sign-in, fold any guest cart into the account cart.
   useEffect(() => {
     if (!user) return;
+    let active = true;
     const guest = readGuestCart();
-    if (guest.length === 0) {
-      getCart().then((d) => setItems(d.cart || [])).catch(() => {});
-      return;
+    if (guest.length === 0 || user.is_team) {
+      // A staff session must not consume a guest cart before the customer signs in.
+      getCart().then((d) => { if (active) setItems(d.cart || []); }).catch(() => {});
+    } else {
+      mergeGuestCart(guest)
+        .then((r) => { if (active && r.cart) setItems(r.cart); })
+        .catch(() => {
+          if (active) getCart().then((d) => { if (active) setItems([...guest, ...(d.cart || [])]); }).catch(() => {});
+        });
     }
-    mergeGuestCart(guest)
-      .then((r) => { if (r.cart) setItems(r.cart); })
-      .catch(() => {
-        getCart().then((d) => setItems([...guest, ...(d.cart || [])])).catch(() => {});
-      });
-  }, [user?.id]);
+    return () => { active = false; };
+  }, [user?.id, user?.is_team, sessionToken]);
 
   useEffect(() => {
     if (!user) localStorage.setItem("btl_cart", JSON.stringify(items));

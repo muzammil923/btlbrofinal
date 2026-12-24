@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { login as apiLogin, register as apiRegister, getUser, clearSession } from '../services/shopClient.js';
+import React, { useEffect, useState } from 'react';
+import { login as apiLogin, register as apiRegister, getToken, me, setSession } from '../services/shopClient.js';
 
 // Unified sign-in: the SAME email/password works for customers and the internal
 // team. After login, the user is routed based on their account:
@@ -23,15 +23,16 @@ export default function LoginPage({ onNavigate }) {
 
   // Existing staff sessions go directly to their role-based workspace.
   // Existing customer sessions can still access this page to sign in as staff.
-  const existing = getUser();
-  if (existing?.is_team) {
-    const dest = homeFor(existing);
-    onNavigate?.(dest);
-    return null;
-  }
+  useEffect(() => {
+    if (!getToken()) return;
+    const controller = new AbortController();
+    me({ signal: controller.signal }).then(({ user }) => {
+      if (!controller.signal.aborted && user?.is_team && user.is_active !== false) onNavigate?.(homeFor(user));
+    }).catch(() => {});
+    return () => controller.abort();
+  }, [onNavigate]);
 
   function go(where) {
-    clearSession();
     onNavigate?.(where);
   }
 
@@ -44,10 +45,8 @@ export default function LoginPage({ onNavigate }) {
       const data = tab === 'signin'
         ? await apiLogin(form.email, form.password)
         : await apiRegister(form.name, form.email, form.password);
+      if (tab === 'register') setSession(data.user, data.token);
       const dest = homeFor(data.user);
-      if (tab === 'signin' && data.user.is_team) {
-        // Internal team member — routed by role below.
-      }
       window.dispatchEvent(new CustomEvent('btl-auth-change', { detail: { user: data.user } }));
       onNavigate?.(dest);
     } catch (err) {
@@ -63,7 +62,7 @@ export default function LoginPage({ onNavigate }) {
         <div style={styles.logoRow}>
           <span style={styles.logoMark}>B</span>
           <div>
-            <div style={styles.brand}>BTL<span style={{ color: '#F2701D' }}>bro</span></div>
+            <img src='/btlbro-logo.png' alt='BTLbro' style={{ height: 32, width: 'auto', objectFit: 'contain' }} />
             <div style={styles.sub}>One account for customers & team</div>
           </div>
         </div>

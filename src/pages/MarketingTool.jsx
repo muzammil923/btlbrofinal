@@ -1,12 +1,17 @@
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import {
-  Search, MapPin, Locate, Info, ChevronDown, Download, X,
-  Building2, Briefcase, Trees, ShoppingCart, ShoppingBag, GraduationCap,
-  Landmark, Clapperboard, Tv, Newspaper, TrainFront, Bus, Signpost,
-  Coffee, CalendarCheck, MousePointerClick, Users,
+  Search, MapPin, Locate, Info, ChevronDown, Download, X, Check,
+  Building2, Briefcase, BriefcaseBusiness, Utensils, ShoppingCart, ShoppingBag, GraduationCap,
+  Landmark, Clapperboard, Tv, Newspaper, Bus, Signpost, Coffee, CalendarCheck,
+  Users, ArrowRight, Trees, TrainFront, Cross, Dumbbell, CalendarDays,
 } from "lucide-react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+
+import MarketingDiscoveryMotion from "../components/marketingMotion/MarketingDiscoveryMotion.jsx";
+import mtStyles from "./MarketingTool.module.css";
+import "../styles/mt-post.css";
+import { CATCHMENT_CATEGORIES, findCatchmentCategoryByLabel, catchmentIdForType } from "../config/catchments";
 
 /* ============================================================
    BTLbro — Marketing Tool
@@ -45,6 +50,23 @@ const categories = [
   { id: "events", label: "Events & Exhibition Venues", icon: CalendarCheck, overpass: ["exhibition_centre", "convention_centre", "events_venue", "banquet"] },
 ];
 
+// Centralised catchment category config — Lucide icon map keyed by catchment icon name.
+const LUCIDE_BY_NAME = {
+  Building2,
+  BriefcaseBusiness,
+  Utensils,
+  ShoppingCart,
+  Cross,
+  GraduationCap,
+  Trees,
+  Bus,
+  Dumbbell,
+  Clapperboard,
+  Landmark,
+  CalendarDays,
+};
+
+
 // Icon + label for a catchment type coming from the Google Sheet tabs
 // ("apartment services" -> Apartments, "cafe" -> Cafes, "metro station" -> ...)
 const CATEGORY_META = [
@@ -54,7 +76,7 @@ const CATEGORY_META = [
   { match: /mall|retail|shopping|supermarket|grocery|store/, label: "Retail & Shopping", icon: ShoppingBag, iconKey: 'bag' },
   { match: /hospital|clinic|health|wellness|pharma/, label: "Healthcare & Wellness", icon: Landmark, iconKey: 'health' },
   { match: /school|college|university|education|institute|library/, label: "Education & Institutions", icon: GraduationCap, iconKey: 'edu' },
-  { match: /park|garden|public space|playground/, label: "Parks & Public Spaces", icon: Trees, iconKey: 'trees' },
+  { match: /parks?\b|garden|public space|playground/, label: "Parks & Public Spaces", icon: Trees, iconKey: 'trees' },
   { match: /metro|station|bus|transport|parking|transit/, label: "Transport & Mobility", icon: TrainFront, iconKey: 'transit' },
   { match: /gym|fitness|lifestyle|sports|spa|salon/, label: "Lifestyle & Fitness", icon: Users, iconKey: 'fitness' },
   { match: /cinema|theatre|movie|entertainment|recreation/, label: "Entertainment & Recreation", icon: Clapperboard, iconKey: 'film' },
@@ -63,6 +85,7 @@ const CATEGORY_META = [
 ];
 function categoryMetaForType(type) {
   const t = (type || '').toLowerCase();
+  if (t === 'your_location') return { label: 'Your location', icon: MapPin, iconKey: 'pin' };
   const meta = CATEGORY_META.find((m) => m.match.test(t));
   if (meta) return meta;
   return { label: t ? t.replace(/\b\w/g, (c) => c.toUpperCase()) : 'Locations', icon: MapPin, iconKey: 'pin' };
@@ -244,6 +267,9 @@ function normalizeServices(d) {
 function poiMatchesCategory(poiType, category) {
   if (!category) return false;
   const t = (poiType || '').toLowerCase();
+  if (!t || t === 'your_location') return false;
+  const normalized = CATEGORY_META.find((meta) => meta.match.test(t));
+  if (normalized) return normalized.label === category.label;
   // 1. Check against all raw type strings that map to this chip
   if (category.rawTypes && category.rawTypes.length > 0) {
     if (category.rawTypes.some((rt) => rt.toLowerCase() === t || t.includes(rt.toLowerCase()) || rt.toLowerCase().includes(t))) {
@@ -264,20 +290,31 @@ function poiMatchesCategory(poiType, category) {
 // The mobile card list is paginated because a search can return hundreds of
 // places. Desktop scrolls a full table in its own container, so it is unaffected.
 const MOBILE_PAGE_SIZE = 5;
+const validCoordinates = (point) => Number.isFinite(point?.lat) && Number.isFinite(point?.lng) &&
+  Math.abs(point.lat) <= 90 && Math.abs(point.lng) <= 180;
 
-export default function MarketingTool() {
+function transitionTime(desktop, mobile) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return 0;
+  return matchMedia('(max-width: 767px)').matches ? mobile : desktop;
+}
+
+export default function MarketingTool({ onNavigate }) {
   const [query, setQuery] = useState(() => loadSession('mt_query', ''));
   const [searched, setSearched] = useState(() => loadSession('mt_searched', false));
   const [location, setLocation] = useState(() => loadSession('mt_location', null));
   const [coords, setCoords] = useState(() => loadSession('mt_coords', null));
-  const [radius, setRadius] = useState(() => loadSession('mt_radius', 10));
+  const [radius, setRadius] = useState(() => loadSession('mt_radius', 5));
   const [viewMode, setViewMode] = useState('both');
   const [pois, setPois] = useState([]);
   const [loadingPois, setLoadingPois] = useState(false);
   const [suggestions, setSuggestions] = useState([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [selectedCategories, setSelectedCategories] = useState(() => loadSession('mt_selectedCategories', []));
-  const [editingLocation, setEditingLocation] = useState(false);
+  const [searchPending, setSearchPending] = useState(false);
+  const [searchError, setSearchError] = useState('');
+  const [retainScene, setRetainScene] = useState(() => !searched);
+  const [leavingResults, setLeavingResults] = useState(false);
+  const searchSequence = useRef(0);
   // Map legend starts collapsed so it never covers the catchment area
   const [legendOpen, setLegendOpen] = useState(false);
   const [poiPromotions, setPoiPromotions] = useState(() => loadSession('mt_poiPromotions', {}));
@@ -296,8 +333,6 @@ export default function MarketingTool() {
   const [nearbyPlaces, setNearbyPlaces] = useState([]);
   const inputRef = useRef(null);
   const wrapperRef = useRef(null);
-  const resultsInputRef = useRef(null);
-  const resultsWrapperRef = useRef(null);
   // True only while the user is hands-on typing in a search field. Used to keep
   // the suggestion dropdown from re-opening right after a suggestion is picked
   // (when query is set programmatically to the full place name).
@@ -332,6 +367,7 @@ export default function MarketingTool() {
   useEffect(() => { sessionStorage.setItem('mt_poiPromotions', JSON.stringify(poiPromotions)); }, [poiPromotions]);
   useEffect(() => { sessionStorage.setItem('mt_selectedIds', JSON.stringify(selectedIds)); }, [selectedIds]);
   useEffect(() => { sessionStorage.setItem('mt_serviceSelections', JSON.stringify(serviceSelections)); }, [serviceSelections]);
+
 
   // Fetch live suggestions from Google Places (via server proxy) as user types.
   // 6-digit PINs are bypassed (no suggestions needed — they resolve directly).
@@ -368,9 +404,7 @@ export default function MarketingTool() {
   // Close suggestions on outside click
   useEffect(() => {
     function handleClick(e) {
-      const inside =
-        (wrapperRef.current && wrapperRef.current.contains(e.target)) ||
-        (resultsWrapperRef.current && resultsWrapperRef.current.contains(e.target));
+      const inside = wrapperRef.current?.contains(e.target);
       if (!inside) {
         setShowSuggestions(false);
       }
@@ -383,7 +417,7 @@ export default function MarketingTool() {
     try {
       const res = await fetch(`/api/places/geocode?input=${encodeURIComponent(place)}`);
       const data = await res.json();
-      if (data && data.lat && data.lng) {
+      if (res.ok && validCoordinates(data)) {
         return { lat: data.lat, lng: data.lng };
       }
     } catch {}
@@ -403,64 +437,68 @@ export default function MarketingTool() {
   }
 
   async function handleSearch(value) {
-    const loc = value || query;
-    if (!loc.trim()) return;
-    setQuery(loc.trim());
-    setLocation(loc.trim());
-    setSearched(true);
+    const loc = (value || query).trim();
+    if (!loc) return;
+    const sequence = ++searchSequence.current;
+    setQuery(loc);
     setShowSuggestions(false);
+    setSearchError('');
+    setSearchPending(true);
     typingRef.current = false;
-    // Clear old selections when doing a new search
-    setPoiPromotions({});
-    clearCenterSelection();
-    sessionStorage.removeItem('btl_checkout_data');
-    const c = await geocode(loc.trim());
-    if (c) {
-      setCoords(c);
-      loadNearby(c.lat, c.lng);
-      try {
-        await fetch('/api/places/track', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name: loc.trim(),
-            lat: c.lat,
-            lng: c.lng,
-            type: 'your_location',
-            source: 'from google',
-          }),
-        });
-      } catch (e) {
-        // ignore tracking errors
-      }
+    const c = await geocode(loc);
+    if (sequence !== searchSequence.current) return;
+    setSearchPending(false);
+    if (!c) {
+      setSearchError('We couldn’t find that location. Check the address or PIN and try again.');
+      return;
     }
+    if (!coords || coords.lat !== c.lat || coords.lng !== c.lng) {
+      clearCenterSelection();
+      setNearbyPlaces([]);
+      setCoords(c);
+    }
+    setLocation(loc);
+    setLeavingResults(false);
+    setSearched(true);
+    void fetch('/api/places/track', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: loc, ...c, type: 'your_location', source: 'from google' }),
+    }).catch(() => {});
   }
 
   // Fetch real places around the search point (via Google Nearby) so the user
   // "sees everything around them" even for catchments we have no sheet data for.
-  async function loadNearby(lat, lng) {
+  useEffect(() => {
+    if (!searched || !validCoordinates(coords)) return;
+    const { lat, lng } = coords;
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
     try {
-      const res = await fetch(`/api/places/nearby?lat=${lat}&lng=${lng}&radius=${radius * 1000}&types=${NEARBY_TYPES.join(',')}`);
+      const res = await fetch(`/api/places/nearby?lat=${lat}&lng=${lng}&radius=${radius * 1000}&types=${NEARBY_TYPES.join(',')}`, { signal: controller.signal });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       setApiError(false);
-      const places = (data.places || []).map((p, i) => ({
-        id: `nearby_${i}`,
+      const places = (data.places || []).filter(p => validCoordinates(p) && p.bookingId).map((p) => ({
+        id: p.bookingId,
         name: p.name,
         lat: p.lat,
         lng: p.lng,
-        type: getTypeFromGoogleTypes(p.types),
+        type: p.type || getTypeFromGoogleTypes(p.types),
         source: 'from google', // external — not in our sheet (yet)
         onRequest: true,       // starts as on-request; becomes selectable once service prices are picked
         distance: getDistanceKm(lat, lng, p.lat, p.lng),
         services: {},
       }));
       setNearbyPlaces(places);
-    } catch {
+    } catch (error) {
+      if (error.name === 'AbortError') return;
       setApiError(true);
       setNearbyPlaces([]);
     }
-  }
+    }, 180);
+    return () => { clearTimeout(timer); controller.abort(); };
+  }, [searched, coords, radius]);
 
   function handleKeyDown(e) {
     if (e.key === "Enter") handleSearch();
@@ -601,32 +639,10 @@ export default function MarketingTool() {
     );
   }
 
-  // The searched location itself, offered as a selectable place too. It has no
-  // sheet row or catchment of its own, so it borrows the services the current
-  // catchment selection shows (or every service when none is picked) — exactly
-  // like a Google "on request" place.
-  const centerPoi = useMemo(() => {
-    if (!coords || !location) return null;
-    return {
-      id: 'searched_center',
-      name: location,
-      fullName: location,
-      type: 'your_location',
-      lat: coords.lat,
-      lng: coords.lng,
-      distance: 0,
-      hasRealCoords: true,
-      sheetDistance: 0,
-      services: {},
-      onRequest: true, // selectable with no sheet price, like a Nearby place
-      isCenter: true,
-    };
-  }, [coords, location]);
-
   // Legend rows shown on the map overlay — memoized so the toggle button and
   // the list never disagree about which markers are currently on screen. The
   // searched center is skipped: it renders as the center dot, not a shape.
-  const legend = useMemo(() => legendItems(pois.filter((p) => !p.isCenter)), [pois]);
+  const legend = useMemo(() => legendItems(pois.filter((p) => !p.isCenter && p.type !== 'your_location')), [pois]);
 
   // Catchment chips derived from the SHEET TABS (each tab = one catchment), so
   // new tabs appear automatically. Falls back to the static list without data.
@@ -638,8 +654,7 @@ export default function MarketingTool() {
     const types = [...new Set([
       ...rawRecords.map((r) => r.type).filter(Boolean),
       ...nearbyPlaces.map((p) => p.type).filter(Boolean),
-    ])];
-    if (types.length === 0) return categories;
+    ])].filter((t) => t !== 'your_location');
     // Group raw types by normalized label
     const labelMap = {}; // label → { meta, rawTypes[] }
     types.forEach((t) => {
@@ -648,33 +663,48 @@ export default function MarketingTool() {
       if (!labelMap[key]) labelMap[key] = { meta, rawTypes: [] };
       labelMap[key].rawTypes.push(t);
     });
-    return Object.entries(labelMap).map(([label, { meta, rawTypes }]) => ({
-      id: rawTypes[0],        // primary id = first raw type (for sessionStorage compat)
-      label: meta.label,
-      icon: meta.icon,
-      rawTypes,              // ALL raw type strings that map to this chip
-    }));
+    return [
+      ...CATCHMENT_CATEGORIES.map((category) => {
+        const legacy = categories.find((item) => item.label === category.label);
+        return { ...legacy, ...category, rawTypes: labelMap[category.label]?.rawTypes || [], legacyId: legacy?.id };
+      }),
+      ...Object.entries(labelMap)
+        .filter(([label]) => !findCatchmentCategoryByLabel(label))
+        .map(([label, { meta, rawTypes }]) => ({ id: rawTypes[0], label, icon: meta.icon, rawTypes, color: '#656565' })),
+    ];
   }, [rawRecords, nearbyPlaces]);
 
-  // NO default catchment — the user picks one explicitly (step-by-step flow).
-  // Only prune stale session ids that no longer match any current chip.
-  useEffect(() => {
-    if (dynamicCategories.length === 0 || selectedCategories.length === 0) return;
-    const validIds = new Set(dynamicCategories.map((c) => c.id));
-    const stillValid = selectedCategories.filter((id) => validIds.has(id));
-    if (stillValid.length !== selectedCategories.length) {
-      setSelectedCategories(stillValid);
+  function categoryForSelection(id) {
+    const label = categoryMetaForType(id).label;
+    return dynamicCategories.find((c) => c.id === id || c.legacyId === id || c.rawTypes.includes(id) || c.label === label);
+  }
+
+  const categoryStats = useMemo(() => {
+    const list = pois.filter((p) => !p.isCenter && p.type !== 'your_location');
+    const byLabel = new Map();
+    for (const p of list) {
+      const cat = dynamicCategories.find((c) => poiMatchesCategory(p.type, c)) || categories.find((c) => poiMatchesCategory(p.type, c));
+      const label = cat?.label || 'Other';
+      const entry = byLabel.get(label) || { label, total: 0, selected: 0, color: CATCHMENT_STYLE[label]?.color || '#949494' };
+      entry.total += 1;
+      if (hasAnyPromotion(p.id)) entry.selected += 1;
+      byLabel.set(label, entry);
     }
-  }, [dynamicCategories]);
+    return {
+      total: list.length,
+      selected: list.filter((p) => hasAnyPromotion(p.id)).length,
+      byCategory: [...byLabel.values()].sort((a, b) => b.total - a.total),
+    };
+  }, [pois, dynamicCategories, selectedIds, serviceSelections, poiPromotions]);
 
   // After the user picks a catchment, bring the results list into view so the
   // flow reads top-to-bottom: search → radius → catchments → list.
   const resultsRef = useRef(null);
   useEffect(() => {
-    if (selectedCategories.length > 0 && searched) {
-      resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (selectedCategories.length > 0 && searched && viewMode === 'list') {
+      resultsRef.current?.scrollIntoView({ behavior: transitionTime(650, 340) ? 'smooth' : 'auto', block: 'nearest' });
     }
-  }, [selectedCategories, searched]);
+  }, [selectedCategories]);
 
   // Service columns for the table — union of services from ONLY the currently
   // selected catchment types. This means Cafes show cafe services, Apartments
@@ -685,7 +715,7 @@ export default function MarketingTool() {
     // Does a type belong to any selected catchment chip?
     const typeMatchesSelection = (type) =>
       selectedCategories.some((catId) => {
-        const category = dynamicCategories.find((c) => c.id === catId) || categories.find((c) => c.id === catId);
+        const category = categoryForSelection(catId);
         return poiMatchesCategory(type, category);
       });
     // With no chip ticked the map shows EVERY place, so the list must offer every
@@ -789,39 +819,44 @@ export default function MarketingTool() {
 
   function handleDetectLocation() {
     if (!navigator.geolocation) return;
+    const sequence = ++searchSequence.current;
     navigator.geolocation.getCurrentPosition(
       (pos) => {
-        setCoords({ lat: pos.coords.latitude, lng: pos.coords.longitude });
-        setLocation(`${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`);
+        if (sequence !== searchSequence.current) return;
+        const point = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        if (!validCoordinates(point)) return;
+        if (coords?.lat !== point.lat || coords?.lng !== point.lng) {
+          clearCenterSelection();
+          setNearbyPlaces([]);
+        }
+        const label = `${point.lat.toFixed(4)}, ${point.lng.toFixed(4)}`;
+        setCoords(point);
+        setLocation(label);
+        setQuery(label);
+        setSearchError('');
+        setSearchPending(false);
+        setShowSuggestions(false);
+        typingRef.current = false;
+        setLeavingResults(false);
         setSearched(true);
-        clearCenterSelection();
-        loadNearby(pos.coords.latitude, pos.coords.longitude);
       },
       () => {
-        handleSearch("Bengaluru");
+        if (sequence === searchSequence.current) handleSearch("Bengaluru");
       }
     );
   }
 
   function handleReset() {
-    ['mt_query', 'mt_searched', 'mt_location', 'mt_coords', 'mt_radius', 'mt_selectedCategories', 'mt_poiPromotions', 'mt_selectedIds', 'mt_serviceSelections'].forEach((k) => sessionStorage.removeItem(k));
+    ++searchSequence.current;
+    setLeavingResults(searched);
+    setRetainScene(false);
     setSearched(false);
-    setLocation(null);
-    setCoords(null);
     setQuery("");
-    setRadius(10);
-    setPois([]);
-    setNearbyPlaces([]);
-    setSelectedCategories([]);
-    setSelectedIds([]);
-    setServiceSelections({});
+    setSearchPending(false);
+    setSearchError('');
+    setMapPopupPoiId(null);
     setShowSuggestions(false);
     typingRef.current = false;
-    if (leafletMap.current) {
-      leafletMap.current.remove();
-      leafletMap.current = null;
-      markersRef.current = [];
-    }
   }
 
   // Haversine distance formula
@@ -909,9 +944,7 @@ export default function MarketingTool() {
   // 1) The searched pincode/location gives a nominal point (coords).
   // 2) Every catchment place's distance is computed from that point.
   // 3) Places are SORTED by distance — the closest catchment comes first.
-  // 4) Records with real coordinates respect the coverage radius slider;
-  //    un-located records (geocode failed) are scattered near the center so
-  //    the map stays useful, and always appear last in the table.
+  // 4) Only records with real coordinates can be placed within the radius.
   useEffect(() => {
     // Nothing searched yet (initial mount / after reset) → empty list
     if (!location && !coords) {
@@ -920,19 +953,21 @@ export default function MarketingTool() {
       return;
     }
 
-    // The same sheet can be synced into multiple files — dedupe by type+name (latest wins)
+    // The same sheet can be synced into multiple files - dedupe by type+name (latest wins)
     const unique = new Map();
     rawRecords.forEach((r) => {
       const lat = r.lat, lng = r.lng;
-      const hasCoords = lat !== 0 || lng !== 0;
-      if (!hasCoords) return;
-      let dist = 0;
-      if (coords) {
-        dist = getDistanceKm(coords.lat, coords.lng, lat, lng);
-        if (dist > radius) return;
+      const hasCoords = validCoordinates(r) && (lat !== 0 || lng !== 0);
+      if (r.type === 'your_location') return;
+      const key = `${r.type}|${String(r.fullName || '').toLowerCase().trim()}`;
+      if (hasCoords) {
+        let dist = 0;
+        if (coords) {
+          dist = getDistanceKm(coords.lat, coords.lng, lat, lng);
+          if (dist > radius) return;
+        }
+        unique.set(key, { ...r, lat, lng, distance: dist, hasRealCoords: true });
       }
-      const key = `${r.type}|${r.fullName.toLowerCase().trim()}`;
-      unique.set(key, { ...r, lat, lng, distance: dist, hasRealCoords: true });
     });
     const deduped = [...unique.values()];
 
@@ -954,34 +989,63 @@ export default function MarketingTool() {
       return String(a.name).localeCompare(String(b.name));
     });
 
-    // Offer the searched location itself as a selectable place — unless the
-    // sheet already lists a place with the same name (then it is already here
-    // and selectable on its own).
-    const centerName = String(location || '').toLowerCase().trim();
-    const alreadyListed = merged.some((p) => String(p.name || '').toLowerCase().trim() === centerName);
-    const withCenter = centerPoi && !alreadyListed ? [centerPoi, ...merged] : merged;
-
-    setPois(withCenter);
+    setPois(merged);
     setLoadingPois(false);
-  }, [rawRecords, coords, radius, location, nearbyPlaces, centerPoi]);
+  }, [rawRecords, coords, radius, location, nearbyPlaces]);
 
-  // Initialize and update vanilla Leaflet map
+  const showResults = searched || leavingResults;
+  const showMap = showResults && validCoordinates(coords) && viewMode !== 'list';
+
   useEffect(() => {
-    if (!coords || !mapRef.current) return;
+    if (!searched || !retainScene) return;
+    const timer = setTimeout(() => setRetainScene(false), transitionTime(520, 290));
+    return () => clearTimeout(timer);
+  }, [searched, retainScene]);
 
-    // Create map if it doesn't exist
-    if (!leafletMap.current) {
-      leafletMap.current = L.map(mapRef.current, {
-        center: [coords.lat, coords.lng],
-        zoom: radius <= 5 ? 13 : radius <= 15 ? 11 : 9,
-        scrollWheelZoom: false,
-        attributionControl: false,
+  useEffect(() => {
+    if (!leavingResults) return;
+    const timer = setTimeout(() => setLeavingResults(false), transitionTime(520, 290));
+    return () => clearTimeout(timer);
+  }, [leavingResults]);
+
+  // Leaflet owns this container only while React keeps it mounted.
+  useEffect(() => {
+    if (!showMap || !mapRef.current) return;
+    const map = L.map(mapRef.current, { scrollWheelZoom: false });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    }).addTo(map);
+    leafletMap.current = map;
+    const container = mapRef.current;
+    let frame;
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (container.clientWidth && container.clientHeight) map.invalidateSize({ pan: true, debounceMoveend: true });
       });
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(leafletMap.current);
-    }
+    });
+    observer.observe(container);
 
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      map.remove();
+      leafletMap.current = null;
+      markersRef.current = [];
+      poiMarkersRef.current.clear();
+    };
+  }, [showMap]);
+
+  useEffect(() => {
     const map = leafletMap.current;
-    map.setView([coords.lat, coords.lng], radius <= 5 ? 13 : radius <= 15 ? 11 : 9, { animate: true });
+    if (!showMap || !map || !validCoordinates(coords)) return;
+    const coverage = L.latLng(coords.lat, coords.lng).toBounds(radius * 2000);
+    map.fitBounds(coverage, { padding: [32, 32], maxZoom: 15, animate: false });
+  }, [showMap, coords, radius]);
+
+  useEffect(() => {
+    const map = leafletMap.current;
+    if (!showMap || !coords || !map) return;
 
     // Clear old markers
     markersRef.current.forEach((m) => map.removeLayer(m));
@@ -996,18 +1060,9 @@ export default function MarketingTool() {
       iconAnchor: [10, 10],
     });
     const centerMarker = L.marker([coords.lat, coords.lng], { icon: centerIcon }).addTo(map);
-    if (centerPoi) {
-      // The searched place is selectable like any other: same popup on desktop,
-      // same bottom-sheet on phones, registered so its ticks stay in sync.
-      if (isMobileMap) {
-        centerMarker.on("click", () => setMapPopupPoiId(centerPoi.id));
-      } else {
-        centerMarker.bindPopup(poiPopupHtml(centerPoi));
-      }
-      poiMarkersRef.current.set(centerPoi.id, centerMarker);
-    } else {
-      centerMarker.bindPopup(`<div class="mt-poi-popup"><strong>${location || "Location"}</strong><span>center</span></div>`);
-    }
+    const originPopup = document.createElement('div');
+    originPopup.textContent = `${location || 'Business location'} · Search origin`;
+    centerMarker.bindPopup(originPopup);
     markersRef.current.push(centerMarker);
 
     // Radius circle
@@ -1027,7 +1082,7 @@ export default function MarketingTool() {
       : pois.filter((poi) => {
           if (poi.isCenter) return true; // the searched place always shows
           return selectedCategories.some((catId) => {
-            const category = dynamicCategories.find((c) => c.id === catId) || categories.find((c) => c.id === catId);
+             const category = categoryForSelection(catId);
             return poiMatchesCategory(poi.type, category);
           });
         });
@@ -1054,13 +1109,17 @@ export default function MarketingTool() {
       markersRef.current.push(poiMarker);
     });
 
-    // Fit bounds to show all filtered POIs if any
-    if (filteredPois.length > 0) {
-      const bounds = L.latLngBounds([[coords.lat, coords.lng]]);
-      filteredPois.forEach((p) => bounds.extend([p.lat, p.lng]));
-      map.fitBounds(bounds, { padding: [40, 40], maxZoom: 14 });
-    }
-  }, [coords, radius, pois, location, selectedCategories, dynamicCategories, isMobileMap, centerPoi]);
+  }, [showMap, coords, radius, pois, location, selectedCategories, dynamicCategories, isMobileMap]);
+
+  useEffect(() => {
+    if (!showMap) return;
+    const timer = setTimeout(() => {
+      const map = leafletMap.current;
+      if (!map) return;
+      map.invalidateSize({ debounceMoveend: true });
+    }, transitionTime(650, 340));
+    return () => clearTimeout(timer);
+  }, [showMap, searched]);
 
   // Popup interactions. The popup lives in Leaflet's own DOM layer, so React
   // cannot attach handlers to it — one delegated listener on the document picks
@@ -1158,130 +1217,62 @@ export default function MarketingTool() {
   return (
     <>
       <style>{CSS}</style>
-      <section className="mt-section" id="marketing-tool">
-        <div className="mt-container">
-          {/* API server unreachable — autocomplete/nearby can't work */}
-          {apiError && (
-            <div className="mt-api-error">
-              ⚠ Can't reach the BTLbro API (localhost:8081). Autocomplete and live map data are off — start the server (`cd server && npm run dev`) and refresh.
-            </div>
-          )}
-          {/* Header */}
-          <div className="mt-header">
-            <span className="mt-badge">Marketing Tool</span>
-            <h1 className="mt-title">
-              Discover Marketing Opportunities <span className="mt-accent">Around Your Business</span>
-            </h1>
-            <p className="mt-subtitle">
-              Search your business location (address, area or PIN) and explore nearby catchments within a 1–10 km radius.
-            </p>
-          </div>
-
-          {/* Search card */}
-          <div className="mt-card">
-            {!searched ? (
-              /* ---- Search state ---- */
-              <div className="mt-search">
-                <div className="mt-input-wrap" ref={wrapperRef} style={{width:'100%', display:'block'}}>
-                  <div className="mt-input-row">
-                    <div className="mt-input-bar">
-                    <Search size={18} className="mt-input-icon" color="#949494" />
-                    <input
-                      ref={inputRef}
-                      type="text"
-                      className="mt-input"
-                      aria-label="Search pin code, city, or location"
-                      placeholder="Search pin code, city, or location..."
-                      value={query}
-                      autoFocus
-                      onChange={(e) => { typingRef.current = true; setQuery(e.target.value); }}
-                      onKeyDown={handleKeyDown}
-                      onFocus={() => typingRef.current && query.length > 0 && suggestions.length > 0 && setShowSuggestions(true)}
-                    />
-                    {query && (
-                      <button className="mt-input-clear" onClick={handleReset} title="Clear search">
-                        ✕
-                      </button>
-                    )}
-                    <button aria-label="Use my current location" className="mt-input-detect-btn" onClick={handleDetectLocation}>
-                      <Locate size={14} />
-                    </button>
-                    </div>
-                    <button className="mt-input-search-btn" onClick={() => handleSearch()}>
-                      Search Location
-                    </button>
+        <section className={`${mtStyles.section} mt-discovery`} id="marketing-tool" data-state={searched ? 'results' : 'intro'}>
+          <div className="btl-page-container">
+            {apiError && (
+              <div className="mt-api-error">
+                Some location data is unavailable. Try searching again in a moment.
+              </div>
+            )}
+            <div className="mt-discovery-grid">
+              <div className={mtStyles.left}>
+                <span className={mtStyles.badge}>Marketing Tool</span>
+                <div className="mt-discovery-copy">
+                  <div className="mt-copy-intro" aria-hidden={searched}>
+                    <h1 className={`${mtStyles.heading} mt-discovery-heading`}>Your next customers could be right around the corner</h1>
+                    <p className={mtStyles.description}>Enter your business location and discover new opportunities to reach customers within 1–10 km of you.</p>
                   </div>
-
-                  {showSuggestions && (
-                    <div className="mt-suggestions">
-                      {suggestions.map((s) => (
-                        <button
-                          key={s}
-                          className="mt-suggestion"
-                          onClick={() => { setQuery(s); handleSearch(s); }}
-                        >
-                          <MapPin size={14} color="#F2701D" />
-                          {s}
-                        </button>
-                      ))}
-                    </div>
-                  )}
+                  <div className="mt-copy-results" aria-hidden={!searched}>
+                    <h1 className={`${mtStyles.heading} mt-discovery-heading`}>Discover Marketing Opportunities Around <span className="mt-post-accent">Your Business</span></h1>
+                    <p className={mtStyles.description}>Reach customers who are already around you.</p>
+                  </div>
                 </div>
 
-
-
-
-
-              </div>
-            ) : (
-              /* ---- Results state ---- */
-              <div className="mt-results">
-                <div className="mt-results-top">
-                  <div className="mt-input-wrap" ref={resultsWrapperRef} style={{width:'100%', display:'block'}}>
-                    <div className="mt-input-row">
-                      <div className="mt-input-bar">
-                      <Search size={18} className="mt-input-icon" color="#949494" />
+                <div className={`${mtStyles.form} mt-discovery-form`} aria-busy={searchPending}>
+                  <div className={mtStyles.inputWrap} ref={wrapperRef}>
+                    <label className={mtStyles.fieldLabel} htmlFor="mt-business-location">Business location</label>
+                    <div className={mtStyles.inputBar}>
+                      <span className={mtStyles.inputIcon}><Search size={18} color="#949494" /></span>
                       <input
-                        ref={resultsInputRef}
+                        id="mt-business-location"
+                        ref={inputRef}
                         type="text"
-                        className="mt-input"
+                        className={mtStyles.input}
                         aria-label="Search pin code, city, or location"
-                      placeholder="Search pin code, city, or location..."
-                        value={editingLocation ? query : (location || '')}
-                        onChange={(e) => { typingRef.current = true; setEditingLocation(true); setQuery(e.target.value); }}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter') {
-                            typingRef.current = false;
-                            const val = query.trim();
-                            if (val) { setEditingLocation(false); handleSearch(val); }
-                          }
-                        }}
-                        onFocus={() => {
-                          // Show the typed text while editing; do NOT re-seed from
-                          // `location` — that re-fills cleared text (2-click-delete bug)
-                          setEditingLocation(true);
-                          if (typingRef.current && query.length >= 2) setShowSuggestions(true);
-                        }}
+                        placeholder="Search pin code, city, or location..."
+                        value={query}
+                         autoFocus={!searched}
+                         onChange={(e) => { typingRef.current = true; setSearchError(''); setQuery(e.target.value); }}
+                        onKeyDown={handleKeyDown}
+                        onFocus={() => typingRef.current && query.length > 0 && suggestions.length > 0 && setShowSuggestions(true)}
                       />
-                      {(query || location) && (
-                        <button className="mt-input-clear" onClick={handleReset} title="Clear search">✕</button>
+                      {query && (
+                        <button className={mtStyles.clearBtn} onClick={handleReset} title="Clear search" aria-label="Clear search">
+                          <X size={16} />
+                        </button>
                       )}
-                      <button aria-label="Use my current location" className="mt-input-detect-btn" onClick={handleDetectLocation}><Locate size={14} /></button>
-                      </div>
-                      <button className="mt-input-search-btn" onClick={() => {
-                        typingRef.current = false;
-                        const val = query.trim();
-                        if (val) { setEditingLocation(false); handleSearch(val); }
-                      }}>Search Location</button>
+                      <button aria-label="Use my current location" className={mtStyles.detectBtn} onClick={handleDetectLocation}>
+                        <Locate size={14} />
+                      </button>
                     </div>
 
                     {showSuggestions && (
-                      <div className="mt-suggestions">
+                      <div className={mtStyles.suggestions}>
                         {suggestions.map((s) => (
                           <button
                             key={s}
-                            className="mt-suggestion"
-                            onClick={() => { typingRef.current = false; setEditingLocation(false); setQuery(s); handleSearch(s); }}
+                            className={mtStyles.suggestion}
+                            onClick={() => { setQuery(s); handleSearch(s); }}
                           >
                             <MapPin size={14} color="#F2701D" />
                             {s}
@@ -1289,438 +1280,300 @@ export default function MarketingTool() {
                         ))}
                       </div>
                     )}
-
                   </div>
-                
-                </div>
 
-                {/* Radius slider */}
-                <div className="mt-radius-section">
-                  <div className="mt-radius-header">
-                    <label className="mt-radius-label">Coverage Radius</label>
-                    <span className="mt-radius-value">{radius} km</span>
-                  </div>
-                  <div className="mt-slider-wrap">
-                    <span className="mt-slider-min">1 km</span>
-                    <input
-                      type="range"
-                      className="mt-slider"
-                      min={1}
-                      max={10}
-                      step={1}
-                      value={radius}
-                      onChange={(e) => setRadius(Number(e.target.value))}
-                      style={{ '--val': radius }}
-                    />
-                    <span className="mt-slider-max">10 km</span>
-                    {/* Presets share the slider's row instead of stacking
-                        under it, so the whole radius control is one line. */}
-                    <div className="mt-radius-presets">
-                      {[2, 5, 10].map((r) => (
+                  <div className={mtStyles.radiusSection}>
+                    <div className={mtStyles.radiusHeader}>
+                      <label className={mtStyles.radiusLabel} htmlFor="mt-coverage-radius">Coverage Radius</label>
+                      <span className={mtStyles.radiusValue}>{radius} km</span>
+                    </div>
+                    <p className="mt-discovery-radius-description">Explore catchments within this distance.</p>
+                    <div className={mtStyles.sliderWrap}>
+                      <span className={mtStyles.sliderMin}>1 km</span>
+                      <input
+                         id="mt-coverage-radius"
+                        type="range"
+                        className={mtStyles.slider}
+                        min={1}
+                        max={10}
+                        step={1}
+                        value={radius}
+                        onChange={(e) => setRadius(Number(e.target.value))}
+                        style={{ '--val': radius }}
+                      />
+                      <span className={mtStyles.sliderMax}>10 km</span>
+                    </div>
+                    <div className={mtStyles.presets}>
+                       {[1, 2, 5, 10].map((r) => (
                         <button
                           key={r}
-                          className={`mt-preset ${radius === r ? "mt-preset-active" : ""}`}
-                          onClick={() => setRadius(r)}
+                          className={`${mtStyles.preset} ${radius === r ? mtStyles.presetActive : ""}`}
+                           onClick={() => setRadius(r)}
+                           aria-pressed={radius === r}
                         >
                           {r} km
                         </button>
                       ))}
                     </div>
-                  </div>
                 </div>
+                 <button className={mtStyles.cta} onClick={() => handleSearch()} disabled={searchPending}>
+                   <span>{searchPending ? 'Finding location…' : 'Discover Opportunities'}</span>
+                  <ArrowRight size={18} aria-hidden="true" />
+                 </button>
+                 {searchError && <p className="mt-discovery-error" role="alert">{searchError}</p>}
+              </div>
+            </div>
+             <div className="mt-discovery-stage">
+               {(!searched || retainScene) && (
+                 <div className={`${mtStyles.motionWrap} mt-discovery-scene`} aria-hidden={searched || undefined}>
+                   <MarketingDiscoveryMotion className={mtStyles.motion} />
+                 </div>
+               )}
+               {showResults && <div className="mt-post-right" data-leaving={leavingResults || undefined} inert={leavingResults ? '' : undefined}>
+        <div className="mt-discovery-map-card" data-mode={viewMode}>
+          <div className="mt-post-viewbar" role="group" aria-label="Results view">
+            {['both', 'map', 'list'].map((m) => (
+              <button key={m} type="button" onClick={() => setViewMode(m)} aria-pressed={viewMode === m}
+                className={`mt-post-view-btn ${viewMode === m ? "mt-post-view-active" : ""}`}>
+                {m === 'both' ? 'Map + List' : m}
+              </button>
+            ))}
+          </div>
 
-                {/* Map / List view */}
-                {coords && (
-                  <div style={{ display: 'flex', gap: 8, margin: '10px 0 6px', alignItems: 'center', flexWrap: 'wrap' }}>
-                    <span style={{ fontSize: 12, color: '#5A5A5A', fontWeight: 600 }}>View:</span>
-                    {['both', 'map', 'list'].map((m) => (
-                      <button key={m} type="button" onClick={() => setViewMode(m)}
-                        style={{ padding: '7px 12px', borderRadius: 8, border: viewMode === m ? '1.5px solid #F2701D' : '1px solid #E7E2D8', background: viewMode === m ? '#FFF4EC' : '#fff', color: viewMode === m ? '#D85F10' : '#4A4A4A', fontSize: 12, fontWeight: 700, cursor: 'pointer', textTransform: 'capitalize' }}>
-                        {m === 'both' ? 'Map + List' : m}
-                      </button>
-                    ))}
-                    <span style={{ marginLeft: 'auto', fontSize: 12, color: '#858585' }}>{pois.filter((p)=>!p.isCenter).length} locations found</span>
-                  </div>
-                )}
-
-                {/* Map visualization */}
-                {coords && viewMode !== 'list' && (
-                  <div className="mt-map-wrap">
-                    {loadingPois && (
-                      <div className="mt-map-loading">
-                        <div className="mt-map-spinner" /> Loading landmarks...
-                      </div>
-                    )}
-                    <div ref={mapRef} className="mt-map" />
-                    {legend.length > 0 && (
-                      <div className="mt-legend-wrap">
-                        {/* Mobile-only round toggle. Desktop never renders it —
-                            the panel is always visible there. */}
-                        <button
-                          type="button"
-                          className="mt-legend-info"
-                          onClick={() => setLegendOpen((v) => !v)}
-                          aria-expanded={legendOpen}
-                          aria-label={legendOpen ? 'Hide map legend' : 'Show map legend'}
-                          title="Legend"
-                        >
-                          <Info size={17} />
-                        </button>
-                        <div className={`mt-legend${legendOpen ? ' mt-legend-open' : ''}`}>
-                          {legend.map((it) => (
-                            <div key={it.label} className="mt-legend-item">
-                              <span
-                                className="mt-legend-swatch"
-                                dangerouslySetInnerHTML={{ __html: markerSvg(it.label) }}
-                              />
-                              <span className="mt-legend-label">{it.label}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* Catchment picker — "Target" label on its own row (row 1),
-                    big tappable cards on row 2. Nothing pre-selected. */}
-                <div className="mt-categories">
-                  <div className="mt-categories-head">
-<span className="mt-popular-label">Target</span>
-                      <span className="mt-categories-hint">
-                        {selectedCategories.length === 0
-                          ? "— pick a catchment to see locations on the map"
-                          : "— tap again to clear"}
-                      </span>
-                  </div>
-                  <div className="mt-cats-list">
-                    {dynamicCategories.map((cat) => {
-                      const Icon = cat.icon || MapPin;
-                      // How many of THIS catchment are currently selected. Shown as
-                      // a corner badge on the button, so each catchment card carries
-                      // its own number rather than one total floating above them.
-                      const catSelected = pois.reduce((n, p) => {
-                        if (!hasAnyPromotion(p.id)) return n;
-                        const category = dynamicCategories.find((c) => c.id === cat.id) || categories.find((c) => c.id === cat.id);
-                        return poiMatchesCategory(p.type, category) ? n + 1 : n;
-                      }, 0);
-                      return (
-                        <button
-                          key={cat.id}
-                          className={`mt-cat-chip ${selectedCategories.includes(cat.id) ? "mt-cat-active" : ""}${catSelected > 0 ? " mt-cat-has-selected" : ""}`}
-                          aria-label={catSelected > 0 ? `${cat.label}, ${catSelected} selected` : undefined}
-                          onClick={() => {
-                            const isActive = selectedCategories.includes(cat.id) && selectedCategories.length === 1;
-                            if (isActive) {
-                              setSelectedCategories([]);
-                              setSelectedIds([]);
-                              return;
-                            }
-                            // Switch to this chip — keep existing selections intact
-                            setSelectedCategories([cat.id]);
-                            setSelectedIds([]);
-                          }}
-                        >
-                          <span className="mt-cat-icon" aria-hidden="true"><Icon /></span>
-                          <span className="mt-cat-label">{cat.label}</span>
-                          {catSelected > 0 && (
-                            <span className="mt-cat-badge" aria-hidden="true">{catSelected}</span>
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-
-
-                {/* Step prompt + results list — scrolled into view on catchment pick */}
-                <div ref={resultsRef}>
-                  {selectedCategories.length === 0 && (
-                    <div className="mt-step-note">
-                      <MousePointerClick size={16} aria-hidden="true" />
-                      Select a catchment above to see matching locations on the map and in the list.
+        {/* Map visualization */}
+        {showMap && (
+          <div className="mt-post-map-wrap">
+            {loadingPois && (
+              <div className="mt-map-loading">
+                <div className="mt-map-spinner" /> Loading landmarks...
+              </div>
+            )}
+            <div ref={mapRef} className="mt-map" />
+            {legend.length > 0 && (
+              <div className="mt-legend-wrap">
+                <button
+                  type="button"
+                  className="mt-legend-info"
+                  onClick={() => setLegendOpen((v) => !v)}
+                  aria-expanded={legendOpen}
+                  aria-label={legendOpen ? 'Hide map legend' : 'Show map legend'}
+                  title="Legend"
+                >
+                  <Info size={17} />
+                </button>
+                <div className={`mt-legend${legendOpen ? ' mt-legend-open' : ''}`}>
+                  {legend.map((it) => (
+                    <div key={it.label} className="mt-legend-item">
+                      <span
+                        className="mt-legend-swatch"
+                        dangerouslySetInnerHTML={{ __html: markerSvg(it.label) }}
+                      />
+                      <span className="mt-legend-label">{it.label}</span>
                     </div>
-                  )}
+                  ))}
                 </div>
-
-                {/* Empty state — nothing in the sheet yet */}
-                {searched && !loadingPois && pois.length === 0 && (
-                  <div className="mt-empty-note">
-                    No catchment locations found yet. Add places to the Google Sheet
-                    (one tab per catchment) and sync from the Admin Panel.
-                  </div>
-                )}
-
-                {/* POI Table with checkboxes. Rendered when a catchment is picked OR
-                    when the user has already selected something on the map — with no
-                    chip the map still lists every place and allows ticks, so hiding
-                    the listing here would strand those selections with nowhere to show. */}
-                {viewMode !== 'map' && pois.length > 0 && (selectedCategories.length > 0 || hasAnySelection) && (() => {
-                  // No chip selected = show every place, matching what the map shows.
-                  const filtered = selectedCategories.length === 0
-                    ? pois
-                    : pois.filter((poi) => {
-                        if (poi.isCenter) return true; // the searched place always shows
-                        return selectedCategories.some((catId) => {
-                          const category = dynamicCategories.find((c) => c.id === catId) || categories.find((c) => c.id === catId);
-                          return poiMatchesCategory(poi.type, category);
-                        });
-                      });
-                  if (filtered.length === 0) return null;
-                  // Anything the user has picked floats to the top of the listing,
-                  // overriding the distance/alphabetical order, so a place chosen on
-                  // the map is always the first thing seen in the list. Sorting a copy
-                  // keeps `pois` (and therefore the marker order) untouched, and the
-                  // sort is stable so each group keeps its original order.
-                  const ordered = hasAnySelection
-                    ? [...filtered].sort((a, b) => (hasAnyPromotion(a.id) ? 0 : 1) - (hasAnyPromotion(b.id) ? 0 : 1))
-                    : filtered;
-                  // Expose the rendered list to the reveal effect (see revealPoiRef).
-                  filteredRef.current = ordered;
-                  // Count selections across ALL pois (not just current chip) so
-                  // apartment + cafe selections both show in the total
-                  const selectedPoisList = pois.filter((p) => hasAnyPromotion(p.id));
-                  const selectedCount = selectedPoisList.length;
-                  // Checkout handoff is built once and reused by both layouts so
-                  // the mobile accordion can never drift from the desktop table.
-                  const checkoutHref = `/checkout?count=${selectedCount}&categories=${[...new Set(selectedPoisList.map(p => getCategoryLabel(p.type)))].join(',')}`;
-                  const writeCheckoutSession = () => {
-                    const selectedData = selectedPoisList.map(p => ({
-                      ...p,
-                      promotions: {},
-                      // Per-service ticks from the table — checkout starts
-                      // with exactly what the user picked here
-                      serviceSelections: serviceSelections[p.id] || null,
-                      // 'inhouse' (sheet row) or 'from google' (Nearby place) —
-                      // carried through checkout into the order + sheet backfill
-                      source: p.source === 'from google' ? 'from google' : 'inhouse',
-                      selected: true,
-                    }));
-                    sessionStorage.setItem('btl_checkout_data', JSON.stringify(selectedData));
-                    sessionStorage.setItem('btl_checkout_pincode', query || location || '');
-                  };
-                  return (
-                    <div className="mt-poi-table">
-                      {/* Desktop keeps the original table verbatim — it is only
-                          wrapped so the breakpoint can swap it for the cards
-                          below. Deliberately left un-indented to keep the
-                          desktop markup byte-identical to before. */}
-                      <div className="desktop-locations">
-                      <div className="mt-poi-table-header">
-                        <span className="mt-poi-table-title">Locations Found ({filtered.length}){selectedCount > 0 ? ` • ${selectedCount} selected` : ''}</span>
-                        <div className="mt-poi-table-actions">
-                          <button className="mt-excel-btn" onClick={() => downloadExcel(selectedCount > 0 ? selectedPoisList : ordered)}>
-                            📥 Download Excel
-                          </button>
-
-                        </div>
-                      </div>
-                      <div className="mt-poi-table-scroll">
-                        <table className="mt-poi-table-el">
-                          <thead>
-                            <tr>
-                              <th className="mt-th-sl">#</th>
-                              <th className="mt-th-name">Name</th>
-                              <th className="mt-th-type">Catchment</th>
-                              <th className="mt-th-dist">Distance</th>
-                              {serviceColumns.map((svc) => (
-                                <th key={svc} className="mt-th-promo" title={prettyService(svc)}>{prettyService(svc)}</th>
-                              ))}
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {ordered.map((poi, idx) => {
-                              const isSelected = hasAnyPromotion(poi.id);
-                              const onRequest = poi.onRequest === true;
-                              return (
-                              <tr
-                                key={poi.id}
-                                className={isSelected ? 'mt-tr-active mt-tr-clickable' : 'mt-tr-clickable'}
-                                onClick={(e) => {
-                                  if (e.target.type === 'checkbox') return;
-                                  toggleSelect(poi.id);
-                                }}
-                              >
-                                <td className="mt-td-sl">
-                                  <span className="mt-row-check">{idx + 1}</span>
-                                </td>
-                                <td className="mt-td-name" title={poi.name}>
-                                  {poi.name}
-                                </td>
-                                <td><span className="mt-td-type">{getCategoryLabel(poi.type)}</span></td>
-                                <td className="mt-td-dist">
-                                  {poi.sheetDistance > 0
-                                    ? `${poi.sheetDistance} km`
-                                    : coords
-                                      ? `${poi.distance.toFixed(2)} km`
-                                      : '-'}
-                                </td>
-                                {serviceColumns.map((svc) => {
-                                  const price = (poi.services && poi.services[svc]) || 0;
-                                  const picked = isServiceSelected(poi.id, svc);
-                                  return (
-                                    <td key={svc} className="mt-td-promo">
-                                      {onRequest ? (
-                                        // Google place, no sheet price yet — selectable; the
-                                        // source is tracked in the sheet, never shown to the user
-                                        <label className="mt-svc-pick" title="Select service">
-                                          <input
-                                            type="checkbox"
-                                            className="mt-svc-checkbox"
-                                            checked={picked}
-                                            onChange={() => toggleService(poi.id, svc)}
-                                          />
-                                        </label>
-                                      ) : price > 0 ? (
-                                        <label className="mt-svc-pick" title={`${prettyService(svc)}: ${fmtINR(price)} / month`}>
-                                          <input
-                                            type="checkbox"
-                                            className="mt-svc-checkbox"
-                                            checked={picked}
-                                            onChange={() => {
-                                              toggleService(poi.id, svc);
-                                            }}
-                                          />
-                                        </label>
-                                      ) : (
-                                        <span className="mt-svc-none" title={`${prettyService(svc)}: price not set`}>-</span>
-                                      )}
-                                    </td>
-                                  );
-                                })}
-                              </tr>
-                            );})}
-                          </tbody>
-                        </table>
-                      </div>
-                    {selectedCount > 0 && (
-                      <div className="mt-table-cta-row">
-                        <a href="/customize" className="mt-customize-btn">
-                          Customize Campaign
-                        </a>
-                        <a href={checkoutHref} className="mt-continue-btn" onClick={writeCheckoutSession}>
-                          Continue with {selectedCount} location{selectedCount > 1 ? "s" : ""}
-                        </a>
-                      </div>
-                    )}
-                      </div>
-                      <div className="mobile-locations">
-                        <div className="locations-header">
-                          <div className="locations-header-text">
-                            <span className="locations-header-title">Locations Found ({filtered.length})</span>
-                            {selectedCount > 0 && <span className="locations-header-sub">{selectedCount} selected</span>}
-                          </div>
-                          <button className="mt-excel-btn locations-excel-btn" onClick={() => downloadExcel(selectedCount > 0 ? selectedPoisList : ordered)}>
-                            <Download size={15} />
-                            <span>Download Excel</span>
-                          </button>
-                        </div>
-                        <div className="locations-list">
-                          {ordered.slice(0, visibleCount).map((poi, idx) => {
-                            const isSelected = hasAnyPromotion(poi.id);
-                            const open = expandedPois.has(poi.id);
-                            const distText = poi.sheetDistance > 0
-                              ? `${poi.sheetDistance} km`
-                              : coords
-                                ? `${poi.distance.toFixed(2)} km`
-                                : '-';
-                            return (
-                              <div
-                                key={poi.id}
-                                ref={(el) => {
-                                  if (el) cardRefs.current.set(String(poi.id), el);
-                                  else cardRefs.current.delete(String(poi.id));
-                                }}
-                                className={`location-card${isSelected ? ' location-card-selected' : ''}`}
-                              >
-                                <button
-                                  type="button"
-                                  className="location-card-header"
-                                  aria-expanded={open}
-                                  onClick={() => togglePoiCard(poi.id)}
-                                >
-                                  <span className="location-card-index">{idx + 1}</span>
-                                  <span className="location-card-head">
-                                    <span className="location-card-name">{poi.name}</span>
-                                    <span className="location-card-meta">
-                                      <span className="location-card-catchment">{getCategoryLabel(poi.type)}</span>
-                                      <span className="location-card-dist">{distText}</span>
-                                    </span>
-                                  </span>
-                                  <ChevronDown size={16} className={`location-card-chevron${open ? ' is-open' : ''}`} />
-                                </button>
-                                <div className={`location-card-body${open ? ' is-open' : ''}`}>
-                                  <div className="location-card-options">
-                                    {serviceColumns.map((svc) => {
-                                      const price = (poi.services && poi.services[svc]) || 0;
-                                      const picked = isServiceSelected(poi.id, svc);
-                                      // onRequest rows stay selectable (they flow to
-                                      // checkout tagged "from google") but show no price
-                                      return (
-                                        <label key={svc} className="location-option">
-                                          <span className="location-option-text">
-                                            {prettyService(svc)}
-                                            {price > 0 && <span className="location-option-price">{fmtINR(price)} / month</span>}
-                                          </span>
-                                          {price > 0 || poi.onRequest === true ? (
-                                            <input
-                                              type="checkbox"
-                                              className="mt-svc-checkbox"
-                                              checked={picked}
-                                              onChange={() => toggleService(poi.id, svc)}
-                                            />
-                                          ) : (
-                                            <span className="mt-svc-none">-</span>
-                                          )}
-                                        </label>
-                                      );
-                                    })}
-                                  </div>
-                                </div>
-                              </div>
-                            );
-                          })}
-                        </div>
-                        {visibleCount < filtered.length && (
-                          <div className="locations-more-wrap">
-                            <button
-                              type="button"
-                              className="locations-more-btn"
-                              onClick={showMorePois}
-                            >
-                              <span className="locations-more-label">
-                                Show {Math.min(MOBILE_PAGE_SIZE, filtered.length - visibleCount)} more
-                              </span>
-                              <span className="locations-more-sub">
-                                {filtered.length - visibleCount} of {filtered.length} remaining
-                              </span>
-                            </button>
-                          </div>
-                        )}
-                        {selectedCount > 0 && (
-                          <div className="locations-actions">
-                            <a href="/customize" className="mt-customize-btn locations-action-btn">
-                              Customize Campaign
-                            </a>
-                            <a href={checkoutHref} className="mt-continue-btn locations-action-btn" onClick={writeCheckoutSession}>
-                              Continue with {selectedCount} location{selectedCount > 1 ? "s" : ""}
-                            </a>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })()}
-
-
               </div>
             )}
           </div>
+        )}
+        {!coords && viewMode !== 'list' && (
+          <div className="mt-post-map-placeholder">
+            Search for a valid address or PIN to load the map.
+          </div>
+        )}
+        <div id="location-statistics" aria-label="Location Statistics" className="mt-post-stats">
+          <div className="mt-post-stats-head">
+            <span className="mt-post-stats-title">Location Statistics</span>
+            <div className="mt-post-stats-summary">
+              <span>Locations: <strong>{categoryStats.total}</strong></span>
+              <span>Selected: <strong>{categoryStats.selected}</strong></span>
+              <span>Catchments: <strong>{categoryStats.byCategory.length}</strong></span>
+            </div>
+          </div>
+          {categoryStats.byCategory.length > 0 ? (
+            <div className="mt-post-stats-list">
+              {categoryStats.byCategory.map((s) => (
+                <div key={s.label} className="mt-post-stat-item">
+                  <span className="mt-post-stat-dot" style={{ background: s.color }} />
+                  <span className="mt-post-stat-label">{s.label}</span>
+                  <strong className="mt-post-stat-total">{s.total}</strong>
+                  {s.selected > 0 && <span className="mt-post-stat-selected">({s.selected})</span>}
+                </div>
+              ))}
+            </div>
+          ) : <p className="mt-post-stats-empty">{loadingPois ? 'Loading catchment statistics…' : 'No catchment locations found within this radius.'}</p>}
         </div>
-      </section>
+        </div>
 
-      {/* Mobile-only services dialog, centred over the map. Reuses poiPopupHtml
+        {/* Category section */}
+        <div className="mt-post-category-section">
+          <div className="mt-post-category-header">
+            <h2 className="mt-post-category-title">Explore Marketing Opportunities by Category</h2>
+            <span className="mt-post-category-hint">Select one or more categories to view relevant locations on the map.</span>
+          </div>
+          <div className="mt-post-category-grid">
+            {dynamicCategories.map((cc, index) => {
+              const active = selectedCategories.some(id => categoryForSelection(id)?.id === cc.id);
+              const catSelected = pois.reduce((n, p) => {
+                if (!hasAnyPromotion(p.id)) return n;
+                return poiMatchesCategory(p.type, cc) ? n + 1 : n;
+              }, 0);
+              const Icon = typeof cc.icon === "string" ? (LUCIDE_BY_NAME[cc.icon] || MapPin) : (cc.icon || MapPin);
+              return (
+                <button
+                  key={cc.id}
+                  type="button"
+                  className={`mt-post-cat-card ${active ? "mt-post-cat-active" : ""}${catSelected > 0 ? " mt-post-cat-has" : ""}`}
+                  aria-pressed={active}
+                  data-catchment-id={cc.id}
+                  style={{ '--card-index': Math.min(index, 11) }}
+                  onClick={() => setSelectedCategories(previous => previous.some(id => categoryForSelection(id)?.id === cc.id)
+                    ? previous.filter(id => categoryForSelection(id)?.id !== cc.id)
+                    : [...previous, cc.id])}
+                >
+                  <div className="mt-post-cat-icon-wrap" style={{ background: active ? cc.color : '#FFF4EC', color: active ? '#ffffff' : cc.color }}>
+                    <Icon size={20} />
+                  </div>
+                  <span className="mt-post-cat-label">{cc.label}</span>
+                  {active && <Check size={14} color={cc.color} className="mt-post-cat-check" />}
+                  {catSelected > 0 && <span className="mt-post-cat-badge">{catSelected}</span>}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* POI list (list / both modes) */}
+        <div ref={resultsRef}>
+        {viewMode !== 'map' && pois.length > 0 && (viewMode === 'list' || selectedCategories.length > 0 || hasAnySelection) && (() => {
+          const filtered = selectedCategories.length === 0
+            ? pois
+            : pois.filter((poi) => {
+                if (poi.isCenter) return true;
+                return selectedCategories.some((catId) => {
+                   const category = categoryForSelection(catId);
+                  return poiMatchesCategory(poi.type, category);
+                });
+              });
+          if (filtered.length === 0) return null;
+          const ordered = hasAnySelection
+            ? [...filtered].sort((a, b) => (hasAnyPromotion(a.id) ? 0 : 1) - (hasAnyPromotion(b.id) ? 0 : 1))
+            : filtered;
+          filteredRef.current = ordered;
+           const selectedPoisList = pois.filter(p => hasAnyPromotion(p.id) && catchmentIdForType(p.type));
+          const selectedCount = selectedPoisList.length;
+           const categoryIds = [...new Set(selectedPoisList.map(p => catchmentIdForType(p.type)))];
+           const checkoutHref = `/checkout?${new URLSearchParams({ locations: selectedPoisList.map(p => p.id).join(','), categories: categoryIds.join(',') })}`;
+           const openCampaign = (event) => {
+            const selectedData = selectedPoisList.map(p => ({
+              ...p,
+              categoryId: catchmentIdForType(p.type),
+              promotions: {},
+              serviceSelections: serviceSelections[p.id] || null,
+              source: p.source === 'from google' ? 'from google' : 'inhouse',
+              selected: true,
+            }));
+            sessionStorage.setItem('btl_checkout_data', JSON.stringify(selectedData));
+            sessionStorage.setItem('btl_checkout_pincode', location || '');
+            sessionStorage.setItem('btl_checkout_context', JSON.stringify({ location, coords, radius, categoryIds: selectedCategories.map(id => categoryForSelection(id)?.id).filter(id => CATCHMENT_CATEGORIES.some(c => c.id === id)) }));
+            if (onNavigate && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+              event.preventDefault();
+              onNavigate(event.currentTarget.getAttribute('href'));
+              window.scrollTo(0, 0);
+            }
+          };
+          return (
+            <div className="mt-poi-table mt-post-poi-table">
+              <div className="desktop-locations">
+                <div className="mt-poi-table-header">
+                  <span className="mt-poi-table-title">Locations Found ({filtered.length}){selectedCount > 0 ? ` • ${selectedCount} selected` : ''}</span>
+                  <div className="mt-poi-table-actions">
+                    <button className="mt-excel-btn" onClick={() => downloadExcel(selectedCount > 0 ? selectedPoisList : ordered)}>
+                      📥 Download Excel
+                    </button>
+                  </div>
+                </div>
+                <div className="mt-poi-table-scroll">
+                  <table className="mt-poi-table-el">
+                    <thead>
+                      <tr>
+                        <th className="mt-th-sl">#</th>
+                        <th className="mt-th-name">Name</th>
+                        <th className="mt-th-type">Catchment</th>
+                        <th className="mt-th-dist">Distance</th>
+                        {serviceColumns.map((svc) => (
+                          <th key={svc} className="mt-th-promo" title={prettyService(svc)}>{prettyService(svc)}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {ordered.map((poi, idx) => {
+                        const isSelected = hasAnyPromotion(poi.id);
+                        const onRequest = poi.onRequest === true;
+                        return (
+                          <tr
+                            key={poi.id}
+                            className={isSelected ? 'mt-tr-active mt-tr-clickable' : 'mt-tr-clickable'}
+                            onClick={(e) => {
+                              if (e.target.type === 'checkbox') return;
+                              toggleSelect(poi.id);
+                            }}
+                          >
+                            <td className="mt-td-sl"><span className="mt-row-check">{idx + 1}</span></td>
+                            <td className="mt-td-name" title={poi.name}>{poi.name}</td>
+                            <td><span className="mt-td-type">{getCategoryLabel(poi.type)}</span></td>
+                            <td className="mt-td-dist">
+                              {poi.sheetDistance > 0
+                                ? `${poi.sheetDistance} km`
+                                : coords
+                                  ? `${poi.distance.toFixed(2)} km`
+                                  : '-'}
+                            </td>
+                            {serviceColumns.map((svc) => {
+                              const price = (poi.services && poi.services[svc]) || 0;
+                              const picked = isServiceSelected(poi.id, svc);
+                              return (
+                                <td key={svc} className="mt-td-promo">
+                                  {onRequest ? (
+                                    <label className="mt-svc-pick" title="Select service">
+                                      <input type="checkbox" className="mt-svc-checkbox" checked={picked} onChange={() => toggleService(poi.id, svc)} />
+                                    </label>
+                                  ) : price > 0 ? (
+                                    <label className="mt-svc-pick" title={`${prettyService(svc)}: ${fmtINR(price)} / month`}>
+                                      <input type="checkbox" className="mt-svc-checkbox" checked={picked} onChange={() => toggleService(poi.id, svc)} />
+                                    </label>
+                                  ) : (
+                                    <span className="mt-svc-none" title={`${prettyService(svc)}: price not set`}>-</span>
+                                  )}
+                                </td>
+                              );
+                            })}
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              {selectedCount > 0 && (
+                <div className="mt-table-cta-row">
+                   <a href="/customize" className="mt-customize-btn" onClick={openCampaign}>Customize Campaign</a>
+                   <a href={checkoutHref} className="mt-continue-btn" onClick={openCampaign}>
+                    Continue with {selectedCount} location{selectedCount > 1 ? "s" : ""}
+                  </a>
+                </div>
+              )}
+              </div>
+            </div>
+          );
+        })()}
+        </div>
+               </div>}
+             </div>
+           </div>
+         </div>
+       </section>
+
+        {/* Mobile-only services dialog, centred over the map. Reuses poiPopupHtml
           and the delegated document click handler, so the tick logic is
           identical to the desktop popup — only the placement changes. */}
       {mapPopupPoiId != null && mapPopup && (
@@ -1753,26 +1606,8 @@ export default function MarketingTool() {
 }
 
 const CSS = `
-.mt-section {
-  width: 100%;
-  background: #FFFFFF;
-  padding: 48px 40px 64px;
-}
-.mt-step-note {
-  margin-top: 18px;
-  padding: 14px 18px;
-  border: 1px dashed #E7E2D8;
-  border-radius: 10px;
-  background: #FAF9F7;
-  font-size: 13.5px;
-  color: #656565;
-  font-family: 'Inter', sans-serif;
-  display: flex; align-items: center; gap: 8px;
-}
-.mt-step-note svg { flex-shrink: 0; color: #F2701D; }
 .mt-api-error {
-  max-width: 1024px;
-  margin: 0 auto 18px;
+  margin: 18px 0 0;
   padding: 10px 16px;
   border: 1px solid #F2C94C;
   background: #FFF8E6;
@@ -1781,17 +1616,6 @@ const CSS = `
   font-size: 13.5px;
   font-family: 'Inter', sans-serif;
   line-height: 1.5;
-}
-@media (max-width: 640px) { .mt-section { padding: 36px 18px 48px; } }
-/* width:100% plus padding on a content-box section makes the section wider
-   than the viewport, so the whole page scrolls sideways on phones. Mobile only —
-   desktop keeps its original content-box sizing and layout. */
-@media (max-width: 768px) { .mt-section { box-sizing: border-box; } }
-
-.mt-container {
-  max-width: 1024px;
-  margin: 0 auto;
-  width: 100%;
 }
 
 /* ---- Header ---- */
@@ -1864,6 +1688,11 @@ const CSS = `
 @media (max-width: 640px) { .mt-card { padding: 0; } }
 
 /* ---- Search ---- */
+.mt-search-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 24px; align-items: center; }
+.mt-motion-wrap { min-width: 0; width: 100%; }
+.mt-motion { width: 100%; max-width: 100%; aspect-ratio: 1 / 1; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; overflow: visible; }
+.mt-motion-wrap .bm-film { border-radius: 0; background: transparent; }
+@media (max-width: 980px) { .mt-search-hero { grid-template-columns: 1fr; } .mt-motion-wrap { order: 2; } }
 .mt-search { display: flex; flex-direction: column; gap: 20px; width: 100%; text-align: left; }
 
 .mt-input-wrap { position: relative; width: 100%; z-index: 200; }
@@ -2674,11 +2503,9 @@ const CSS = `
   border-radius: 0 0 12px 12px;
   flex-wrap: wrap;
 }
-/* Two classes on purpose: Landing.jsx ships ".btlbro-root a { color: inherit }",
-   which is (0,2,0) and beats a bare .mt-continue-btn (0,1,0) — so the orange pill
-   was rendering the inherited dark text. Same reason the chip rules above carry
-   the .mt-card prefix. */
-.mt-card .mt-continue-btn {
+/* Scope to the actual action row and override the landing page link defaults. */
+.mt-table-cta-row a { min-height: 44px; }
+.mt-table-cta-row .mt-continue-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2697,10 +2524,8 @@ const CSS = `
   text-align: center;
   transition: background 0.15s ease;
 }
-.mt-card .mt-continue-btn:hover { background: #D8620F; }
-/* Prefixed for the same reason as .mt-continue-btn — Landing's
-   ".btlbro-root a { color: inherit }" (0,2,0) beats a bare class (0,1,0). */
-.mt-card .mt-customize-btn {
+.mt-table-cta-row .mt-continue-btn:hover { background: #D8620F; }
+.mt-table-cta-row .mt-customize-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2719,7 +2544,11 @@ const CSS = `
   text-align: center;
   transition: border-color 0.15s ease;
 }
-.mt-card .mt-customize-btn:hover { border-color: #161616; }
+.mt-table-cta-row .mt-customize-btn:hover { border-color: #161616; }
+.mt-table-cta-row a:focus-visible { outline: 2px solid #161616; outline-offset: 2px; }
+@media (max-width: 640px) {
+  .mt-table-cta-row { flex-direction: column; }
+}
 .mt-poi-table-scroll {
   max-height: 280px;
   overflow-y: auto;

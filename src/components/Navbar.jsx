@@ -10,7 +10,7 @@ const TABS = [
 
 const LOGO_SOURCE = "/btlbro-logo.png";
 
-export default function Navbar({ activeTab, onTabChange, page, cartCount = 0, onCartClick, onNavigate }) {
+export default function Navbar({ activeTab, onTabChange, page, cartCount = 0, onCartClick, onNavigate, campaignAuthAction, campaignAuthStatus }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const isLanding = !page || page === "landing";
   const isProducts = page === "products";
@@ -46,6 +46,13 @@ export default function Navbar({ activeTab, onTabChange, page, cartCount = 0, on
     window.addEventListener("btl-request-auth", handler);
     return () => window.removeEventListener("btl-request-auth", handler);
   }, []);
+
+  useEffect(() => {
+    if (!campaignAuthAction || campaignAuthStatus === 'staff') return;
+    setAuthTab("signin");
+    setAuthError("");
+    setAuthOpen(true);
+  }, [campaignAuthAction, campaignAuthStatus]);
 
   useEffect(() => {
     const close = (e) => { if (dropdownRef.current && !dropdownRef.current.contains(e.target)) setDropdownOpen(false); };
@@ -96,7 +103,7 @@ export default function Navbar({ activeTab, onTabChange, page, cartCount = 0, on
       }
       let result;
       if (authTab === "signin") {
-        result = await apiLogin(authForm.email, authForm.password);
+        result = await apiLogin(authForm.email, authForm.password, { customerOnly: Boolean(campaignAuthAction) });
       } else {
         result = await apiRegister(authForm.name, authForm.email, authForm.password);
         setSession(result.user, result.token);
@@ -131,7 +138,7 @@ export default function Navbar({ activeTab, onTabChange, page, cartCount = 0, on
     <>
       <style>{CSS}</style>
       <header className="navbar" id="btl-navbar">
-        <div className="navbar-inner">
+        <div className="btl-page-container navbar-inner">
           <a href="/" className="logo" aria-label="BTLbro home">
             <img src={LOGO_SOURCE} alt="BTLbro" className="logo-img" />
           </a>
@@ -167,7 +174,7 @@ export default function Navbar({ activeTab, onTabChange, page, cartCount = 0, on
               {cartCount > 0 && <span className="navbar-cart-badge">{cartCount}</span>}
             </button>
 
-            {user ? (
+            {user && campaignAuthStatus !== 'expired' ? (
               <div className="navbar-user-wrap" ref={dropdownRef}>
                 <button className="navbar-user-btn" onClick={() => setDropdownOpen((v) => !v)}>
                   <span className="navbar-avatar">{initials}</span>
@@ -243,17 +250,17 @@ export default function Navbar({ activeTab, onTabChange, page, cartCount = 0, on
 
       {authOpen && (
         <div className="auth-overlay" onClick={() => setAuthOpen(false)}>
-          <div className="auth-modal" onClick={(e) => e.stopPropagation()}>
+          <div className="auth-modal" role="dialog" aria-modal="true" aria-labelledby="navbar-auth-title" onClick={(e) => e.stopPropagation()}>
             <button className="auth-close" onClick={() => setAuthOpen(false)} aria-label="Close dialog"><X size={18} /></button>
 
             <div className="auth-brand">
               <div className="auth-brand-text">
-                <span className="auth-brand-name">BTL<span style={{ color: "#F2701D" }}>bro</span></span>
+                <img src="/btlbro-logo.png" alt="BTLbro" style={{ height: 32, width: "auto", objectFit: "contain" }} />
               </div>
             </div>
 
-            <h2 className="auth-title">{authTab === "signin" ? "Welcome back" : "Create your account"}</h2>
-            <p className="auth-subtitle">{authTab === "signin" ? "Sign in to track orders and manage your bookings." : "Join BTLbro to start your marketing journey."}</p>
+            <h2 id="navbar-auth-title" className="auth-title">{authTab === "signin" ? "Welcome back" : "Create your account"}</h2>
+            <p className="auth-subtitle">{campaignAuthStatus === 'staff' ? 'Use a customer account for your campaign. Your staff account cannot book.' : campaignAuthStatus === 'expired' ? 'Your session expired. Sign in to resume your saved campaign.' : campaignAuthAction ? `Sign in or create a customer account to ${campaignAuthAction}.` : authTab === "signin" ? "Sign in to track orders and manage your bookings." : "Join BTLbro to start your marketing journey."}</p>
 
             <div className="auth-tabs">
               <button className={`auth-tab ${authTab === "signin" ? "auth-tab-active" : ""}`} onClick={() => { setAuthTab("signin"); setAuthError(""); }}>Sign In</button>
@@ -334,8 +341,8 @@ const CSS = `
    :where() so the rules below win on source order alone. */
 .navbar :where(.navbar-tab, .navbar-burger, .navbar-cart-btn, .navbar-user-btn, .navbar-dropdown-item, .navbar-login-btn) { font-family: inherit; cursor: pointer; background: none; border: none; }
 
-.navbar-inner { max-width: var(--tmax-w); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 16px 32px 14px; gap: 20px; }
-@media (max-width: 640px) { .navbar-inner { padding: 14px 18px; } }
+.navbar-inner { display: flex; align-items: center; justify-content: space-between; padding-block: 16px 14px; gap: 20px; }
+@media (max-width: 640px) { .navbar-inner { padding-block: 14px; } }
 
 .logo { display: flex; align-items: center; gap: 6px; }
 .logo-img { display: block; max-height: 44px; max-width: 220px; width: auto; object-fit: contain; }

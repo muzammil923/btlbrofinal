@@ -1,4 +1,4 @@
-// Tests for the customer-account (companies) layer and the public lead intake
+// Tests for the customer-account (companies) layer and campaign lead intake
 // hardening that feeds it.
 //
 // Strategy mirrors upiPayments.test.mjs: copy the real sources into a temp dir
@@ -25,6 +25,10 @@ fs.writeFileSync(path.join(tmpDir, 'db.js'), dbSource);
 for (const f of [
   'middleware/staffAuth.js',
   'routes/leads.js',
+  'routes/auth.js',
+  'services/permissions.js',
+  'services/bookingInventory.js',
+  'services/catchmentCatalog.js',
   'routes/companies.js',
   'services/sheetBackfill.js',
   'services/sheetWriter.js',
@@ -61,6 +65,9 @@ for (const role of ['bd_executive', 'bdm', 'ops_manager', 'manager', 'member', '
   db.data.sessions.push({ token, user_id: id, created_at: new Date().toISOString(), expires_at: new Date(Date.now() + 864e5).toISOString() });
 }
 db.data.leads = [];
+db.data.users.push({ id: 9001, email: 'customer@test.local', is_team: false, is_active: true });
+tokens.customer = 'tok_customer';
+db.data.sessions.push({ token: tokens.customer, user_id: 9001, expires_at: new Date(Date.now() + 864e5).toISOString() });
 db.data.companies = [];
 db.data.payments = [];
 await db.write();
@@ -83,7 +90,9 @@ function call(method, url, body, role) {
   });
 }
 
-const postLead = (body) => call('POST', '/api/leads', body).then(async (r) => ({ status: r.status, json: await r.json() }));
+const postLead = (body) => call('POST', '/api/leads', { ...body, source: 'customize' }, 'customer').then(async (r) => ({ status: r.status, json: await r.json() }));
+
+check('guest campaign submission is refused', (await call('POST', '/api/leads', {})).status === 401);
 
 // ---------------------------------------------------------------- dedupe key
 
@@ -150,7 +159,7 @@ section('D. blank businessName is not a company');
 
 // ------------------------------------------------- public intake hardening
 
-section('E. public POST /api/leads cannot forge pipeline state');
+section('E. customer POST /api/leads cannot forge pipeline state');
 {
   const { json } = await postLead({
     businessName: 'Forge Test Co', contactName: 'Mallory',

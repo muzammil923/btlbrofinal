@@ -8,12 +8,29 @@
 // missing or the upstream call fails. Biased to India via components=country:in.
 
 import express from 'express';
-import { surfaceNearby } from '../services/googleSurface.js';
+import { surfaceNearby, getTypeFromGoogleTypes } from '../services/googleSurface.js';
+import { rememberNearbyLocation } from '../services/bookingInventory.js';
 import { queueBackfill, flushGoogleSoon } from '../services/sheetBackfill.js';
 import { dbHelpers } from '../db.js';
 import { googleGeocodeConfigured, googleGeocodeResult } from '../services/googleGeocode.js';
 
 const router = express.Router();
+
+async function nominatimAutocomplete(input) {
+  const q = String(input || '').trim();
+  const params = new URLSearchParams({ q, format: 'jsonv2', limit: 6, countrycodes: 'in', addressdetails: '0' });
+  const resp = await fetch(`https://nominatim.openstreetmap.org/search?${params}`, {
+    headers: { 'User-Agent': 'BTLbroCRM/1.0 (local-dev)' },
+  });
+  const data = await resp.json().catch(() => []);
+  return (Array.isArray(data) ? data : []).map((p) => ({
+    label: p.display_name,
+    place_id: p.place_id ? String(p.place_id) : p.display_name,
+    lat: Number(p.lat),
+    lng: Number(p.lon),
+    source: 'nominatim',
+  })).filter((p) => p.label && Number.isFinite(p.lat) && Number.isFinite(p.lng));
+}
 
 router.get('/autocomplete', async (req, res) => {
   try {
@@ -21,7 +38,10 @@ router.get('/autocomplete', async (req, res) => {
     if (input.length < 2) return res.json({ suggestions: [] });
 
     const apiKey = process.env.GOOGLE_MAPS_API_KEY;
-    if (!apiKey) return res.json({ suggestions: [], error: 'GOOGLE_MAPS_API_KEY not set' });
+    if (!apiKey) {
+      const suggestions = await nominatimAutocomplete(input).catch(() => []);
+      return res.json({ suggestions, source: 'nominatim' });
+    }
 
     const params = new URLSearchParams({
       key: apiKey,
@@ -35,7 +55,8 @@ router.get('/autocomplete', async (req, res) => {
     const data = await resp.json();
 
     if (data.status !== 'OK' && data.status !== 'ZERO_RESULTS') {
-      return res.status(502).json({ suggestions: [], error: `Places API status: ${data.status}` });
+      const suggestions = await nominatimAutocomplete(input).catch(() => []);
+      return res.json({ suggestions, source: suggestions.length ? 'nominatim' : undefined, error: `Places API status: ${data.status}` });
     }
 
     const suggestions = (data.predictions || []).map((p) => ({
@@ -45,26 +66,53 @@ router.get('/autocomplete', async (req, res) => {
 
     res.json({ suggestions });
   } catch (error) {
+    const suggestions = await nominatimAutocomplete(String(req.query.input || '')).catch(() => []);
+    if (suggestions.length) return res.json({ suggestions, source: 'nominatim' });
     res.status(502).json({ suggestions: [], error: error.message });
   }
 });
 
-// Geocode a free-text place or PIN code → lat/lng via Google Geocoding API.
+// Geocode a free-text place or PIN code to lat/lng.
 //
 //   GET /api/places/geocode?input=<text>
 //
-// Replaces the Nominatim call in the Marketing Tool so a searched Google
-// suggestion resolves to its precise coordinates. Returns { lat, lng } or
+// Uses Google Geocoding when configured; falls back to OpenStreetMap Nominatim
+// so local search still works without a Google key. Returns { lat, lng } or
 // { error } (never throws).
+async function nominatimGeocode(input) {
+  const q = String(input || '').trim();
+  const params = new URLSearchParams({ q, format: 'jsonv2', limit: '1', countrycodes: 'in' });
+  const resp = await fetch(`https://nominatim.openstreetmap.org/search?${params}`, {
+    headers: { 'User-Agent': 'BTLbroCRM/1.0 (local-dev)' },
+  });
+  const data = await resp.json().catch(() => []);
+  const first = Array.isArray(data) ? data[0] : null;
+  if (!first?.lat || !first?.lon) return null;
+  return {
+    lat: Number(first.lat),
+    lng: Number(first.lon),
+    formatted_address: first.display_name || q,
+    place_id: first.place_id ? String(first.place_id) : null,
+    location_type: first.type || 'nominatim',
+    source: 'nominatim',
+  };
+}
+
 router.get('/geocode', async (req, res) => {
   try {
     const input = String(req.query.input || '').trim();
     if (!input) return res.status(400).json({ error: 'input is required' });
 
-    if (!googleGeocodeConfigured()) return res.json({ error: 'GOOGLE_MAPS_API_KEY not set' });
+    if (googleGeocodeConfigured()) {
+      const { result, error } = await googleGeocodeResult(input);
+      if (result) return res.json(result);
+      const fallback = await nominatimGeocode(input).catch(() => null);
+      if (fallback) return res.json(fallback);
+      return res.json({ error: error || 'Geocode failed' });
+    }
 
-    const { result, error } = await googleGeocodeResult(input);
-    if (!result) return res.json({ error: error || 'Geocode failed' });
+    const result = await nominatimGeocode(input);
+    if (!result) return res.json({ error: 'Location not found' });
     res.json(result);
   } catch (error) {
     res.status(502).json({ error: error.message });
@@ -151,7 +199,7 @@ const UNSUPPORTED_NEARBY_TYPES = new Set([
 //   POST /api/places/track  { name, lat, lng, type, source }
 router.post('/track', (req, res) => {
   try {
-    const { name, lat, lng, type, source } = req.body || {};
+    const { name, lat, lng } = req.body || {};
     const nm = String(name || '').trim();
     if (!nm) return res.status(400).json({ error: 'name required' });
     const lt = Number(lat);
@@ -160,8 +208,8 @@ router.post('/track', (req, res) => {
       return res.status(400).json({ error: 'lat/lng required' });
     }
 
-    const src = source === 'from google' || source === 'google' ? 'from google' : 'inhouse';
-    const t = String(type || 'searched').trim() || 'searched';
+    const src = 'from google';
+    const t = 'your_location';
 
     queueBackfill({ name: nm, type: t, lat: lt, lng: lg, source: src });
     // Push the row to the master sheet now (fire-and-forget) so the location
@@ -275,7 +323,10 @@ router.get('/nearby', async (req, res) => {
     // Auto-surface non-inhouse places into catchment tabs (fire-and-forget)
     surfaceNearby(places);
 
-    res.json({ places, count: places.length, radius });
+    res.json({ places: places.map(place => {
+      const type = getTypeFromGoogleTypes(place.types);
+      return { ...place, type, bookingId: rememberNearbyLocation(place, type) };
+    }), count: places.length, radius });
   } catch (error) {
     res.status(502).json({ places: [], error: error.message });
   }

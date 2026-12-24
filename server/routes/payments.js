@@ -1,6 +1,8 @@
 import express from 'express';
 import crypto from 'crypto';
 import { dbHelpers } from '../db.js';
+import { requireCustomer } from './auth.js';
+import { validateBookingSelections } from '../services/bookingInventory.js';
 
 const router = express.Router();
 
@@ -15,8 +17,9 @@ function getRazorpayConfig() {
 }
 
 // POST /api/payments/create-order — create a Razorpay order for the booking fee
-router.post('/create-order', async (req, res) => {
+router.post('/create-order', requireCustomer, async (req, res) => {
   try {
+    validateBookingSelections(req.body?.selections);
     const config = getRazorpayConfig();
     if (!config.enabled || !config.key_id || !config.key_secret) {
       return res.status(400).json({ error: 'Payment gateway not configured' });
@@ -52,7 +55,7 @@ router.post('/create-order', async (req, res) => {
       key_id: config.key_id,
     });
   } catch (error) {
-    res.status(500).json({ error: 'Failed to create order', details: error.message });
+    res.status(error.status || 500).json({ error: error.error || 'Failed to create order' });
   }
 });
 

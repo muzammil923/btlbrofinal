@@ -74,9 +74,7 @@ function LogoMark({ size = 54 }) {
 
 function Wordmark({ scale = 2.5 }) {
   return (
-    <span className="ob-wordmark" style={{ fontSize: 26 * scale }}>
-      BTL<span className="ob-wordmark-orange">bro</span>
-    </span>
+    <img src="/btlbro-logo.png" alt="BTLbro" style={{ height: 26 * scale, width: "auto", objectFit: "contain" }} />
   );
 }
 

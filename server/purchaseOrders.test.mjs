@@ -29,7 +29,7 @@ fs.writeFileSync(path.join(tmpDir, 'db.js'), dbSource);
 fs.cpSync(path.join(__dirname, 'services'), path.join(tmpDir, 'services'), { recursive: true });
 fs.cpSync(path.join(__dirname, 'middleware'), path.join(tmpDir, 'middleware'), { recursive: true });
 fs.mkdirSync(path.join(tmpDir, 'routes'), { recursive: true });
-for (const f of ['purchaseOrders.js', 'vendors.js', 'upiPayments.js', 'leads.js']) {
+for (const f of ['purchaseOrders.js', 'vendors.js', 'upiPayments.js', 'leads.js', 'auth.js']) {
   fs.copyFileSync(path.join(__dirname, 'routes', f), path.join(tmpDir, 'routes', f));
 }
 

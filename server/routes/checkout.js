@@ -4,7 +4,7 @@
 //   POST /pay                  record a lead + build its collection request
 //
 // This is the seam between the public marketing funnel and the money ledger.
-// The customer is not signed in, so two rules apply:
+// Even for a signed-in customer, two rules apply:
 //
 //   1. The amount is recomputed here from admin settings. The browser's
 //      `amountPaid` is never trusted — otherwise anyone could POST their own
@@ -16,12 +16,14 @@
 import express from 'express';
 import { dbHelpers, subscribePayment } from '../db.js';
 import { createCollectRequest } from './upiPayments.js';
+import { requireCustomer } from './auth.js';
+import { validateBookingSelections, bookingLocations } from '../services/bookingInventory.js';
+import { catchmentLabelForId } from '../services/catchmentCatalog.js';
 
 const router = express.Router();
 
 // --- crude per-IP throttle -------------------------------------------------
-// Public and unauthenticated, so without a cap one script could fill the
-// ledger and the leads table with junk rows.
+// Bound repeated payment initiation from the same IP.
 const HITS = new Map();
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_HITS = 12;
@@ -173,7 +175,6 @@ function priceCart({ locations, selections, durationMonths }) {
   }
 
   // getAllRecords() already drops deactivated rows.
-  const records = dbHelpers.getAllRecords();
   const settings = dbHelpers.getSettings() || {};
 
   let promoCost = 0;
@@ -183,8 +184,8 @@ function priceCart({ locations, selections, durationMonths }) {
   // the admin instead of silently costing the customer nothing.
   const unpriced = [];
 
-  for (const sel of selections.slice(0, 500)) {
-    const rec = findRecord(records, sel?.name, sel?.type);
+  for (const sel of selections) {
+    const rec = sel.isNearby ? null : sel.record;
     if (!rec) {
       // No sheet row for this location is a gap in OUR data, not something the
       // customer did wrong. Rejecting the checkout here meant an un-synced
@@ -192,7 +193,7 @@ function priceCart({ locations, selections, durationMonths }) {
       // missing spreadsheet row. It now contributes nothing to the quote and
       // the campaign still proceeds on the booking amount; the recee team adds
       // the pricing afterwards and bills the balance from the Accounts tab.
-      unpriced.push(String(sel?.name || '').slice(0, 60));
+      unpriced.push(String(sel.record.data.name).slice(0, 60));
       continue;
     }
     const prices = servicePricesOf(rec);
@@ -342,7 +343,7 @@ router.get('/status/stream/:reference', (req, res) => {
 
 // --------------------------------------------------------------------- pay --
 
-router.post('/pay', throttle, async (req, res) => {
+router.post('/pay', requireCustomer, throttle, async (req, res) => {
   const b = req.body || {};
 
   const contactName = str(b.contactName, 100);
@@ -365,11 +366,11 @@ router.post('/pay', throttle, async (req, res) => {
 
   // The browser's invoice is display-only. We price the cart ourselves from the
   // synced records, so a tampered `invoice.total` cannot become a charge.
-  let priced;
+  let priced, selections;
   try {
+    selections = validateBookingSelections(b.selections);
     priced = priceCart({
-      locations: b.selectedLocations,
-      selections: b.selections,
+      selections,
       durationMonths: b.duration_months,
     });
   } catch (e) {
@@ -399,8 +400,8 @@ router.post('/pay', throttle, async (req, res) => {
     contactName,
     email,
     phone,
-    category: str(b.category, 100),
-    locations: str(b.locations, 20),
+    category: [...new Set(selections.map(item => catchmentLabelForId(item.categoryId)))].join(', '),
+    locations: String(selections.length),
     radius: str(b.radius, 20),
     pincode: str(b.pincode, 100),
     zone: str(b.zone, 50),
@@ -408,7 +409,12 @@ router.post('/pay', throttle, async (req, res) => {
     startDate: str(b.startDate, 30),
     message: str(b.message, 1000),
     budget: str(b.budget, 50),
-    selectedLocations: cleanLocations(b.selectedLocations),
+    selectedLocations: bookingLocations(selections).map((location, index) => {
+      const selected = selections[index];
+      const prices = selected.isNearby ? {} : servicePricesOf(selected.record);
+      const promotions = Object.fromEntries(selected.services.filter(key => Object.hasOwn(prices, key) && prices[key] > 0).map(key => [key, prices[key]]));
+      return { ...location, prices, promotions, serviceSelections: Object.fromEntries(selected.services.map(key => [key, true])) };
+    }),
     invoice,
     paymentMethod: str(b.paymentMethod, 30) || 'upi',
     paymentChoice,

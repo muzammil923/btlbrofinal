@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { customerJsonHeaders } from "../services/shopClient.js";
 import {
   MapPin,
   FileText,
@@ -6,58 +7,98 @@ import {
   ArrowLeft,
   User,
   ChevronDown,
+  Building2,
+  BriefcaseBusiness,
+  Utensils,
+  ShoppingCart,
+  Cross,
+  GraduationCap,
+  Trees,
+  Bus,
+  Dumbbell,
+  Clapperboard,
+  Landmark,
+  CalendarDays,
+  Check,
 } from "lucide-react";
+import {
+  CATCHMENT_CATEGORIES,
+  findCatchmentCategoryByLabel,
+  catchmentIdForType,
+  findCatchmentCategoryById,
+  catchmentLabelForId,
+} from "../config/catchments";
 
 const REQUIRED = ["businessName", "contactName", "email", "phone", "pincode", "locations", "category"];
 
-const CAMPAIGN_CATEGORIES = ["Apartments", "Cafes", "Restaurants", "Schools", "Hospitals", "Malls & Retail", "Offices", "Parks & Leisure"];
-
-const CATEGORY_ICONS = {
-  "Apartments": "??",
-  "Cafes": "?",
-  "Restaurants": "???",
-  "Schools": "??",
-  "Hospitals": "??",
-  "Malls & Retail": "???",
-  "Offices": "??",
-  "Parks & Leisure": "??",
+// Lucide component map keyed by catchment icon name.
+const LUCIDE_BY_ICON = {
+  Building2,
+  BriefcaseBusiness,
+  Utensils,
+  ShoppingCart,
+  Cross,
+  GraduationCap,
+  Trees,
+  Bus,
+  Dumbbell,
+  Clapperboard,
+  Landmark,
+  CalendarDays,
 };
+
+const LUCIDE_LABEL_COLOR = Object.fromEntries(
+  CATCHMENT_CATEGORIES.map((c) => [c.label, { icon: LUCIDE_BY_ICON[c.icon], color: c.color, id: c.id }])
+);
+
+// All selectable option labels = 12 standardised catchment categories.
+// Legacy campaign labels (8 items) are aliases that map onto catchment ids.
+const LEGACY_TO_CATCHMENT = {
+  Apartments: 'residential_communities',
+  Cafes: 'food_hospitality',
+  Restaurants: 'food_hospitality',
+  Schools: 'education_institutions',
+  Hospitals: 'healthcare_wellness',
+  'Malls & Retail': 'retail_shopping',
+  Offices: 'corporate_workspaces',
+  'Parks & Leisure': 'parks_public_spaces',
+};
+
+const CATCHMENT_FOR_LABEL = Object.fromEntries(
+  CATCHMENT_CATEGORIES.map((c) => [c.label, c.id])
+);
 
 const POSSIBILITIES = ["Brand Activations", "Branding & Displays", "Product Sampling", "Employee Engagement"];
 const OBJECTIVES = ["Brand Awareness", "Lead Generation", "Product Sampling", "Customer Acquisition", "Store Visits/Footfall", "Product Launch", "Employee Engagement"];
 const FORMATS = ["On-ground Activations", "Posters & Branding", "Kiosks & Stalls", "Product Sampling", "Digital/WhatsApp Outreach", "Events & Sponsorships"];
 const BUDGET_OPTIONS = ["Under Rs 25,000", "Rs 25,000 - Rs 50,000", "Rs 50,000 - Rs 1,00,000", "Rs 1,00,000 - Rs 2,50,000", "Rs 2,50,000+", "Custom / Not sure"];
 
-// Match a raw catchment type against the campaign Category list.
-// "cafe"/"cafes"/"market cafe" all resolve to "Cafés"; anything with no
-// counterpart returns "" so campaignLabelFor can title-case it instead.
+// Match a raw catchment type against the centralised catchment config.
+// Returns the standardised catchment label (e.g. "Food & Hospitality").
 function matchCampaignCategory(type) {
-  const norm = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]/g, "");
-  const tn = norm(type);
-  if (!tn) return "";
-  for (const c of CAMPAIGN_CATEGORIES) {
-    const cn = norm(c);
-    if (!cn) continue;
-    if (cn === tn || (tn.length >= 3 && (tn.includes(cn) || cn.includes(tn)))) return c;
-  }
-  return "";
+  const id = catchmentIdForType(type);
+  if (!id) return "";
+  const c = findCatchmentCategoryById(id);
+  return c ? c.label : "";
 }
 
-// A catchment type that doesn't map onto one of the eight campaign categories
-// still deserves a readable label — the marketing tool's "Cinema Screens"
-// chip, say — instead of being dropped from the multi-select.
+// Readable label for any raw catchment type, falling back to title-case when
+// no centralised match exists. Never exposes raw internal identifiers.
 function campaignLabelFor(type) {
   const match = matchCampaignCategory(type);
   if (match) return match;
   const t = String(type || "").trim();
   if (!t) return "";
+  // Guard against leaked internal keys such as "your_location".
+  const lowered = t.toLowerCase();
+  if (lowered === 'your_location' || lowered === 'searched_center') return "Your location";
   return t.replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
 // The categories the user already chose in the marketing tool: the catchment
 // type of every location they sent over at checkout, plus the Target chip(s)
 // they tapped. Both survive the trip as raw sheet types ("cafe", "apartment
-// services"), so each runs through the same matcher the old single-select used.
+// services"), so each runs through the same matcher.
 function marketingToolCategories(locs) {
   const picks = [];
   const add = (type) => {
@@ -67,7 +108,10 @@ function marketingToolCategories(locs) {
   locs.forEach((l) => add(l.type));
   try {
     const chips = JSON.parse(sessionStorage.getItem("mt_selectedCategories") || "[]");
-    if (Array.isArray(chips)) chips.forEach(add);
+    if (Array.isArray(chips)) chips.forEach((chip) => {
+      const label = campaignLabelFor(chip);
+      if (label && !picks.includes(label)) picks.push(label);
+    });
   } catch {
     /* no marketing-tool session */
   }
@@ -82,7 +126,8 @@ function selectedCheckoutLocations() {
     const saved = JSON.parse(sessionStorage.getItem("btl_checkout_data") || "[]");
     if (!Array.isArray(saved)) return [];
     return saved
-      .map((l) => ({ fullName: l.fullName || l.name || "", type: l.type || "" }))
+      .filter(l => l && l.id != null && l.id !== 'searched_center' && !l.isCenter && catchmentIdForType(l.type))
+      .map(l => ({ ...l, fullName: l.fullName || l.name || "" }))
       .filter((l) => l.fullName.trim());
   } catch {
     return [];
@@ -92,17 +137,19 @@ function selectedCheckoutLocations() {
 function defaultFormData(locs) {
   const first = locs[0] || null;
   const fromTool = marketingToolCategories(locs);
+  let context = {};
+  try { context = JSON.parse(sessionStorage.getItem('btl_checkout_context') || '{}') || {}; } catch {}
   return {
     businessName: "",
     contactName: "",
     email: "",
     phone: "",
-    pincode: "",
+    pincode: /^\d{6}$/.test(context.location || '') ? context.location : "",
     zone: "",
-    category: fromTool.length > 0 ? fromTool : ["Apartments"],
+    category: fromTool.length > 0 ? fromTool : [CATCHMENT_CATEGORIES[0].label],
     locations: locs.length > 0 ? String(locs.length) : "",
     selectedLocation: first ? first.fullName : "",
-    radius: "5",
+    radius: String(context.radius || 5),
     budget: "",
     startDate: "",
     duration: "1 month",
@@ -116,6 +163,8 @@ function defaultFormData(locs) {
 const CustomerForm = () => {
   const [selectedLocations] = useState(selectedCheckoutLocations);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   // Single-open accordion: when the form was prefilled from the campaign
   // builder the Campaign Details section opens on arrival so the categories
   // carried over from the marketing tool are visible immediately. Otherwise
@@ -125,18 +174,18 @@ const CustomerForm = () => {
   const [formErrors, setFormErrors] = useState({});
   const [touched, setTouched] = useState({});
 
-  // Options = the eight campaign categories plus anything the marketing tool
-  // handed over that doesn't map onto one of them (its Target chips are a
-  // wider vocabulary than this form's list).
+  // Options = the 12 standardised catchment categories. Legacy campaign
+  // category values stored in existing leads are preserved as labels.
   const marketingPicks = marketingToolCategories(selectedLocations);
-  const categoryOptions = [
-    ...CAMPAIGN_CATEGORIES,
-    ...marketingPicks.filter((p) => !CAMPAIGN_CATEGORIES.includes(p)),
-  ];
+  const categoryOptions = CATCHMENT_CATEGORIES.map((c) => c.label);
 
   function validateField(name, value) {
     if (name === "category") {
-      return Array.isArray(value) && value.length > 0 ? "" : "Please select at least one category";
+      const arr = Array.isArray(value) ? value : [];
+      // Dedupe and reject anything not in the centralised config.
+      const valid = arr.filter((c) => CATCHMENT_FOR_LABEL[c] !== undefined);
+      if (valid.length !== arr.length) return "Please select valid categories";
+      return valid.length > 0 ? "" : "Please select at least one category";
     }
     const v = String(value || "").trim();
     if (name === "businessName") return v ? "" : "Please enter your business name";
@@ -179,12 +228,20 @@ const CustomerForm = () => {
   // Categories toggle independently — a campaign can target several
   // catchments at once, so picking one never clears the others.
   function toggleCategory(cat) {
-    const current = Array.isArray(formData.category) ? formData.category : [];
+    const current = Array.isArray(formData.category) ? [...formData.category] : [];
     const next = current.includes(cat)
       ? current.filter((c) => c !== cat)
       : [...current, cat];
-    setFormData({ ...formData, category: next });
-    if (touched.category) setFormErrors({ ...formErrors, category: validateField("category", next) });
+    // Dedupe by catchment id to prevent duplicate selections.
+    const seen = new Set();
+    const deduped = next.filter((c) => {
+      const id = CATCHMENT_FOR_LABEL[c];
+      if (seen.has(id)) return false;
+      seen.add(id);
+      return true;
+    });
+    setFormData({ ...formData, category: deduped });
+    if (touched.category) setFormErrors({ ...formErrors, category: validateField("category", deduped) });
   }
 
   const allValid = REQUIRED.every((f) => !validateField(f, formData[f]));
@@ -206,8 +263,10 @@ const CustomerForm = () => {
     prevComplete.current = { business: businessComplete, details: detailsComplete };
   }, [formData, openSection, businessComplete, detailsComplete]);
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
+    if (submitting) return;
+    setSubmitError("");
     const nextTouched = {};
     const nextErrors = {};
     for (const f of REQUIRED) {
@@ -230,19 +289,30 @@ const CustomerForm = () => {
     const newOrder = {
       ...formData,
       // The lead column is a single string, so the multi-select is stored
-      // comma-joined ("Apartments, Cafés").
+      // comma-joined ("Residential Communities, Food & Hospitality").
       category: Array.isArray(formData.category) ? formData.category.join(", ") : formData.category,
       status: "pending",
       read: false,
       submittedAt: new Date().toISOString(),
     };
     // Save to the server DB as a lead
-    fetch('/api/leads', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...newOrder, source: 'customize' }),
-    }).catch(() => { /* server offline — request could not be saved */ });
-    setSubmitted(true);
+    setSubmitting(true);
+    try {
+      const response = await fetch('/api/leads', {
+        method: 'POST',
+        headers: customerJsonHeaders(),
+        body: JSON.stringify({ ...newOrder, source: 'customize', selections: selectedLocations.map(location => ({ locationId: String(location.id), categoryId: catchmentIdForType(location.type), services: Object.keys(location.serviceSelections || {}).filter(key => location.serviceSelections[key] === true) })) }),
+      });
+      if (!response.ok) {
+        const result = await response.json().catch(() => ({}));
+        throw new Error(result.error || 'Your request could not be saved. Please try again.');
+      }
+      setSubmitted(true);
+    } catch (error) {
+      setSubmitError(error.message);
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -251,8 +321,7 @@ const CustomerForm = () => {
       <header className="btl-page-header" style={styles.header}>
         <div className="btl-header-inner" style={styles.headerInner}>
           <a href="/" style={styles.logo}>
-            <div style={styles.logoIcon}>B</div>
-            <span style={styles.logoText}>BTL Bro</span>
+            <img src="/btlbro-logo.png" alt="BTLbro" style={{ height: 32, width: "auto", objectFit: "contain" }} />
           </a>
         </div>
       </header>
@@ -328,19 +397,22 @@ const CustomerForm = () => {
                   Select as many as apply — anything you picked in the Marketing Tool comes pre-selected.
                 </p>
                 <div className="campaign-chips" role="group" aria-label="Campaign categories">
-                  {categoryOptions.map((cat) => {
-                    const active = Array.isArray(formData.category) && formData.category.includes(cat);
+                  {categoryOptions.map((label) => {
+                    const info = LUCIDE_LABEL_COLOR[label];
+                    const active = Array.isArray(formData.category) && formData.category.includes(label);
+                    const Icon = info ? info.icon : Check;
                     return (
                       <button
                         type="button"
-                        key={cat}
+                        key={label}
                         className={"campaign-chip" + (active ? " active" : "")}
                         aria-pressed={active}
-                        onClick={() => toggleCategory(cat)}
+                        data-catchment-id={info ? info.id : null}
+                        onClick={() => toggleCategory(label)}
                       >
-                        <span className="campaign-chip-mark" aria-hidden="true">{active ? "✓" : "+"}</span>
-                        {CATEGORY_ICONS[cat] ? `${CATEGORY_ICONS[cat]} ` : ""}
-                        {cat}
+                        <Icon size={14} color={active ? info.color : "#4A4A4A"} />
+                        {active ? <Check size={12} color={info.color} className="campaign-chip-check" /> : null}
+                        <span className="campaign-chip-label">{label}</span>
                       </button>
                     );
                   })}
@@ -432,7 +504,8 @@ const CustomerForm = () => {
             </div>
           </div>
 
-          <button type="submit" className="campaign-cta" disabled={!allValid}>
+           {submitError && <p role="alert">{submitError}</p>}
+           <button type="submit" className="campaign-cta" disabled={!allValid || submitting} aria-busy={submitting}>
             Submit <ArrowLeft size={16} style={{ transform: "rotate(180deg)" }} />
           </button>
         </form>
@@ -630,7 +703,7 @@ const CustomerForm = () => {
         .campaign-chip {
           display: inline-flex;
           align-items: center;
-          gap: 6px;
+          gap: 7px;
           min-height: 40px;
           padding: 8px 13px;
           box-sizing: border-box;
@@ -650,16 +723,20 @@ const CustomerForm = () => {
           background: #FFF4EC;
           color: #C2410C;
         }
+        .campaign-chip.active .campaign-chip-check { display: block; }
+        .campaign-chip:not(.active) .campaign-chip-check { display: none; }
         .campaign-chip:focus-visible {
           outline: none;
           border-color: #F2701D;
           box-shadow: 0 0 0 3px rgba(242, 112, 29, 0.12);
         }
-        .campaign-chip-mark {
+        .campaign-chip-mark,
+        .campaign-chip-check {
           font-size: 12px;
           line-height: 1;
-          opacity: 0.7;
+          opacity: 0.9;
         }
+        .campaign-chip-label { flex: 1; min-width: 0; }
 
         /* Inline field errors — shown right under the offending input. */
         .campaign-error {

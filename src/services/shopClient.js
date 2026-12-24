@@ -5,6 +5,11 @@ export function getToken() {
   return localStorage.getItem('btl_shop_token') || '';
 }
 
+export function customerJsonHeaders() {
+  const token = getToken();
+  return { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) };
+}
+
 export function getUser() {
   try { return JSON.parse(localStorage.getItem('btl_shop_user') || 'null'); } catch { return null; }
 }
@@ -25,22 +30,25 @@ async function api(path, opts = {}) {
   if (token) headers.Authorization = `Bearer ${token}`;
   const res = await fetch(path, { ...opts, headers });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+  if (!res.ok) throw Object.assign(new Error(data.error || `Request failed (${res.status})`), { status: res.status });
   return data;
 }
 
 export const register = (name, email, password) =>
   api('/api/auth/register', { method: 'POST', body: JSON.stringify({ name, email, password }) });
 
-export const login = async (email, password) => {
+export const login = async (email, password, { customerOnly = false } = {}) => {
   const data = await api('/api/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) });
+  if (customerOnly && (data.user?.is_team || data.user?.is_active === false)) {
+    throw new Error('Use an active customer account to continue with your campaign.');
+  }
   setSession(data.user, data.token);
   return data;
 };
 
 export const logout = () => api('/api/auth/logout', { method: 'POST' }).finally(clearSession);
 
-export const me = () => api('/api/auth/me');
+export const me = (options) => api('/api/auth/me', options);
 
 export const getCart = () => api('/api/shop/cart');
 

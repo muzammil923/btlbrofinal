@@ -184,7 +184,7 @@ export default function ClientProjectTracking({ token }) {
       <style>{CLIENT_CSS}</style>
       <div className="ctl-shell">
         <header className="ctl-header">
-          <div className="ctl-brand"><span className="ctl-brand-dot">B</span> BTLbro</div>
+          <div className="ctl-brand"><img src="/btlbro-logo.png" alt="BTLbro" style={{ height: 24, width: "auto", objectFit: "contain" }} /></div>
           <span className="ctl-header-tag">Client view</span>
         </header>
         <main className="ctl-main">

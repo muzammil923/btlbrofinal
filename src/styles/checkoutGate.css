@@ -1,0 +1,28 @@
+.btl-checkout-gate {
+  min-height: calc(100svh - 75px);
+  padding-block: clamp(32px, 8vh, 92px);
+  background: #faf9f7;
+  color: #161616;
+  font: 400 15px/1.55 Inter, sans-serif;
+}
+.btl-checkout-gate-card {
+  max-width: 540px;
+  margin-inline: auto;
+  padding: clamp(22px, 5vw, 40px);
+  border: 1px solid #e7e2d8;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 36px rgb(25 19 13 / 7%);
+}
+.btl-checkout-gate-icon { display: inline-grid; place-items: center; width: 48px; height: 48px; background: #fff2e8; color: #ba4b07; border-radius: 13px; }
+.btl-checkout-gate-label { font-size: 12px; text-transform: uppercase; letter-spacing: .09em; font-weight: 700; color: #994009; margin: 20px 0 8px; }
+.btl-checkout-gate h1 { font: 800 clamp(27px, 4vw, 36px)/1.14 Manrope, sans-serif; margin: 0; letter-spacing: -.03em; }
+.btl-checkout-gate-copy { color: #59534d; margin: 12px 0 24px; }
+.btl-checkout-gate-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btl-checkout-gate-actions :is(a, button) { min-height: 46px; display: inline-flex; flex: 1 1 auto; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border-radius: 10px; border: 1px solid #e7e2d8; color: #161616; background: #fff; font: 700 14px Inter, sans-serif; text-decoration: none; cursor: pointer; }
+.btl-checkout-gate-actions button { background: #f2701d; border-color: #f2701d; }
+.btl-checkout-gate-actions button:hover { background: #ed6416; }
+.btl-checkout-gate-actions a:hover { background: #faf9f7; }
+.btl-checkout-gate-actions :focus-visible { outline: 2px solid #161616; outline-offset: 3px; }
+.checkout-page :is(h1, h2, h3) { font-family: Manrope, sans-serif; }
+@media (max-width: 530px) { .btl-checkout-gate-actions { flex-direction: column; } }

@@ -856,9 +856,9 @@ function FinalCTA({ cms }) {
 
 /* ---------------- Root ---------------- */
 
-export default function BTLbroLanding({ activeTab: activeTabProp, setActiveTab: setActiveTabProp }) {
+export default function BTLbroLanding({ activeTab: activeTabProp, setActiveTab: setActiveTabProp, onNavigate }) {
   const [showIntro, setShowIntro] = useState(() => {
-    return !sessionStorage.getItem('btl_intro_played');
+    return !sessionStorage.getItem('btl_intro_v2_played');
   });
   const [activeTabLocal, setActiveTabLocal] = useState("marketing");
   const activeTab = activeTabProp ?? activeTabLocal;
@@ -883,7 +883,7 @@ export default function BTLbroLanding({ activeTab: activeTabProp, setActiveTab: 
   }, []);
 
   const handleIntroComplete = useCallback(() => {
-    sessionStorage.setItem('btl_intro_played', '1');
+    sessionStorage.setItem('btl_intro_v2_played', '1');
     setShowIntro(false);
   }, []);
 
@@ -927,7 +927,7 @@ export default function BTLbroLanding({ activeTab: activeTabProp, setActiveTab: 
         ) : (
           <main id="main-content">
             <Suspense fallback={<div style={{ minHeight: "60vh" }} aria-busy="true" />}>
-              <MarketingTool />
+              <MarketingTool onNavigate={onNavigate} />
             </Suspense>
           </main>
         )}
