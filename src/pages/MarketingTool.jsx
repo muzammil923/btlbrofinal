@@ -1487,11 +1487,7 @@ export default function MarketingTool({ onNavigate }) {
               <div className="desktop-locations">
                 <div className="mt-poi-table-header">
                   <span className="mt-poi-table-title">Locations Found ({filtered.length}){selectedCount > 0 ? ` • ${selectedCount} selected` : ''}</span>
-                  <div className="mt-poi-table-actions">
-                    <button className="mt-excel-btn" onClick={() => downloadExcel(selectedCount > 0 ? selectedPoisList : ordered)}>
-                      📥 Download Excel
-                    </button>
-                  </div>
+
                 </div>
                 <div className="mt-poi-table-scroll">
                   <table className="mt-poi-table-el">
